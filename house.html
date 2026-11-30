@@ -287,17 +287,17 @@ body.nx-open { overflow: hidden; }
   <div class="fw" id="fw">
     <div class="pwall" id="collection-wall" aria-label="The signature collection">
       <div class="pw-frame">
-        <img class="pw-base" src="assets/wall-feminista-noir.webp" alt="Vers, Locken and Fresca, each lit in its own niche of basalt">
+        <img class="pw-base" src="assets/wall-feminista-noir.webp?v=2" alt="Vers, Locken and Fresca, each lit in its own niche of basalt">
       <a class="pw-n" href="house-vers.html" data-i="0" data-k="vers" data-name="Vers" style="--x:14.92%;--l:7.62%;--w:14.6%" aria-label="Vers, The Intimate: play its fusion">
-        <img class="pw-lit" src="assets/wall-feminista-noir.webp" alt=""><span class="pw-beam"></span><span class="pw-hit"></span>
+        <img class="pw-lit" src="assets/wall-feminista-noir.webp?v=2" alt=""><span class="pw-beam"></span><span class="pw-hit"></span>
         <span class="pw-cap"><i>The Intimate</i><b>Vers</b><em>₹8,000 <span>· Enter →</span></em></span>
       </a>
       <a class="pw-n" href="house-locken.html" data-i="1" data-k="locken" data-name="Locken" style="--x:49.98%;--l:42.58%;--w:14.8%" aria-label="Locken, The Magnetic: play its fusion">
-        <img class="pw-lit" src="assets/wall-feminista-noir.webp" alt=""><span class="pw-beam"></span><span class="pw-hit"></span>
+        <img class="pw-lit" src="assets/wall-feminista-noir.webp?v=2" alt=""><span class="pw-beam"></span><span class="pw-hit"></span>
         <span class="pw-cap"><i>The Magnetic</i><b>Locken</b><em>₹8,000 <span>· Enter →</span></em></span>
       </a>
       <a class="pw-n" href="house-fresca.html" data-i="2" data-k="fresca" data-name="Fresca" style="--x:85.35%;--l:78.2%;--w:14.3%" aria-label="Fresca, The Luminous: play its fusion">
-        <img class="pw-lit" src="assets/wall-feminista-noir.webp" alt=""><span class="pw-beam"></span><span class="pw-hit"></span>
+        <img class="pw-lit" src="assets/wall-feminista-noir.webp?v=2" alt=""><span class="pw-beam"></span><span class="pw-hit"></span>
         <span class="pw-cap"><i>The Luminous</i><b>Fresca</b><em>₹7,000 <span>· Enter →</span></em></span>
       </a>
       </div>
@@ -358,7 +358,7 @@ body.nx-open { overflow: hidden; }
 </footer>
 <!-- one niche, full page -->
 <div class="nx" id="nx" role="dialog" aria-modal="true" aria-label="The niche" tabindex="-1" hidden>
-  <div class="nx-black"></div><img class="nx-wall" id="nxWall" src="assets/wall-feminista-noir.webp" alt="" loading="lazy"><div class="nx-fall"></div>
+  <div class="nx-black"></div><img class="nx-wall" id="nxWall" src="assets/wall-feminista-noir.webp?v=2" alt="" loading="lazy"><div class="nx-fall"></div>
   <iframe class="nx-fx" id="nxFx" title="The fusion: every note of the perfume flowing into its bottle"></iframe>
   <div class="nx-shade"></div><div class="nx-cover"></div>
   <a class="nx-logo" href="house.html" aria-label="Feminista"><img src="site/img/logo.webp" alt="Feminista"></a>
@@ -397,7 +397,7 @@ body.nx-open { overflow: hidden; }
     const NX = [
       { k: 'vers', name: ['Ve', 'rs'], c: '#F0915A', wall: [.15664, .64781, .32017], line: 'A little unexpected. A little irresistible. Never quite what it seems.', price: '₹8,000', notes: ['Cinnamon, cardamom, ginger', 'Praline, candied fruits, white flowers', 'Vanilla, coffee, tonka bean, benzoin, musk'] },
       { k: 'locken', name: ['Loc', 'ken'], c: '#E3B860', wall: [.5006, .64995, .33404], line: 'Beneath the familiar lies something unexpected. A depth that reveals itself slowly.', price: '₹8,000', notes: ['Almond, coffee, bergamot, lemon', 'Tuberose, jasmine sambac, orange blossom, Bulgarian rose, orris', 'Tonka bean, cacao, vanilla, praline, sandalwood, musk, amber, cashmere wood, patchouli, cinnamon, cedar'] },
-      { k: 'fresca', name: ['Fres', 'ca'], c: '#E58A92', wall: [.84961, .64888, .32657], line: 'Delicate at first. A little more indulgent with time. Effortlessly intriguing.', price: '₹7,000', notes: ['Fruits', 'Apple', 'Whipped cream, vanilla'] }];
+      { k: 'fresca', name: ['Fres', 'ca'], c: '#E58A92', wall: [.84961, .64888, .3429], tall: 1.05, line: 'Delicate at first. A little more indulgent with time. Effortlessly intriguing.', price: '₹7,000', notes: ['Fruits', 'Apple', 'Whipped cream, vanilla'] }];
     let cur = -1, from = null;
     addEventListener('message', (e) => { if (e.source !== fx.contentWindow || !e.data || cur < 0) return;
       if (e.data.type === 'fusion-ready') { nx.classList.add('ready'); fx.contentWindow.postMessage({ type: 'fusion-play' }, location.origin); }
@@ -410,9 +410,9 @@ body.nx-open { overflow: hidden; }
         `<p class="pr">${d.price}<small>Extrait · 100 ml</small></p>`, `<p class="act"><button type="button" data-add="${d.name.join('')}">Add to bag →</button><a href="house-${d.k}.html">Scent journey</a></p>`].map((h, j) => h.replace(/^<(\w+)/, `<$1 style="--i:${j}"`)).join('');
       $('#nxNo').textContent = `0${i + 1} / 03`; $('#nxBag').textContent = bag; }
     // the 3D view is started only once nothing is moving, so neither the zoom nor the words ever stutter
-    async function start(i) { await wait(750); if (cur === i) load(`fusion.html?embed&niche&p=${i}&v=58`); }
+    async function start(i) { await wait(750); if (cur === i) load(`fusion.html?embed&niche&p=${i}&v=59`); }
     // where the wall picture must go for this bottle to stand where the 3D view will draw it
-    function aim(i, r) { const p = innerWidth < 760 ? { x: .5, y: .47, b: .34 } : { x: .58, y: .885, b: .6 }, [wx, wy, wh] = NX[i].wall, k = p.b * innerHeight / (wh * r.height);
+    function aim(i, r) { const p = innerWidth < 760 ? { x: .5, y: .47, b: .34 } : { x: .58, y: .885, b: .6 }, [wx, wy, wh] = NX[i].wall, k = p.b * (NX[i].tall || 1) * innerHeight / (wh * r.height);
       return `translate(${(p.x * innerWidth - wx * r.width * k).toFixed(1)}px, ${(p.y * innerHeight - wy * r.height * k).toFixed(1)}px) scale(${k.toFixed(4)})`; }
     const home = (r) => `translate(${r.left.toFixed(1)}px, ${r.top.toFixed(1)}px) scale(1)`;
     const place = (r) => { wall.style.width = `${r.width}px`; wall.style.height = `${r.height}px`; };
