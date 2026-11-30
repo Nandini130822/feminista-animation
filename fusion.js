@@ -93,10 +93,11 @@ const TURN = 1.6; // seconds for the turntable to bring the next bottle forward
 /* ── renderer, scene, camera ──────────────────────────────────────────── */
 const canvas = document.getElementById('gl');
 let renderer;
+const LITE = NICHE && qs.has('r');   // the graphics memory ran out once already: ask for much less of it
 try {
-  renderer = new THREE.WebGLRenderer({ canvas, antialias: true, powerPreference: 'high-performance' });
+  renderer = new THREE.WebGLRenderer({ canvas, antialias: !(NICHE || SPRAY), powerPreference: 'high-performance' });
 } catch (e) { document.body.classList.add('no-gl'); throw e; }
-renderer.setPixelRatio(Math.min(devicePixelRatio, PREVIEW || NICHE ? 1 : 1.75));
+renderer.setPixelRatio(Math.min(devicePixelRatio, PREVIEW || NICHE ? (LITE ? .66 : 1) : 1.75));
 renderer.toneMapping = THREE.ACESFilmicToneMapping;
 renderer.toneMappingExposure = 1.05;
 
@@ -107,7 +108,7 @@ scene.environment = pmrem.fromScene(new RoomEnvironment(), .04).texture;
 
 const camera = new THREE.PerspectiveCamera(32, 1, .1, 100);
 const composer = new EffectComposer(renderer);
-if (NICHE || SPRAY) { composer.renderTarget1.samples = composer.renderTarget2.samples = 4; }                          // smooth outlines
+if (NICHE || SPRAY) { composer.renderTarget1.samples = composer.renderTarget2.samples = LITE ? 0 : 4; }                          // smooth outlines
 composer.addPass(new RenderPass(scene, camera));
 const bloom = new UnrealBloomPass(new THREE.Vector2(1, 1), .45, .65, .9);
 composer.addPass(bloom); if (NICHE || (SPRAY && !qs.has('dark'))) bloom.enabled = false;      // the light, small-laptop path
@@ -373,7 +374,7 @@ function wallMat(m) { m.uniforms.uExp = { value: renderer.toneMappingExposure / 
   m.fragmentShader = `uniform sampler2D map; uniform float uFlash, uOpacity; uniform vec3 uColor; varying vec2 vUv; ${UNTONE}
     void main(){ vec4 t = texture2D(map, vUv); if (t.a < .02) discard; gl_FragColor = vec4(untone(t.rgb) * (1. + uFlash * .3) + uColor * uFlash * .12 * t.a, t.a * uOpacity); }`; }
 const loader = new THREE.TextureLoader();
-const loads = [];
+const loads = [], bottleIn = [], plateIn = []; let wanted = [];   // what each niche must have before it can be shown
 const rigs = PERFUMES.map((p, i) => {
   const group = new THREE.Group();
   const body = new THREE.Mesh(new THREE.PlaneGeometry(1, 1), bottleMat(false));
@@ -391,7 +392,7 @@ const rigs = PERFUMES.map((p, i) => {
   const spray = makeSprayer(p);
   group.add(mirror, body, cap, shaft, spray.g);
   scene.add(group);
-  let done; loads.push(new Promise((r) => { done = r; }));
+  let done; loads.push(bottleIn[i] = new Promise((r) => { done = r; }));
   const tex = loader.load(p.img, (tx) => { p.aspect = tx.image.width / tx.image.height; layout(rig); done(); }, undefined, () => done());
   tex.colorSpace = THREE.SRGBColorSpace; tex.anisotropy = 8;
   for (const m of mats) m.uniforms.map.value = tex;
@@ -404,9 +405,9 @@ const rigs = PERFUMES.map((p, i) => {
 const NZ = -.45, NPIC = [{ src: 'assets/niche-vers.webp', floor: .8301, cx: .5114, h: .4213 }, { src: 'assets/niche-locken.webp', floor: .8329, cx: .5022, h: .4396 }, { src: 'assets/niche-fresca.webp', floor: .8315, cx: .4952, h: .4513, tall: 1.05 }];
 const NVIEW = () => (innerWidth < 760 ? { x: .5, y: .4686, b: .34 } : { x: .58, y: .8824, b: .6 });   // a hair above the page's own numbers: the camera looks slightly down
 let nichePlane = null, nichePic = null;
-if (NICHE) { nichePic = NPIC[qs.has('p') ? +qs.get('p') : 1]; let done; loads.push(new Promise((r) => { done = r; }));
+if (NICHE) { nichePic = NPIC[qs.has('p') ? +qs.get('p') : 1];
   scene.background = new THREE.Color('#000'); backdrop.visible = floor.visible = pool.visible = track.visible = false; rigs.forEach((r) => { r.mirror.visible = false; });
-  let left = 3; NPIC.forEach((n) => { const d = () => { if (!--left) done(); }; n.tex = loader.load(n.src, d, undefined, d); n.tex.colorSpace = THREE.SRGBColorSpace; n.tex.generateMipmaps = false; n.tex.minFilter = THREE.LinearFilter; }); const tex = nichePic.tex;
+  NPIC.forEach((n, i) => { loads.push(plateIn[i] = new Promise((d) => { n.tex = loader.load(n.src, d, undefined, d); })); n.tex.colorSpace = THREE.SRGBColorSpace; n.tex.generateMipmaps = false; n.tex.minFilter = THREE.LinearFilter; }); const tex = nichePic.tex;
   nichePlane = new THREE.Mesh(new THREE.PlaneGeometry(1, 1), new THREE.ShaderMaterial({ depthWrite: false, uniforms: { map: { value: tex }, uExp: { value: renderer.toneMappingExposure / .6 } },
     vertexShader: 'varying vec2 vUv; void main(){ vUv = uv; gl_Position = projectionMatrix * modelViewMatrix * vec4(position, 1.); }',
     fragmentShader: `uniform sampler2D map; varying vec2 vUv; ${UNTONE}
@@ -429,10 +430,10 @@ const setU = (r, k, v) => { for (const m of r.mats) m.uniforms[k].value = v; };
 // ingredient photographs: cut-outs that always face the camera
 const PHOTO = {};
 function photoRec(key) {
-  if (PHOTO[key]) return PHOTO[key];
+  if (PHOTO[key]) { wanted.push(PHOTO[key].come); return PHOTO[key]; }
   const rec = PHOTO[key] = { aspect: 1, ok: false, fail: false, waiters: [] };
   const settle = () => { rec.waiters.forEach((f) => f()); rec.waiters = []; };
-  let done; loads.push(new Promise((r) => { done = r; }));
+  let done; loads.push(rec.come = new Promise((r) => { done = r; })); wanted.push(rec.come);
   rec.tex = loader.load(`assets/${NEW.has(key) || key.includes('-') ? 'ing2' : 'ing'}/${key}.webp`, (tx) => { rec.aspect = tx.image.width / tx.image.height; rec.ok = true; settle(); done(); },
     undefined, () => { rec.fail = true; settle(); done(); });
   rec.tex.colorSpace = THREE.SRGBColorSpace; rec.tex.anisotropy = 8;
@@ -625,7 +626,7 @@ function cast(idx) {
   current = PERFUMES[idx];
   // the previous notes drift away
   for (const it of items) if (!it.done && it.obj.visible) { it.leaveAt = 0; it.leaveFrom = it.obj.position.clone(); it.leaveScale = it.obj.scale.x; leaving.push(it); } else stage.remove(it.obj);
-  items = []; absorbed = 0; fused = false; crimped = false; opened = false; capped = false; sprayed = []; mist.clear(); plumeT = -1; plume.material.opacity = 0;
+  items = []; wanted = []; absorbed = 0; fused = false; crimped = false; opened = false; capped = false; sprayed = []; mist.clear(); plumeT = -1; plume.material.opacity = 0;
   labelsEl.innerHTML = '';
   paintClouds();
   const r = rigs[idx];
@@ -1110,10 +1111,17 @@ go(qs.has('p') ? +qs.get('p') : 1, true);
 let tierSent = 0;
 // one view, kept ready, shows whichever niche is asked for: set it, draw its first frame, then wait for play
 function setNiche(i) { hold = true; started = false; go(i, true); leaving.forEach((it) => stage.remove(it.obj)); leaving.length = 0; sparks.clear(); mist.clear();
+  NPIC.forEach((n, j) => { if (j !== i) n.tex.dispose(); }); Object.values(PHOTO).forEach((r) => { if (!wanted.includes(r.come)) r.tex.dispose(); });   // only this niche's pictures stay on the card
   nichePic = NPIC[i]; nichePlane.material.uniforms.map.value = nichePic.tex; rigs.forEach((r) => { r.cap.material.uniforms.uOpacity.value = 1; setU(r, 'uFlash', 0); });
   clock = 0; tierSent = 0; resize(); frame(0, 0); composer.render(); }
 // draw each niche, with everything that will appear in it, once while nobody is looking, so nothing has to be prepared on the click
-if (NICHE && parent !== window) Promise.all(loads).then(() => { for (const i of [0, 2, 1]) { setNiche(i); items.forEach((it) => { it.obj.visible = true; it.obj.scale.setScalar(.3); }); rigs[i].spray.g.visible = true; composer.render(); } setNiche(1); });
+// one niche at a time, and never once a niche has been asked for: a click must not wait for the other two
+let asked = 0; const within = (p, ms) => Promise.race([p, new Promise((r) => setTimeout(r, ms))]);
+const inHand = (i, ms) => Promise.all([within(Promise.all([bottleIn[i], plateIn[i]]), 8000), within(Promise.all(wanted), ms)]);   // an ingredient that is late simply joins when it comes
+async function prepare() { { const i = active; if (asked) return; await inHand(i, 8000); if (asked) return; setNiche(i); items.forEach((it) => { it.obj.visible = true; it.obj.scale.setScalar(.3); }); rigs[i].spray.g.visible = true; composer.render(); setNiche(i); } }
+if (NICHE && parent !== window) setTimeout(prepare, 0);
+canvas.addEventListener('webglcontextlost', () => { if (parent !== window) hold = true; parent.postMessage({ type: 'fusion-lost' }, '*'); });
+let alive = true;
 const BEATS = [['open', T.capOpen], ['atomiser', T.crimp], ['spray1', T.sprays[0] - .15], ['spray2', T.sprays[1] - .15], ['close', T.capClose]]; let beat = 0;
 let hold = EMBED && parent !== window && !SPRAY, started = !hold;
 if (SPRAY) still = true;                                          // rests, lit and closed, until the page says spray
@@ -1122,16 +1130,17 @@ function warmUp() { while (clock < T.done) { const dt = 1 / 30; clock += dt; clo
 function sprays_reset() { sprayed = []; opened = false; crimped = false; capped = false; }
 addEventListener('message', (e) => {
   const m = e.data || {};
-  if (m.type === 'fusion-play') { hold = false; last = performance.now(); if (!started) { started = true; clock = 0; cast(active); } }
+  if (m.type === 'fusion-play') { hold = paused = alive = false; last = performance.now(); if (!started) { started = true; clock = 0; cast(active); } }
   if (m.type === 'fusion-pause') hold = true;
-  if (m.type === 'fusion-niche' && NICHE) { setNiche(m.i); parent.postMessage({ type: 'fusion-set', i: m.i }, '*'); }
+  if (m.type === 'fusion-niche' && NICHE) { const n = ++asked; go(m.i, true); hold = true; inHand(m.i, 1600).then(() => { if (n !== asked) return; setNiche(m.i); parent.postMessage({ type: 'fusion-set', i: m.i }, '*'); }); }
   if (m.type === 'fusion-replay') { hold = false; clock = 0; tierSent = 0; cast(active); last = performance.now(); }
   if (m.type === 'fusion-spray' && SPRAY) { still = false; hold = false; clock = 1.15; beat = 0; sprays_reset(); last = performance.now(); }
   if (m.type === 'fusion-go' && m.i !== active) { started = true; go(m.i); }
 });
 // tell the page around us once every picture is in and a frame has been drawn, so it never shows an empty stage
 if (SPRAY && !qs.has('t')) Promise.all(loads).then(warmUp);
-if (EMBED && parent !== window) Promise.all(loads).then(() => requestAnimationFrame(() => requestAnimationFrame(() => parent.postMessage({ type: 'fusion-ready' }, '*'))));
+if (NICHE && parent !== window) parent.postMessage({ type: 'fusion-ready' }, '*');   // the niche is asked for by name, and answers when that one is in hand
+else if (EMBED && parent !== window) Promise.all(loads).then(() => requestAnimationFrame(() => requestAnimationFrame(() => parent.postMessage({ type: 'fusion-ready' }, '*'))));
 if (STAGE && !qs.has('t')) { turnT = 0; prevActive = -1; stageLanded = false; clock = -TURN * .75; }
 // ?t=8.5 jumps to that moment; add &still to freeze it
 if (qs.has('t')) {
@@ -1154,6 +1163,7 @@ function loop(now) {
   window.__fusion = { t: clock, T, active, turning: turnT < 1 };
   frame(clock, dt);
   composer.render();
+  if (NICHE && !alive) { alive = true; if (parent !== window) parent.postMessage({ type: 'fusion-alive' }, '*'); }
   if (SPRAY && !still && parent !== window) while (beat < BEATS.length && clock > BEATS[beat][1]) parent.postMessage({ type: 'fusion-step', step: BEATS[beat++][0] }, '*');
   if (NICHE && parent !== window) while (tierSent < 3 && clock > T.tier[tierSent]) parent.postMessage({ type: 'fusion-tier', i: tierSent++ }, '*');
   if (SPRAY && clock > T.done && !still) { still = true; if (parent !== window) parent.postMessage({ type: 'fusion-done' }, '*'); }

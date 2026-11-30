@@ -241,6 +241,7 @@ body.nx-open { overflow: hidden; }
 .nx-fx { position: absolute; inset: 0; width: 100%; height: 100%; border: 0; opacity: 0; transition: opacity .25s linear; pointer-events: none; }
 .nx-shade { background: linear-gradient(90deg, rgba(0, 0, 0, .8) 0, rgba(0, 0, 0, .55) 24%, rgba(0, 0, 0, 0) 40%); }
 .nx.on .nx-black, .nx.on .nx-fall, .nx.on .nx-shade, .nx.cov .nx-cover { opacity: 1; } .nx.ready.there .nx-fx { opacity: 1; }
+.nx::after { content: ''; position: absolute; left: 0; bottom: 0; height: 1px; width: 22%; background: linear-gradient(90deg, transparent, var(--c, #E8B860), transparent); opacity: 0; pointer-events: none; } .nx.there:not(.ready):not(.rest)::after { opacity: .9; animation: nxwait 1.8s ease-in-out infinite; } @keyframes nxwait { from { transform: translateX(-100%); } to { transform: translateX(455%); } }
 .nx-logo, .nx-top, .nx-foot { opacity: 0; transition: opacity .7s var(--ease); } .nx.there .nx-logo, .nx.there .nx-top, .nx.there .nx-foot { opacity: 1; }
 .nx-logo { position: absolute; left: clamp(22px, 3.8vw, 60px); top: 26px; } .nx-logo img { height: 50px; width: auto; }
 .nx-top { position: absolute; top: 26px; left: 58%; transform: translateX(-50%); display: flex; align-items: center; gap: 14px; padding: 13px 22px; border: 1px solid rgba(244, 236, 225, .14); background: rgba(20, 17, 16, .55); backdrop-filter: blur(8px); font: 500 12px/1 var(--sans); } .nx-top i { width: 3px; height: 3px; border-radius: 50%; background: currentColor; opacity: .5; } .nx-top b { display: inline-grid; place-items: center; min-width: 18px; height: 18px; margin-left: 4px; background: var(--c, #e2b795); color: #111; font-size: 10px; }
@@ -400,14 +401,21 @@ body.nx-open { overflow: hidden; }
       { k: 'fresca', name: ['Fres', 'ca'], c: '#E58A92', wall: [.84961, .64888, .3429], tall: 1.05, line: 'Delicate at first. A little more indulgent with time. Effortlessly intriguing.', price: '₹7,000', notes: ['Fruits', 'Apple', 'Whipped cream, vanilla'] }];
     let cur = -1, from = null;
     // the 3D view is made once, when the wall comes near, and kept; a click only tells it which niche, and to play
-    let up = false, set = -1, landed = false;
+    let up = false, set = -1, landed = false, live = false, lite = false, watch = 0, again = 0;
     const post = (m) => fx.contentWindow && fx.contentWindow.postMessage(m, location.origin);
-    const play = () => { if (landed && set === cur && cur >= 0) { nx.classList.add('ready'); post({ type: 'fusion-play' }); } };
-    const boot = () => { if (!fx.getAttribute('src')) fx.src = 'fusion.html?embed&niche&p=1&v=64'; };
-    const ask = (i) => { set = -1; if (up) post({ type: 'fusion-niche', i }); else boot(); };
+    const play = () => { if (landed && set === cur && cur >= 0) { nx.classList.add('ready'); post({ type: 'fusion-play' }); clearTimeout(watch); watch = setTimeout(stuck, 6000); } };
+    // played, and nothing moved: the 3D view is made afresh, twice at most
+    // it stopped, or the graphics memory ran out: the 3D view is made afresh, lighter, twice at most; after that the niche simply stays as it is
+    const load = (q) => { up = false; set = -1; live = true; fx.contentWindow.location.replace(`fusion.html?embed&niche&v=65${q}`); };
+    const stuck = () => { if (document.hidden) { watch = setTimeout(stuck, 6000); return; } if (cur < 0) return; nx.classList.remove('ready'); if (again > 1) { nx.classList.add('rest'); return; } again++; lite = true; load(`&p=${cur}&r=${again}`); };
+    const boot = () => { if (!live) load(`&p=${cur < 0 ? 1 : cur}${lite ? '&r=1' : ''}`); };
+    document.querySelectorAll('.pw-n[data-i]').forEach((a) => ['pointerenter', 'touchstart', 'focus'].forEach((t) => a.addEventListener(t, () => { boot(); if (up && cur < 0 && set !== +a.dataset.i) { set = -1; post({ type: 'fusion-niche', i: +a.dataset.i }); } }, { passive: true })));
+    const ask = (i) => { set = -1; nx.classList.remove('rest'); const film = $('#film'); if (film) film.pause(); if (up) post({ type: 'fusion-niche', i }); else boot(); };
     addEventListener('message', (e) => { if (e.source !== fx.contentWindow || !e.data) return;
       if (e.data.type === 'fusion-ready') { up = true; if (cur >= 0) ask(cur); }
       if (e.data.type === 'fusion-set') { set = e.data.i; play(); }
+      if (e.data.type === 'fusion-alive') clearTimeout(watch);
+      if (e.data.type === 'fusion-lost') { clearTimeout(watch); if (cur >= 0) stuck(); else { live = up = false; lite = true; set = -1; fx.contentWindow.location.replace('about:blank'); } }
       if (e.data.type === 'fusion-tier' && cur >= 0) { const row = box.querySelectorAll('dl div')[e.data.i]; if (row) row.classList.add('lit'); } });
     new IntersectionObserver((es, o) => { if (es.some((e) => e.isIntersecting)) { o.disconnect(); (window.requestIdleCallback || setTimeout)(boot, { timeout: 1500 }); } }, { rootMargin: '60% 0px' }).observe($('#collection-wall'));
     const still = matchMedia('(prefers-reduced-motion: reduce)').matches, wait = (ms) => new Promise((r) => setTimeout(r, ms));
@@ -426,7 +434,7 @@ body.nx-open { overflow: hidden; }
       if (push) history.pushState({ nx: i }, '', `#${NX[i].k}`); nx.focus({ preventScroll: true }); landed = false; fill(i); ask(i);
       if (!jump && !still) setTimeout(() => { if (cur === i) { landed = true; play(); } }, 950);                    // the film starts as the zoom comes to rest
       await zoom(home(r), aim(i, r), jump ? 1 : 1250); if (cur !== i) return; landed = true; nx.classList.add('there'); box.classList.add('on'); if (jump || still) play(); }
-    async function shut() { if (cur < 0) return; const i = cur; cur = -1; nx.classList.remove('there', 'ready'); box.classList.remove('on'); await wait(still ? 0 : 280); post({ type: 'fusion-pause' });
+    async function shut() { if (cur < 0) return; const i = cur; cur = -1; clearTimeout(watch); again = 0; const film = $('#film'); if (film) film.play().catch(() => {}); nx.classList.remove('there', 'ready'); box.classList.remove('on'); await wait(still ? 0 : 280); if (cur >= 0) return; post({ type: 'fusion-pause' });
       const r = frameEl.getBoundingClientRect(); place(r); nx.classList.remove('on'); await zoom(aim(i, r), home(r), 1100); if (cur >= 0) return; nx.hidden = true; document.body.classList.remove('nx-open'); document.body.style.paddingRight = ''; if (from && from.focus) from.focus({ preventScroll: true }); }
     const back = () => { if (history.state && history.state.nx !== undefined) history.back(); else { history.replaceState(null, '', location.pathname + location.search); shut(); } };
     async function turnTo(i) { nx.classList.add('cov'); cur = i; await wait(360); if (cur !== i) return; nx.classList.remove('ready'); wall.style.transform = aim(i, frameEl.getBoundingClientRect()); fill(i); ask(i); await wait(60); nx.classList.remove('cov'); box.classList.add('on'); }
