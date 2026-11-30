@@ -14,9 +14,11 @@ const qs = new URLSearchParams(location.search);
 const PREVIEW = qs.has('preview');
 const EMBED = qs.has('embed');
 const SPRAY = qs.has('spray');                                   // embedded on a perfume page: only cap off, two sprays, cap on
-const SOLO = qs.has('solo') || SPRAY;
+const NICHE = qs.has('niche');                                   // the House wall, opened full page: the bottle stands in its own niche
+const SOLO = qs.has('solo') || SPRAY || NICHE;
 if (SOLO) document.body.classList.add('solo');
 if (SPRAY) document.body.classList.add('spray-only');
+if (NICHE) document.body.classList.add('niche');
 if (SPRAY && !qs.has('dark')) document.body.classList.add('light');
 if (EMBED) document.body.classList.add('embed');
 const STAGE = document.body.dataset.mode === 'stage';
@@ -82,7 +84,7 @@ const T = {
   capClose: 12.2,                    // the cap goes back on
   done: 13.6, previewNext: 16,
 };
-if (SPRAY) Object.assign(T, { tier: [900, 901, 902], vortex: 950, fuse: -3, capOpen: 1.55, crimp: 2.15, reveal: 2.3, capRest: 2.5, sprays: [3.35, 4.05], capClose: 4.9, done: 6.4 });
+if (SPRAY) Object.assign(T, { tier: [900, 901, 902], vortex: 950, fuse: -3, capOpen: 1.55, capRest: 2.7, crimp: 3.7, reveal: 3.9, sprays: [5.6, 7.5], capClose: 9.6, done: 12 });
 const TURN = 1.6; // seconds for the turntable to bring the next bottle forward
 
 /* ── renderer, scene, camera ──────────────────────────────────────────── */
@@ -370,6 +372,14 @@ const rigs = PERFUMES.map((p, i) => {
   layout(rig);
   return rig;
 });
+// the niche: a picture of the emptied niche on a plane just behind the bottle, sized so the bottle stands on its floor
+const NZ = -.45, NH = 6.95, NPIC = [{ src: 'assets/niche-vers.webp', floor: .8513, cx: .5111 }, { src: 'assets/niche-locken.webp', floor: .8503, cx: .5004 }, { src: 'assets/niche-fresca.webp', floor: .8584, cx: .4946 }];
+let nichePlane = null, nichePic = null;
+if (NICHE) { nichePic = NPIC[qs.has('p') ? +qs.get('p') : 1]; let done; loads.push(new Promise((r) => { done = r; }));
+  scene.background = new THREE.Color('#000'); backdrop.visible = floor.visible = pool.visible = track.visible = false; rigs.forEach((r) => { r.mirror.visible = false; });
+  const tex = loader.load(nichePic.src, done, undefined, done); tex.colorSpace = THREE.SRGBColorSpace; tex.anisotropy = 8;
+  nichePlane = new THREE.Mesh(new THREE.PlaneGeometry(1, 1), new THREE.MeshBasicMaterial({ map: tex, color: new THREE.Color(1.25, 1.25, 1.25), depthWrite: false })); nichePlane.renderOrder = -20; scene.add(nichePlane);
+  const foot = new THREE.Mesh(new THREE.PlaneGeometry(2.1, .7), new THREE.MeshBasicMaterial({ color: '#000', alphaMap: glowTex, transparent: true, opacity: .75, depthWrite: false })); foot.rotation.x = -Math.PI / 2; foot.position.set(0, FLOOR_Y + .004, 0); foot.renderOrder = -10; scene.add(foot); }
 function layout(r) {
   const asp = r.p.aspect || .45, s = r.scale, H = BOTTLE_H * s, w = H * asp, c = r.p.cap;
   r.w = w;
@@ -797,11 +807,11 @@ function frame(t, dt) {
   const rest = easeInOut(clamp01((t - T.capRest) / 1));
   const capBack = clamp01((t - T.capClose) / 1.2);
   const hx = open * .16, hy = r.capBase + open * (.5 + Math.sin(t * 1.4) * .04), hr = -open * (.24 + Math.sin(t * 1.1) * .03);
-  const restX = r.w * .5 + r.cap.scale.x * .6 + .15, restY = FLOOR_Y + r.cap.scale.y / 2;
-  let cx = THREE.MathUtils.lerp(hx, restX, rest), cy = THREE.MathUtils.lerp(hy, restY, rest) + Math.sin(Math.PI * rest) * .3, cz = .002 + rest * .3, cr = hr * (1 - rest);
+  const restX = NICHE ? [.62, .74, .6][active] : r.w * .5 + r.cap.scale.x * .6 + .15, restY = FLOOR_Y + r.cap.scale.y / 2 + (NICHE ? .035 : 0), restZ = NICHE ? .12 : .3;
+  let cx = THREE.MathUtils.lerp(hx, restX, rest), cy = THREE.MathUtils.lerp(hy, restY, rest) + Math.sin(Math.PI * rest) * .3, cz = .002 + rest * restZ, cr = hr * (1 - rest);
   if (capBack > 0) {
     const above = r.capBase + .32;
-    if (capBack < .72) { const u = easeInOut(capBack / .72); cx = THREE.MathUtils.lerp(restX, 0, u); cy = THREE.MathUtils.lerp(restY, above, u) + Math.sin(Math.PI * u) * .35; cz = THREE.MathUtils.lerp(.302, .05, u); }
+    if (capBack < .72) { const u = easeInOut(capBack / .72); cx = THREE.MathUtils.lerp(restX, 0, u); cy = THREE.MathUtils.lerp(restY, above, u) + Math.sin(Math.PI * u) * .35; cz = THREE.MathUtils.lerp(restZ + .002, .05, u); }
     else { const u = easeIn((capBack - .72) / .28); cx = 0; cy = above + (r.capBase - above) * u; cz = .05 * (1 - u) + .002; }
     cr = 0;
   }
@@ -816,7 +826,7 @@ function frame(t, dt) {
   for (const st of T.sprays) { const k = (t - st) / .35; if (k >= 0 && k < 1) press = Math.sin(Math.PI * k); }
   r.spray.actuator.position.y = .37 - press * .09;
   if (t > T.crimp + .8 && !crimped) { crimped = true; burstAt(r.neckY + r.W * .25, PREVIEW ? 40 : 70, new THREE.Color('#fff3dc'), .7); }
-  T.sprays.forEach((st, i) => { if (t > st && !sprayed[i]) { sprayed[i] = true; spray(r); if (SPRAY && !i && !still && parent !== window) parent.postMessage({ type: 'fusion-sprayed' }, '*'); } });
+  T.sprays.forEach((st, i) => { if (t > st && !sprayed[i]) { sprayed[i] = true; spray(r); } });
   if (closed && !capped) { capped = true; burstAt(r.capBase - r.cap.scale.y * .4, PREVIEW ? 30 : 50, new THREE.Color('#fff3dc'), .5); }
   rigs.forEach((o) => { if (o !== r) { o.cap.position.set(0, o.capBase, .002); o.cap.rotation.z = 0; o.spray.g.visible = false; o.shaft.material.opacity = 0; } });
   r.shaft.material.opacity = open * (1 - smooth(T.fuse - .3, T.crimp, t)) * (.22 + Math.sin(t * 3) * .03);
@@ -895,7 +905,7 @@ function frame(t, dt) {
       const d = camera.position.distanceTo(it.obj.position);
       const left = sx < 0, off = it.s * .42 * pxPerUnit / d + 4;
       const x = (tmpL.x * .5 + .5) * innerWidth + (left ? -off : off), y = (-tmpL.y * .5 + .5) * innerHeight;
-      it.label.classList.toggle('left', left);
+      it.label.classList.toggle('left', left); if (NICHE) it.label.style.visibility = innerWidth < 760 || (left && x < innerWidth * .38 + 120) ? 'hidden' : 'visible';   // never over the words on the left
       it.label.style.transform = `translate(${x.toFixed(1)}px, ${y.toFixed(1)}px)${left ? ' translateX(-100%)' : ''}`;
     }
   }
@@ -1017,9 +1027,13 @@ function resize() {
   camera.aspect = w / h;
   const halfH = Math.tan(THREE.MathUtils.degToRad(camera.fov / 2));
   baseDist = Math.max(2.55 / halfH, 2.9 / (halfH * camera.aspect));
+  if (NICHE) { baseDist = Math.max(2.5 / halfH, 1.95 / (halfH * camera.aspect)); const k = (baseDist + (-NZ)) / baseDist, cy = .35, ph = NH * k, pw = ph * 1.6;
+    nichePlane.scale.set(pw, ph, 1); nichePlane.position.set((.5 - nichePic.cx) * pw, cy + (FLOOR_Y - cy) * k + (nichePic.floor - .5) * ph, NZ); }
   if (SPRAY) baseDist = Math.max(BOTTLE_H / (2 * halfH * .56), 2.75 / (halfH * camera.aspect));
   if (STAGE) { baseDist = Math.max(BOTTLE_H / (2 * halfH * (w < 760 ? .36 : LAB ? .56 : .5)), 3.1 / (halfH * camera.aspect)); stageBg.material.uniforms.uScreen.value = w / h; }
-  if (w < 760 && !STAGE) camera.setViewOffset(w, h, 0, h * .1, w, h); else camera.clearViewOffset();
+  if (NICHE && w < 760) camera.setViewOffset(w, h, 0, h * .2, w, h);
+  else if (NICHE) camera.setViewOffset(w, h, -w * .08, 0, w, h);
+  else if (w < 760 && !STAGE) camera.setViewOffset(w, h, 0, h * .1, w, h); else camera.clearViewOffset();
   camera.updateProjectionMatrix();
   sparks.mat.uniforms.uScale.value = h * renderer.getPixelRatio() * .9;
   mist.mat.uniforms.uScale.value = h * renderer.getPixelRatio() * .9;
@@ -1042,6 +1056,8 @@ document.addEventListener('visibilitychange', () => { paused = document.hidden; 
 
 go(qs.has('p') ? +qs.get('p') : 1, true);
 // inside another page: wait until it says play, restart from the beginning the first time
+let tierSent = 0;
+const BEATS = [['open', T.capOpen], ['atomiser', T.crimp], ['spray1', T.sprays[0] - .15], ['spray2', T.sprays[1] - .15], ['close', T.capClose]]; let beat = 0;
 let hold = EMBED && parent !== window && !SPRAY, started = !hold;
 if (SPRAY) still = true;                                          // rests, lit and closed, until the page says spray
 // run the whole short sequence once, unseen, so the resting bottle is already in its warm light
@@ -1051,7 +1067,8 @@ addEventListener('message', (e) => {
   const m = e.data || {};
   if (m.type === 'fusion-play') { hold = false; last = performance.now(); if (!started) { started = true; clock = 0; cast(active); } }
   if (m.type === 'fusion-pause') hold = true;
-  if (m.type === 'fusion-spray' && SPRAY) { still = false; hold = false; clock = 1.15; sprays_reset(); last = performance.now(); }
+  if (m.type === 'fusion-replay') { hold = false; clock = 0; tierSent = 0; cast(active); last = performance.now(); }
+  if (m.type === 'fusion-spray' && SPRAY) { still = false; hold = false; clock = 1.15; beat = 0; sprays_reset(); last = performance.now(); }
   if (m.type === 'fusion-go' && m.i !== active) { started = true; go(m.i); }
 });
 // tell the page around us once every picture is in and a frame has been drawn, so it never shows an empty stage
@@ -1071,12 +1088,14 @@ function loop(now) {
   requestAnimationFrame(loop);
   if (paused || hold) return;
   if (still) { frame(clock, 0); window.__fusion = { t: clock, T, active, turning: false }; composer.render(); return; }
-  const dt = Math.min(.05, (now - last) / 1000); last = now;
+  const dt = Math.min(SPRAY ? .2 : .05, (now - last) / 1000); last = now;
   clock += dt; clockTotal += dt;
   if ((PREVIEW || STAGE) && clock > (STAGE ? T.done + (LAB ? 3.2 : 2.4) : T.previewNext)) next();
   window.__fusion = { t: clock, T, active, turning: turnT < 1 };
   frame(clock, dt);
   composer.render();
+  if (SPRAY && !still && parent !== window) while (beat < BEATS.length && clock > BEATS[beat][1]) parent.postMessage({ type: 'fusion-step', step: BEATS[beat++][0] }, '*');
+  if (NICHE && parent !== window) while (tierSent < 3 && clock > T.tier[tierSent]) parent.postMessage({ type: 'fusion-tier', i: tierSent++ }, '*');
   if (SPRAY && clock > T.done && !still) { still = true; if (parent !== window) parent.postMessage({ type: 'fusion-done' }, '*'); }
 }
 requestAnimationFrame(loop);

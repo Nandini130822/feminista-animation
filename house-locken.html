@@ -41,24 +41,7 @@ h1, h2, h3, p, figure, ul, ol { margin: 0; padding: 0; } li { list-style: none; 
 /* ── left: the bottle ── */
 .left { position: sticky; top: 110px; }
 .stage { position: relative; height: min(64vh, 620px); min-height: 400px; background: radial-gradient(58% 54% at 50% 58%, #fff 0%, var(--pale) 72%, var(--ivory) 100%); overflow: hidden; }
-.halo { position: absolute; left: 50%; top: 56%; width: 78%; aspect-ratio: 1; transform: translate(-50%, -50%); border-radius: 50%; background: radial-gradient(closest-side, rgba(var(--tint), .36), rgba(var(--tint), 0)); }
-.mist { position: absolute; inset: 0; width: 100%; height: 100%; z-index: 6; pointer-events: none; -webkit-mask-image: radial-gradient(ellipse 62% 66% at 50% 52%, #000 58%, transparent 100%); mask-image: radial-gradient(ellipse 62% 66% at 50% 52%, #000 58%, transparent 100%); }
 .bottle { --bh: min(46vh, 440px); position: absolute; z-index: 3; left: 50%; bottom: 9%; height: var(--bh); aspect-ratio: 486 / 935; transform: translateX(-50%); cursor: pointer; -webkit-tap-highlight-color: transparent; }
-.bottle::after { content: ''; position: absolute; left: 8%; right: 8%; bottom: -3%; height: 7%; background: radial-gradient(closest-side, rgba(60, 30, 10, .28), rgba(60, 30, 10, 0)); filter: blur(4px); z-index: -1; }
-.bottle img { position: absolute; inset: 0; width: 100%; height: 100%; pointer-events: none; user-select: none; }
-.body { clip-path: inset(16.35% 0 0 0); }
-.cap { clip-path: inset(0 0 83.35% 0); z-index: 4; transform-origin: 50% 8.3%; transition: transform 1s var(--ease); will-change: transform; }
-.bottle.open .cap { transform: translate(34%, -24%) rotate(14deg); }
-.bottle.away .cap { transform: translate(80%, 81.5%) rotate(0deg); transition-duration: 1.1s; }
-/* the atomiser under the cap: a ferrule, a stem, the button that presses */
-.pump { position: absolute; z-index: 2; left: 50%; bottom: 82.90%; width: 21.1%; transform: translateX(-50%); opacity: 0; transition: opacity .35s; }
-.bottle.open .pump, .bottle.away .pump { opacity: 1; }
-.pump i { display: block; margin: 0 auto; }
-.pump .btn { width: 62%; aspect-ratio: 1 / .62; background: linear-gradient(90deg, #0000 0, #fff5 30%, #0000 55%, #0003 100%), #e2c27c; border-radius: 12% 12% 4% 4% / 22% 22% 6% 6%; position: relative; transition: transform .16s ease-out; }
-.pump .btn::after { content: ''; position: absolute; left: -4%; top: 34%; width: 9%; aspect-ratio: 1; border-radius: 50%; background: #0a0a0a; }
-.pump.press .btn { transform: translateY(26%); }
-.pump .stem { width: 14%; aspect-ratio: 1 / .7; background: linear-gradient(90deg, #0004, #fff7 40%, #0003), #e2c27c; }
-.pump .fer { width: 100%; aspect-ratio: 1 / .3; background: linear-gradient(90deg, #0005 0, #fff8 28%, #0000 52%, #0005 100%), #e2c27c; border-radius: 6% / 20%; box-shadow: inset 0 -2px 0 #0003, inset 0 2px 0 #fff5; }
 /* the invitation */
 .hint { position: absolute; z-index: 7; left: 50%; top: 3.2%; transform: translateX(-50%); display: flex; align-items: center; gap: 10px; padding: 9px 16px 9px 12px; background: #fff; border: 1px solid var(--line); font: 600 9.5px/1 var(--sans); letter-spacing: .14em; text-transform: uppercase; white-space: nowrap; pointer-events: none; transition: opacity .5s, transform .6s var(--ease); }
 .hint b { position: relative; width: 8px; height: 8px; border-radius: 50%; background: var(--wine); } .hint b::after { content: ''; position: absolute; inset: -6px; border-radius: 50%; border: 1px solid var(--wine); animation: ping 1.8s var(--ease) infinite; }
@@ -74,15 +57,17 @@ h1, h2, h3, p, figure, ul, ol { margin: 0; padding: 0; } li { list-style: none; 
 .id { padding: 22px 4px 0; text-align: center; }
 .id .serif { margin: 6px 0 6px; } .id > p:not(.label) { color: var(--mute); max-width: 44ch; margin-inline: auto; }
 .tiers { margin-top: 18px; display: grid; gap: 8px; text-align: left; }
-.tiers div { display: grid; grid-template-columns: 52px 1fr; gap: 10px; align-items: start; } .tiers b { padding-top: 6px; font: 600 9px/1 var(--sans); letter-spacing: .16em; text-transform: uppercase; color: var(--mute); }
+.tiers div { display: grid; grid-template-columns: 70px 1fr; gap: 10px; align-items: start; } .tiers b { padding-top: 6px; font: 600 9px/1 var(--sans); letter-spacing: .16em; text-transform: uppercase; color: var(--mute); }
 .tiers span { display: flex; flex-wrap: wrap; gap: 5px; } .tiers em { padding: 5px 10px; border: 1px solid var(--line); font: 500 10.5px/1.2 var(--sans); font-style: normal; transition: background .5s, color .5s, border-color .5s; } .tiers em.on { background: var(--noir); color: #fff; border-color: var(--noir); }
 .buy { display: flex; justify-content: center; align-items: center; gap: 22px; flex-wrap: wrap; margin-top: 22px; } .buy b { font-weight: 600; }
 
 /* ── right: the journey ── */
 .panel { position: relative; min-height: min(78vh, 760px); padding: clamp(20px, 2.4vw, 36px); background: var(--pale); }
-.wait { position: absolute; inset: 0; display: grid; place-content: center; justify-items: center; gap: 12px; padding: 30px; text-align: center; transition: opacity .6s; }
-.wait svg { width: 26px; height: 26px; fill: none; stroke: var(--wine); stroke-width: 1; margin-bottom: 6px; animation: twinkle 3s ease-in-out infinite; } @keyframes twinkle { 50% { transform: scale(.82) rotate(20deg); opacity: .6; } }
-.wait p { max-width: 40ch; color: var(--mute); }
+.wait { position: absolute; inset: 0; padding: clamp(60px, 12vh, 120px) clamp(24px, 4vw, 64px) 30px; transition: opacity .6s; }
+.seg { display: grid; grid-template-columns: repeat(5, 1fr); gap: 6px; max-width: 420px; margin-bottom: clamp(26px, 4vh, 44px); } .seg i { position: relative; height: 2px; background: var(--line); overflow: hidden; } .seg i::after { content: ''; position: absolute; inset: 0; background: var(--wine); transform: scaleX(0); transform-origin: left; transition: transform .5s var(--ease); } .seg i.done::after { transform: none; }
+.seg i.on::after { transform: none; transition: transform var(--d, 1.6s) linear; }
+.tell { transition: opacity .35s var(--ease), transform .6s var(--ease); } .tell.out { opacity: 0; transform: translateY(10px); }
+.tell .serif { margin: 12px 0 16px; font-size: clamp(28px, 3.2vw, 46px); } .tell p:last-child { max-width: 46ch; font-size: 15px; line-height: 1.75; color: rgba(9, 9, 9, .74); }
 .live-on .wait { opacity: 0; pointer-events: none; }
 .jr { opacity: 0; transform: translateY(14px); transition: opacity .8s var(--ease) .2s, transform 1s var(--ease) .2s; } .live-on .jr { opacity: 1; transform: none; }
 .jr-head { display: flex; justify-content: space-between; align-items: flex-start; gap: 16px; }
@@ -104,7 +89,13 @@ h1, h2, h3, p, figure, ul, ol { margin: 0; padding: 0; } li { list-style: none; 
 .steps small { display: block; font: 600 10px/1.3 var(--sans); letter-spacing: .08em; } .steps small + small { font-weight: 500; font-size: 8.5px; letter-spacing: .14em; text-transform: uppercase; margin-top: 2px; }
 .steps b { display: block; font: 400 15.5px/1.25 var(--serif); } .steps p { font-size: 11px; margin-top: 2px; }
 .foot { display: grid; grid-template-columns: 1fr auto; gap: 24px; align-items: end; margin-top: 22px; }
-.acc div { display: grid; grid-template-columns: 76px 1fr; align-items: center; gap: 10px; font-size: 11px; padding: 2px 0; } .acc s { display: block; height: 3px; background: var(--line); position: relative; } .acc s::after { content: ''; position: absolute; left: 0; top: 0; bottom: 0; width: var(--v); background: var(--noir); transform-origin: left; transform: scaleX(0); transition: transform 1.4s var(--ease) .4s; } .live-on .acc s::after { transform: none; }
+.prof { display: grid; grid-template-columns: 1fr 96px; gap: clamp(20px, 3vw, 44px); margin-top: 24px; }
+.acc div { display: grid; grid-template-columns: 74px 1fr 26px; align-items: center; gap: 12px; padding: 4px 0; font-size: 11.5px; } .acc u { text-decoration: none; text-align: right; font-weight: 600; font-size: 11px; }
+.acc s { display: block; height: 7px; border-radius: 7px; background: rgba(9, 9, 9, .07); overflow: hidden; } .acc s::after { content: ''; display: block; height: 100%; border-radius: 7px; width: calc(var(--v, 0) * 1%); background: var(--c); }
+.proj { display: grid; justify-items: center; align-content: start; gap: 10px; text-align: center; } .proj div { position: relative; width: 34px; height: 118px; border-radius: 34px; background: #fff; border: 1px solid var(--line); overflow: hidden; } .proj div i { position: absolute; left: 4px; right: 4px; bottom: 4px; height: calc((100% - 8px) * var(--v, 0)); border-radius: 30px; background: linear-gradient(0deg, var(--wine), #B4476B 55%, var(--sand)); } .proj b { font: 600 10.5px/1.3 var(--sans); }
+.steps li { position: relative; } .steps li.on::after { content: ''; position: absolute; left: 0; bottom: -1px; height: 2px; width: calc(var(--f, 0) * 100%); background: var(--wine); }
+.foot { grid-template-columns: 1fr auto !important; align-items: center !important; } .foot .speed { justify-self: start; }
+.tiers b small { display: block; margin-top: 5px; font: 500 9.5px/1.3 var(--sans); letter-spacing: .02em; text-transform: none; color: var(--noir); } .lasts { margin-top: 14px; font: 600 10.5px/1 var(--sans); letter-spacing: .14em; text-transform: uppercase; color: var(--wine) !important; }
 .ctl { display: grid; gap: 10px; justify-items: end; } .speed { display: flex; border: 1px solid var(--line); background: #fff; } .speed button { padding: 8px 12px; font: 600 9px/1 var(--sans); letter-spacing: .14em; text-transform: uppercase; color: var(--mute); } .speed button.on { background: var(--noir); color: #fff; }
 .ctl .row { display: flex; gap: 8px; } .ctl .box { padding: 11px 16px; font-size: 9.5px; }
 
@@ -120,10 +111,9 @@ footer { padding: 26px var(--edge); border-top: 1px solid var(--line); display: 
 .tiers, .buy { transition: opacity 1.4s cubic-bezier(.6, 0, .2, 1) .5s; } .wrap.pre .tiers, .wrap.pre .buy { opacity: 0; pointer-events: none; }
 .bottle, .halo, .id, .panel, .hint { will-change: transform; }
 /* the stage is the Fusion renderer: dark, lit, the bottle sprays in 3D */
-.stage { background: #F6EEE9 !important; overflow: hidden !important; }
+.stage { background: #F2EEEB !important; overflow: hidden !important; }
 .fx { position: absolute; left: 0; top: 0; width: 100%; height: 124%; border: 0; pointer-events: none; opacity: 0; transition: opacity .9s var(--ease); } .stage.fxon .fx { opacity: 1; }
-.poster { position: absolute; left: 50%; top: 16%; height: 58%; width: auto; transform: translateX(-50%); filter: brightness(.95) drop-shadow(0 18px 24px rgba(0, 0, 0, .5)); transition: opacity .9s var(--ease); } .stage.fxon .poster { opacity: 0; }
-.bottle { background: none !important; } .bottle::after { display: none; }
+.poster { position: absolute; left: 50%; top: 21.5%; height: 59.5%; width: auto; transform: translateX(-50%); transition: opacity .9s var(--ease); } .stage.fxon .poster { opacity: 0; }
 .left { width: var(--lw, auto); }
 .wrap.pre .left { justify-self: center; transform: scale(1.12); transform-origin: 50% 0; }
 .wrap.pre .stage { height: min(64vh, 620px); }
@@ -134,10 +124,10 @@ footer { padding: 26px var(--edge); border-top: 1px solid var(--line); display: 
   .wrap.pre .bottle { --bh: min(48vh, 420px); }
   .bar nav { gap: 16px; overflow-x: auto; justify-content: flex-start; scrollbar-width: none; white-space: nowrap; } .bar-top img { height: 36px; }
   .wrap { grid-template-columns: 1fr; } .left { position: static; } .stage { height: 62vh; } .bottle { --bh: min(40vh, 360px); }
-  .air { grid-template-columns: 1fr 1fr; } .steps li { grid-template-columns: 12px 84px 1fr; } .foot { grid-template-columns: 1fr; } .ctl { justify-items: start; }
+  .air { grid-template-columns: 1fr 1fr; } .steps li { grid-template-columns: 12px 84px 1fr; } .foot { grid-template-columns: 1fr !important; } .ctl { justify-items: start; } .panel { min-height: 560px; }
   .bub { width: 64px; margin-left: -32px; } .bub i { width: 44px; height: 44px; }
 }
-@media (prefers-reduced-motion: reduce) { .cap, .bub, .jr { transition-duration: .01s; } .bub i, .hint b::after, .wait svg { animation: none; } }
+@media (prefers-reduced-motion: reduce) { .cap, .bub, .jr { transition-duration: .01s; } .bub i, .hint b::after { animation: none; } }
 </style>
 </head>
 <body>
@@ -157,23 +147,24 @@ footer { padding: 26px var(--edge); border-top: 1px solid var(--line); display: 
       <div class="stage" id="stage">
         <p class="hint"><b></b>Click the bottle</p>
         <img class="poster" src="assets/locken-cut.webp" alt="" aria-hidden="true">
-        <iframe class="fx" id="fx" src="fusion.html?embed&amp;spray&amp;p=1&amp;v=39" title="Locken: the cap lifts and it sprays" tabindex="-1"></iframe>
+        <iframe class="fx" id="fx" src="fusion.html?embed&amp;spray&amp;p=1&amp;v=43" title="Locken: the cap lifts and it sprays" tabindex="-1"></iframe>
         <div class="bottle" id="bottle" role="button" tabindex="0" aria-label="Spray Locken"></div>
-        <canvas class="mist" id="mist"></canvas>
       </div>
       <div class="id">
         <p class="label">Feminista · The Magnetic · Extrait de parfum</p>
         <h2 class="serif">Locken</h2>
         <p>Beneath the familiar lies something unexpected. A depth that reveals itself slowly.</p>
+        <p class="lasts">Lasts 12 hours</p>
         <div class="tiers" id="tiers"></div>
         <p class="buy"><b>₹8,000 · 100 ml</b><button class="box" type="button" id="add">Add to bag</button><a class="u" href="luxe/product.html?p=locken">Full details</a></p>
       </div>
     </div>
 
     <div class="panel" id="panel">
-      <div class="wait"><svg viewBox="0 0 24 24"><path d="M12 2c.6 5.4 4.6 9.400 10 10-5.400.6-9.400 4.600-10 10-.6-5.400-4.600-9.400-10-10 5.400-.6 9.400-4.600 10-10z"/></svg>
-        <h3 class="serif" style="font-size:clamp(22px,2.2vw,30px)">Waiting for the first spray</h3>
-        <p>Click the bottle. The cap lifts, Locken opens, evolves and dries down, from the first burst to the last whisper on skin.</p></div>
+      <div class="wait" id="wait" aria-live="polite">
+        <div class="seg" id="seg"><i></i><i></i><i></i><i></i><i></i></div>
+        <div class="tell" id="tell"><p class="label" id="tk">What is happening</p><h3 class="serif" id="th"></h3><p id="tp"></p></div>
+      </div>
       <div class="jr">
         <div class="jr-head"><div><p class="label">Time on skin</p><p class="clock" id="clock">0 min</p></div><span class="pill swap" id="pill">Opening</span></div>
         <p class="label when swap" id="when"></p>
@@ -182,11 +173,9 @@ footer { padding: 26px var(--edge); border-top: 1px solid var(--line); display: 
         <h4 style="margin-top:16px">It feels like…</h4><div class="feels swap" id="feels"></div>
         <h4>Notes in the air right now</h4><div class="air" id="air"></div>
         <h4>How it evolves over time</h4><ol class="steps" id="steps"></ol>
-        <div class="foot">
-          <div class="acc" id="acc"><h4>Character</h4></div>
-          <div class="ctl"><div class="speed" id="speed"><button type="button" data-s=".5">Slow</button><button type="button" data-s="1" class="on">Normal</button><button type="button" data-s="2.5">Fast</button></div>
-            <div class="row"><button class="box ghost" type="button" id="pause">Pause</button><button class="box" type="button" id="again">Spray again</button></div></div>
-        </div>
+        <div class="prof"><div class="acc" id="acc"><h4>Accord profile</h4></div><div class="proj"><h4>Projection</h4><div id="proj"><i></i></div><b id="projT">Arm’s length</b></div></div>
+        <div class="foot"><div class="speed" id="speed"><button type="button" data-s=".5">Slow</button><button type="button" data-s="1" class="on">Normal</button><button type="button" data-s="2.5">Fast</button></div>
+          <div class="ctl"><div class="row"><button class="box ghost" type="button" id="pause">Pause</button><button class="box" type="button" id="again">Spray again</button></div></div></div>
       </div>
     </div>
   </div>
@@ -195,40 +184,15 @@ footer { padding: 26px var(--edge); border-top: 1px solid var(--line); display: 
 <div class="toast" id="toast"></div>
 
 <script>
-  const D = {"name": "Locken", "tint": "226, 183, 149", "mist": [196, 138, 58], "notes": [["Almond", "Coffee", "Bergamot", "Lemon"], ["Tuberose", "Jasmine Sambac", "Orange Blossom", "Bulgarian Rose", "Orris"], ["Tonka Bean", "Cacao", "Vanilla", "Praline", "Sandalwood", "Musk", "Amber", "Cashmere Wood", "Patchouli", "Cinnamon", "Cedar"]], "accords": [["Gourmand", 86], ["Sweet", 74], ["Floral", 70], ["Woody", 60], ["Amber", 54], ["Citrus", 30]], "phases": [["0–15 min", "Top notes", "Almond & Coffee", "Bitter-sweet almond and freshly ground coffee arrive first, cut by the brightness of bergamot and lemon. Warm, and wide awake.", ["An espresso at a marble counter", "Citrus peel, just twisted", "The first minute of an evening"], [["Almond", 95], ["Coffee", 90], ["Bergamot", 70], ["Lemon", 62]]], ["15–60 min", "Top notes fade, heart opens", "White Flowers Arrive", "The citrus lifts away and the florals step forward: creamy tuberose, jasmine sambac and orange blossom, with almond still humming underneath.", ["A bouquet carried indoors", "Warm skin, cool petals", "Silk at the collarbone"], [["Tuberose", 82], ["Jasmine Sambac", 74], ["Orange Blossom", 66], ["Almond", 48], ["Coffee", 36], ["Bergamot", 18]]], ["1–3 h", "Heart", "The Luminous Heart", "Tuberose and Bulgarian rose at full bloom, powdered softly by orris. This is the Locken people stop to ask about.", ["A room that turns to look", "Petals over warm almond", "Candlelight on white linen"], [["Tuberose", 92], ["Bulgarian Rose", 86], ["Jasmine Sambac", 78], ["Orris", 64], ["Orange Blossom", 58], ["Vanilla", 30]]], ["3–6 h", "Base notes emerge", "Gourmand Warmth", "Tonka, cacao, vanilla and praline rise through the flowers, and cinnamon adds a low glow. Sweet, but never just sweet.", ["Dark chocolate, still warm", "A cashmere wrap", "The last table at dinner"], [["Vanilla", 88], ["Tonka Bean", 82], ["Cacao", 76], ["Praline", 70], ["Cinnamon", 52], ["Bulgarian Rose", 34]]], ["6–8 h +", "Dry-down", "The Lingering Trail", "What stays: sandalwood, cashmere wood and cedar, wrapped in amber, musk and a trace of patchouli. Close, warm, remembered.", ["Skin, only warmer", "A scarf the next morning", "Wood, amber, a little sweetness"], [["Sandalwood", 84], ["Amber", 78], ["Musk", 72], ["Cashmere Wood", 66], ["Cedar", 50], ["Patchouli", 40]]]]}, IMG = {"Almond": "almond", "Coffee": "coffee", "Bergamot": "bergamot", "Lemon": "lemon", "Tuberose": "tuberose", "Jasmine Sambac": "jasmine", "Orange Blossom": "orangeblossom", "Bulgarian Rose": "rose", "Orris": "iris", "Tonka Bean": "tonka", "Cacao": "cacao", "Vanilla": "vanilla", "Sandalwood": "sandalwood", "Amber": "amber", "Cashmere Wood": "woodchips", "Patchouli": "patchouli", "Cinnamon": "cinnamon", "Cedar": "cedar", "Cardamom": "cardamom", "Ginger": "ginger", "Candied Fruits": "candied", "White Flowers": "jasmine", "Benzoin": "benzoin", "Fruits": "raspberry", "Apple": "apple", "Whipped Cream": "cream-warm"};
+  const D = {"name": "Locken", "edge": [0, 15, 120, 300, 480, 720], "wear": ["15 minutes", "5 hours", "7 hours"], "lasts": "12 hours", "first": "almond, coffee, bergamot and lemon", "notes": [["Almond", "Coffee", "Bergamot", "Lemon"], ["Tuberose", "Jasmine Sambac", "Orange Blossom", "Bulgarian Rose", "Orris"], ["Tonka Bean", "Cacao", "Vanilla", "Praline", "Sandalwood", "Musk", "Amber", "Cashmere Wood", "Patchouli", "Cinnamon", "Cedar"]], "accords": [["Citrus", "#F0C419", [81, 15, 9, 0, 0]], ["Spicy", "#D9542B", [0, 0, 0, 43, 0]], ["Floral", "#F08FB4", [0, 97, 98, 0, 0]], ["Gourmand", "#8F5B3A", [93, 0, 0, 85, 0]], ["Sweet", "#E56BA8", [38, 0, 0, 85, 0]], ["Creamy", "#E8C48E", [0, 18, 17, 45, 17]], ["Woody", "#B27A3F", [18, 0, 0, 26, 90]], ["Amber", "#E89D1B", [0, 0, 0, 32, 70]], ["Musky", "#A795C4", [0, 12, 29, 0, 73]]], "phases": [["0–15 min", "Top notes", "Almond & Coffee", "Bitter-sweet almond and freshly ground coffee arrive first, cut by the brightness of bergamot and lemon. Warm, and wide awake.", ["An espresso at a marble counter", "Citrus peel, just twisted", "The first minute of an evening"], [["Almond", 95], ["Coffee", 90], ["Bergamot", 70], ["Lemon", 62]]], ["15 min – 2 h", "Heart opens", "White Flowers Arrive", "The brightness lifts away and the flowers step forward: creamy tuberose, jasmine sambac and orange blossom, warmed by the skin beneath them.", ["A bouquet carried indoors", "Cool petals, warm skin", "Silk at the collarbone"], [["Tuberose", 88], ["Jasmine Sambac", 82], ["Orange Blossom", 76], ["Bulgarian Rose", 46], ["Orris", 30]]], ["2 – 5 h", "Heart in full", "The Luminous Heart", "Tuberose and Bulgarian rose at full bloom, powdered softly by orris. This is Locken at its most radiant.", ["A room that turns to look", "Petals in candlelight", "Powder on white linen"], [["Bulgarian Rose", 90], ["Tuberose", 84], ["Orris", 72], ["Jasmine Sambac", 58], ["Orange Blossom", 44]]], ["5 – 8 h", "Base emerges", "Gourmand Warmth", "Tonka bean, cacao, vanilla and praline rise into the place the flowers leave, with cinnamon as a low glow. Sweet, but never just sweet.", ["Dark chocolate, still warm", "A cashmere wrap", "The last table at dinner"], [["Vanilla", 90], ["Tonka Bean", 84], ["Cacao", 78], ["Praline", 72], ["Cinnamon", 54], ["Patchouli", 44]]], ["8 – 12 h", "Dry-down", "The Lingering Trail", "What stays: sandalwood, cashmere wood and cedar, wrapped in amber and musk. Close, warm, remembered.", ["Skin, only warmer", "A scarf the next morning", "Wood, amber, a little sweetness"], [["Sandalwood", 84], ["Amber", 78], ["Musk", 74], ["Cashmere Wood", 68], ["Cedar", 52]]]]}, IMG = {"Almond": "almond", "Coffee": "coffee", "Bergamot": "bergamot", "Lemon": "lemon", "Tuberose": "tuberose", "Jasmine Sambac": "jasmine", "Orange Blossom": "orangeblossom", "Bulgarian Rose": "rose", "Orris": "iris", "Tonka Bean": "tonka", "Cacao": "cacao", "Vanilla": "vanilla", "Sandalwood": "sandalwood", "Amber": "amber", "Cashmere Wood": "woodchips", "Patchouli": "patchouli", "Cinnamon": "cinnamon", "Cedar": "cedar", "Cardamom": "cardamom", "Ginger": "ginger", "Candied Fruits": "candied", "White Flowers": "jasmine", "Benzoin": "benzoin", "Fruits": "raspberry", "Apple": "apple", "Whipped Cream": "cream-warm"};
   const $ = (s) => document.querySelector(s), $$ = (s) => [...document.querySelectorAll(s)];
   const pic = (n) => IMG[n] ? `<img src="assets/ing/${IMG[n]}.webp" alt="">` : n[0];
-  const stage = $('#stage'), bottle = $('#bottle'), pump = $('#pump'), panel = $('#panel');
+  const stage = $('#stage'), bottle = $('#bottle'), panel = $('#panel');
 
   // the note chips under the bottle, the timeline, the character bars
-  $('#tiers').innerHTML = ['Top', 'Heart', 'Base'].map((t, i) => `<div><b>${t}</b><span>${D.notes[i].map((n) => `<em data-n="${n}">${n}</em>`).join('')}</span></div>`).join('');
+  $('#tiers').innerHTML = ['Top', 'Heart', 'Base'].map((t, i) => `<div><b>${t}<small>${D.wear[i]}</small></b><span>${D.notes[i].map((n) => `<em data-n="${n}">${n}</em>`).join('')}</span></div>`).join('');
   $('#steps').innerHTML = D.phases.map((p) => `<li><i></i><div><small>${p[0]}</small><small>${p[1]}</small></div><div><b>${p[2]}</b><p>${p[5].map((n) => n[0]).join(' · ')}</p></div></li>`).join('');
-  $('#acc').insertAdjacentHTML('beforeend', D.accords.map(([n, v]) => `<div><span>${n}</span><s style="--v:${v}%"></s></div>`).join(''));
-
-  // ── the spray, as a real atomiser makes it: a fine liquid cone of micro-droplets, dense at the nozzle, thrown out
-  //    fast, slowing and falling a little; a few larger droplets catch the light; a faint veil hangs for a moment ──
-  const cv = $('#mist'), cx = cv.getContext('2d'); let drops = [], cw = 0, chh = 0, lastT = 0;
-  const fit = () => { const r = stage.getBoundingClientRect(), d = Math.min(2, devicePixelRatio || 1); cw = r.width; chh = r.height; cv.width = cw * d; cv.height = chh * d; cx.setTransform(d, 0, 0, d, 0, 0); }; fit(); addEventListener('resize', fit);
-  const rnd = (a, b) => a + Math.random() * (b - a), gauss = () => (Math.random() + Math.random() + Math.random() - 1.5) / 1.5;
-  const VEIL = (() => { const S = 128, c = document.createElement('canvas'); c.width = c.height = S; const g = c.getContext('2d'), gr = g.createRadialGradient(S / 2, S / 2, 0, S / 2, S / 2, S / 2);
-    gr.addColorStop(0, "rgba(160,156,166,.3)"); gr.addColorStop(1, "rgba(160,156,166,0)"); g.fillStyle = gr; g.fillRect(0, 0, S, S); return c; })();
-  // the Fusion study's spray, line for line: ~1400 droplets, each thrown from the nozzle along a curve (nozzle → a point
-  // part-way out → its end in the cone), the cone widening with distance and sagging a touch; staggered over 0.3 s,
-  // living 0.5–1.2 s, fading in fast. There they glow on black; here each droplet is a tiny bead of light with a soft rim.
-  const BEAD = (() => { const S = 32, c = document.createElement('canvas'); c.width = c.height = S; const g = c.getContext('2d'), gr = g.createRadialGradient(S / 2, S / 2, 0, S / 2, S / 2, S / 2);
-    gr.addColorStop(0, 'rgba(255,255,255,1)'); gr.addColorStop(.28, 'rgba(255,255,255,.95)'); gr.addColorStop(.42, 'rgba(118,112,122,.75)'); gr.addColorStop(.7, 'rgba(118,112,122,.22)'); gr.addColorStop(1, 'rgba(118,112,122,0)');
-    g.fillStyle = gr; g.fillRect(0, 0, S, S); return c; })();
-  function puff() { const s = stage.getBoundingClientRect(), b = $('#pump .btn').getBoundingClientRect(), x = b.left - s.left + 1, y = b.top - s.top + b.height * .45, now = performance.now();
-    const L = Math.min(cw * .5, x - 8), dx = -1, dy = -.1, n = Math.hypot(dx, dy), ux = dx / n, uy = dy / n;
-    for (let i = 0; i < 1400; i++) { const dist = L * Math.pow(Math.random(), .7) * rnd(.85, 1.2), cone = dist * .32 * Math.sqrt(Math.random()), side = Math.cos(rnd(0, 6.2832)) * cone;
-      const ex = x + ux * dist - uy * side, ey = y + uy * dist + ux * side + (dist / L) * (dist / L) * .07 * L, mx = x + ux * dist * .55 - uy * side * .4, my = y + uy * dist * .55 + ux * side * .4;
-      drops.push({ x, y, mx, my, ex, ey, t0: now + rnd(0, 300), life: rnd(500, 1200), r: rnd(1.1, 2.6), a: rnd(.35, .8) }); } }
-  (function draw() { requestAnimationFrame(draw); const now = performance.now(); if (!drops.length) return; cx.clearRect(0, 0, cw, chh);
-    drops = drops.filter((p) => now - p.t0 < p.life);
-    for (const p of drops) { const k = (now - p.t0) / p.life; if (k < 0) continue; const e = 1 - Math.pow(1 - k, 3), u = 1 - e;
-      const x = u * u * p.x + 2 * u * e * p.mx + e * e * p.ex, y = u * u * p.y + 2 * u * e * p.my + e * e * p.ey;
-      cx.globalAlpha = p.a * Math.min(1, k * 10) * (1 - k); const r = p.r * (1 - k * .3); cx.drawImage(BEAD, x - r, y - r, r * 2, r * 2); }
-    cx.globalAlpha = 1; })();
+  $('#acc').insertAdjacentHTML('beforeend', D.accords.map(([n, c]) => `<div style="--c:${c}"><span>${n}</span><s></s><u>0</u></div>`).join(''));
 
   // ── the spray: cap lifts and is set down, two presses, cap returns ──
   const wrapEl = $('#wrap'); let busy = false;
@@ -244,24 +208,39 @@ footer { padding: 26px var(--edge); border-top: 1px solid var(--line); display: 
   const lw = () => { const cs = getComputedStyle(wrapEl), W = wrapEl.clientWidth - parseFloat(cs.paddingLeft) - parseFloat(cs.paddingRight), gap = parseFloat(cs.columnGap) || 20;
     wrapEl.style.setProperty('--lw', innerWidth > 900 ? `${Math.round((W - gap) * .46)}px` : 'auto'); }; lw(); addEventListener('resize', lw);
   const fx = $('#fx'); let fxReady = false, fxWait = null;
-  let onSprayed = null, onDone = null;
+  const TELL = [['The cap lifts', `Sealed until this moment, ${D.name} meets the air for the first time. It has rested for nearly 180 days to get here.`, 2.2],
+    ['The atomiser settles', 'A fine nozzle clicks onto the neck. It will break the perfume into droplets small enough to hang in the air.', 1.9],
+    ['The first spray', `Thousands of droplets leave in a widening cone. The alcohol lifts away first, and carries the lightest notes with it: ${D.first}.`, 1.9],
+    ['The second spray', 'A second veil over the first. The heart and the base are in it too, only heavier: they stay on the skin and wait their turn.', 2.1],
+    ['The cap returns', `The bottle is sealed again, and on your skin ${D.name} begins. The top notes speak for ${D.wear[0]}, then the heart, then the base, for ${D.lasts} in all.`, 2.4]];
+  const STEP = { open: 0, atomiser: 1, spray1: 2, spray2: 3, close: 4 };
+  let told = -1, onDone = null;
+  function tell(i) { if (i === told) return; told = i; const box = $('#tell'); box.classList.add('out');
+    $$('#seg i').forEach((el, j) => { el.style.setProperty('--d', `${TELL[j][2]}s`); el.classList.toggle('done', j < i); el.classList.toggle('on', j === i); });
+    setTimeout(() => { $('#tk').textContent = `What is happening · ${i + 1} of 5`; $('#th').textContent = TELL[i][0]; $('#tp').textContent = TELL[i][1]; box.classList.remove('out'); }, i ? 320 : 0); }
   addEventListener('message', (e) => { if (e.source !== fx.contentWindow || !e.data) return; const m = e.data.type;
     if (m === 'fusion-ready') { fxReady = true; stage.classList.add('fxon'); if (fxWait) fxWait(); }
-    if (m === 'fusion-sprayed' && onSprayed) onSprayed(); if (m === 'fusion-done' && onDone) onDone(); });
+    if (m === 'fusion-step' && busy && e.data.step in STEP) tell(STEP[e.data.step]);
+    if (m === 'fusion-done' && onDone) onDone(); });
   async function spray() { if (busy) return; busy = true; stage.classList.add('live');
+    running = false; panel.classList.remove('live-on'); $$('.bub').forEach((b) => b.classList.remove('on')); $$('#tiers em').forEach((b) => b.classList.remove('on')); told = -1; tell(0);
     if (wrapEl.classList.contains('pre')) await glide();
     if (!fxReady) await new Promise((r) => { fxWait = r; });
+    const done = new Promise((r) => { onDone = r; });
     fx.contentWindow.postMessage({ type: 'fusion-spray' }, location.origin);
-    await Promise.race([new Promise((r) => { onSprayed = r; }), wait(9000)]); onSprayed = null;   // the first press of the atomiser starts the clock on skin
-    if (!running) begin(); else { t = 0; cur = -1; }
-    await Promise.race([new Promise((r) => { onDone = r; }), wait(9000)]); onDone = null; busy = false; }
+    await Promise.race([done, wait(25000)]); onDone = null; begin(); busy = false; }
   bottle.addEventListener('click', spray); bottle.addEventListener('keydown', (e) => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); spray(); } });
 
   // ── the journey: five phases; the clock runs in skin-minutes ──
-  const EDGE = [0, 15, 60, 180, 360, 480], SEG = 11;                    // minutes at each phase boundary; seconds a phase lasts at normal speed
+  const EDGE = D.edge, SEG = 11;                    // minutes at each phase boundary; seconds a phase lasts at normal speed
   let t = 0, speed = 1, running = false, paused = false, cur = -1, last = 0;
-  const fmt = (m) => m < 60 ? `${Math.round(m)} min` : `${Math.floor(m / 60)} h ${String(Math.round(m % 60)).padStart(2, '0')} min`;
-  const PILL = ['Opening', 'Transition', 'Heart', 'Settling', 'Dry-down'];
+  const fmt = (m) => { m = Math.round(m); return m < 60 ? `${m} min` : m % 60 ? `${Math.floor(m / 60)} h ${String(m % 60).padStart(2, '0')} min` : `${m / 60} h`; };
+  const PILL = ['Opening', 'Heart opens', 'Heart', 'Base', 'Dry-down'], REACH = [.92, .8, .64, .42, .24], SAY = (v) => v > .84 ? 'Fills the room' : v > .55 ? 'Arm’s length' : v > .33 ? 'Close by' : 'On the skin';
+  // the accords and the reach glide from one phase's values to the next, so they are always moving a little
+  const accRows = $$('#acc div');
+  function meters(k, f) { const e = f * f * (3 - 2 * f), j = Math.min(4, k + 1);
+    accRows.forEach((row, i) => { const v = D.accords[i][2], x = v[k] + (v[j] - v[k]) * e; row.children[1].style.setProperty('--v', x.toFixed(1)); row.children[2].textContent = Math.round(x); });
+    const r = REACH[k] + (REACH[j] - REACH[k]) * e; $('#proj').style.setProperty('--v', r.toFixed(3)); $('#projT').textContent = SAY(r); const li = $$('#steps li')[k]; if (li) li.style.setProperty('--f', f.toFixed(3)); }
   function begin() { t = 0; cur = -1; running = true; paused = false; $('#pause').textContent = 'Pause'; panel.classList.add('live-on'); last = performance.now(); }
   function phase(k) { cur = k; const p = D.phases[k];
     const sw = $$('.swap'); sw.forEach((el) => el.classList.add('out'));
@@ -281,14 +260,15 @@ footer { padding: 26px var(--edge); border-top: 1px solid var(--line); display: 
       stage.appendChild(b); setTimeout(() => b.classList.add('on'), 250 + i * 130); }); }
   (function tick(now) { requestAnimationFrame(tick); const dt = Math.max(0, Math.min(.1, (now - last) / 1000 || 0)); last = now; if (!running || paused) return;
     t = Math.min(5 * SEG, t + dt * speed); const k = Math.min(4, Math.floor(t / SEG)), f = Math.min(1, t / SEG - k);
-    $('#clock').textContent = fmt(EDGE[k] + (EDGE[k + 1] - EDGE[k]) * f) + (t >= 5 * SEG ? ' +' : ''); if (k !== cur) phase(k); if (t >= 5 * SEG) running = false; })(0);
+    $('#clock').textContent = fmt(EDGE[k] + (EDGE[k + 1] - EDGE[k]) * f); if (k !== cur) phase(k); meters(k, f); if (t >= 5 * SEG) running = false; })(0);
   $('#pause').onclick = () => { paused = !paused; $('#pause').textContent = paused ? 'Resume' : 'Pause'; };
   $('#again').onclick = () => { if (!busy) { scrollTo({ top: 0, behavior: 'smooth' }); spray(); } };
   $$('#speed button').forEach((b) => b.onclick = () => { speed = +b.dataset.s; $$('#speed button').forEach((x) => x.classList.toggle('on', x === b)); });
 
   // review: ?at=0…5 holds a moment (0 = waiting, 1–5 = a phase), ?open shows the cap set down
   const Q = new URLSearchParams(location.search);
-  if (Q.has('at') && +Q.get('at') > 0) { wrapEl.classList.remove('pre'); stage.classList.add('live'); panel.classList.add('live-on'); const k = Math.min(4, +Q.get('at') - 1); phase(k); $('#clock').textContent = fmt((EDGE[k] + EDGE[k + 1]) / 2); }
+  if (Q.has('at') && +Q.get('at') > 0) { wrapEl.classList.remove('pre'); stage.classList.add('live'); panel.classList.add('live-on'); const k = Math.min(4, +Q.get('at') - 1); phase(k); meters(k, .5); $('#clock').textContent = fmt((EDGE[k] + EDGE[k + 1]) / 2); }
+  if (Q.has('tell')) { wrapEl.classList.remove('pre'); stage.classList.add('live'); tell(Math.min(4, +Q.get('tell'))); }
   
 
   if (Q.has('autospray')) setTimeout(spray, +Q.get('autospray') || 600);   // review: click the bottle by itself

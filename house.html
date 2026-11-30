@@ -227,22 +227,35 @@ footer { padding: clamp(50px, 6vw, 90px) var(--edge) 34px; }
   .st-pin { grid-template-columns: 1fr; grid-template-rows: 46% 54%; } .st-right { order: -1; }
   .st-t { left: var(--edge); right: var(--edge); top: 46%; } .st-t .serif { font-size: clamp(30px, 9vw, 44px); } .st-t .copy { margin: 12px 0 16px; font-size: 13px; } .st-count { left: var(--edge); bottom: 16px; }
 }
-/* the wall, and the fusion that plays inside it */
-.fw-wait { position: absolute; z-index: 3; left: 50%; bottom: clamp(16px, 2.4vw, 34px); transform: translate(-50%, 8px); margin: 0; display: grid; justify-items: center; gap: 10px; font: 600 9.5px/1 var(--sans); letter-spacing: .2em; text-transform: uppercase; color: rgba(244, 236, 225, .8); opacity: 0; pointer-events: none; transition: opacity .5s, transform .6s var(--ease); }
-.fw-wait b { font-weight: 600; color: #d3b27c; } .fw-wait i { width: 120px; height: 1px; background: rgba(244, 236, 225, .2); position: relative; overflow: hidden; } .fw-wait i::after { content: ''; position: absolute; inset: 0; width: 40%; background: #d3b27c; animation: fwload 1.2s cubic-bezier(.6, 0, .2, 1) infinite; }
-@keyframes fwload { from { transform: translateX(-100%); } to { transform: translateX(250%); } }
-.fw.loading .fw-wait { opacity: 1; transform: translate(-50%, 0); } .fw.loading .pw-hint { opacity: 0; } .fw.loading .pw-base { filter: brightness(.6); }
-.fw { position: relative; background: #060505; overflow: hidden; height: var(--fwh, auto); transition: height 1.2s cubic-bezier(.6, 0, .2, 1); }
-.fw .pwall { --hh: 0px; --ease-o: cubic-bezier(.19, 1, .22, 1); height: auto; min-height: 0; padding: 0; aspect-ratio: 1679 / 775; transition: opacity .9s var(--ease), transform 1.4s var(--ease); }
+/* the wall */
+.fw { position: relative; background: #060505; overflow: hidden; }
+.fw .pwall { --hh: 0px; --ease-o: cubic-bezier(.19, 1, .22, 1); height: auto; min-height: 0; padding: 0; aspect-ratio: 1679 / 775; }
 .fw .pwall a { color: inherit; } .fw .pw-frame { position: absolute; left: 0; top: 0; width: 100%; transform: none; } .fw .pw-hint { bottom: clamp(10px, 1.4vw, 22px); }
-.fw.playing .pwall { opacity: 0; transform: scale(1.04); pointer-events: none; }
-.fw-play { position: absolute; inset: 0; opacity: 0; visibility: hidden; transition: opacity 1s var(--ease) .25s, visibility 0s 1.3s; }
-.fw.playing .fw-play { opacity: 1; visibility: visible; transition: opacity 1s var(--ease) .35s; }
-.fw-play iframe { position: absolute; inset: 0; width: 100%; height: 100%; border: 0; background: #060505; }
-.fw-back, .fw-go, .fw-tabs button { font: 600 10px/1 var(--sans); letter-spacing: .14em; text-transform: uppercase; color: #f4ece1; }
-.fw-back { position: absolute; z-index: 2; left: var(--edge); top: 22px; padding: 10px 0; } .fw-go { position: absolute; z-index: 2; right: var(--edge); top: 22px; padding: 10px 0; border-bottom: 1px solid currentColor; }
-.fw-tabs { position: absolute; z-index: 2; left: 50%; top: 22px; transform: translateX(-50%); display: flex; gap: 26px; } .fw-tabs button { padding: 10px 0; opacity: .5; border-bottom: 1px solid transparent; transition: opacity .4s, border-color .4s; } .fw-tabs button.on { opacity: 1; border-color: #d3b27c; }
-@media (max-width: 760px) { .fw .pwall { aspect-ratio: 1679 / 937; } .fw .pw-hint { display: none; } .fw-go { top: auto; bottom: 16px; right: 50%; transform: translateX(50%); white-space: nowrap; } .fw-tabs { gap: 16px; left: auto; right: var(--edge); transform: none; } }
+@media (max-width: 760px) { .fw .pwall { aspect-ratio: 1679 / 937; } .fw .pw-hint { display: none; } }
+/* one niche, full page */
+body.nx-open { overflow: hidden; }
+.nx { position: fixed; inset: 0; z-index: 80; background: #000; color: #f4ece1; opacity: 0; transition: opacity .9s var(--ease); overflow: hidden; } .nx:focus { outline: none; } .nx[hidden] { display: none; } .nx.on { opacity: 1; }
+.nx-bg { position: absolute; inset: 0; transform: scale(.82); transform-origin: 58% 60%; transition: transform 1.8s cubic-bezier(.22, .7, .16, 1); } .nx.on .nx-bg { transform: none; }
+.nx-bg img { position: absolute; max-width: none; } .nx-pic { left: 58%; top: -38.9vh; height: 139vh; width: auto; transform: translateX(var(--px, -50%)); } .nx-bot { left: 58%; top: 24.4vh; height: 55vh; width: auto; transform: translateX(-50%); }
+.nx-fx { position: absolute; inset: 0; width: 100%; height: 100%; border: 0; opacity: 0; transition: opacity 1.1s var(--ease); pointer-events: none; background: #000; } .nx.ready .nx-fx { opacity: 1; }
+.nx-shade { position: absolute; inset: 0; pointer-events: none; background: linear-gradient(90deg, rgba(0, 0, 0, .86) 0, rgba(0, 0, 0, .62) 24%, rgba(0, 0, 0, 0) 42%); }
+.nx-logo { position: absolute; left: clamp(22px, 3.8vw, 60px); top: 26px; } .nx-logo img { height: 50px; width: auto; }
+.nx-top { position: absolute; top: 26px; left: 58%; transform: translateX(-50%); display: flex; align-items: center; gap: 14px; padding: 13px 22px; border: 1px solid rgba(244, 236, 225, .14); background: rgba(20, 17, 16, .55); backdrop-filter: blur(8px); font: 500 12px/1 var(--sans); } .nx-top i { width: 3px; height: 3px; border-radius: 50%; background: currentColor; opacity: .5; } .nx-top b { display: inline-grid; place-items: center; min-width: 18px; height: 18px; margin-left: 4px; background: var(--c, #e2b795); color: #111; font-size: 10px; }
+.nx-in { position: absolute; left: clamp(22px, 3.8vw, 60px); top: 50%; width: min(400px, 31vw); transform: translateY(-52%); } .nx-in > * { opacity: 0; transform: translateY(16px); transition: opacity .9s var(--ease), transform 1.1s var(--ease); transition-delay: calc(.35s + var(--i, 0) * 80ms); } .nx-in.on > * { opacity: 1; transform: none; }
+.nx-in .num { font: 600 10px/1 var(--sans); letter-spacing: .2em; text-transform: uppercase; color: rgba(244, 236, 225, .6); } .nx-in h2 { margin: 18px 0 14px; font: 400 clamp(44px, 5vw, 80px)/1 var(--serif); letter-spacing: -.01em; } .nx-in h2 em { font-style: italic; color: var(--c); }
+.nx-in .sh { color: rgba(244, 236, 225, .72); font-size: 14.5px; line-height: 1.6; } .nx-in dl { margin: 24px 0 0; border-bottom: 1px solid rgba(244, 236, 225, .14); } .nx-in dl div { display: grid; grid-template-columns: 78px 1fr; gap: 12px; padding: 12px 0; border-top: 1px solid rgba(244, 236, 225, .14); } .nx-in dt { font: 600 9.5px/1.9 var(--sans); letter-spacing: .18em; text-transform: uppercase; color: rgba(244, 236, 225, .45); transition: color .8s; } .nx-in dd { margin: 0; font-size: 13px; line-height: 1.55; color: rgba(244, 236, 225, .5); transition: color .8s; } .nx-in .lit dt { color: var(--c); } .nx-in .lit dd { color: #fff; }
+.nx-in .pr { margin-top: 24px; font: 400 30px/1 var(--serif); } .nx-in .pr small { margin-left: 12px; font: 600 9.5px/1 var(--sans); letter-spacing: .18em; text-transform: uppercase; color: rgba(244, 236, 225, .55); }
+.nx-in .act { display: flex; gap: 30px; margin-top: 24px; flex-wrap: wrap; } .nx-in .act > * { padding-bottom: 7px; border-bottom: 1px solid var(--c); font: 600 11px/1 var(--sans); letter-spacing: .14em; text-transform: uppercase; color: inherit; } .nx-in .act a { border-color: rgba(244, 236, 225, .3); }
+.nx-foot { position: absolute; left: clamp(22px, 3.8vw, 60px); bottom: 30px; width: min(400px, 31vw); display: flex; justify-content: space-between; align-items: center; font: 600 10.5px/1 var(--sans); letter-spacing: .12em; text-transform: uppercase; } 
+.nx-foot button { text-transform: inherit; letter-spacing: inherit; } .nx-foot > button { color: rgba(244, 236, 225, .75); } .nx-foot span { display: flex; align-items: center; gap: 13px; } .nx-foot span button { width: 34px; height: 34px; border: 1px solid rgba(244, 236, 225, .24); border-radius: 50%; font-size: 17px; line-height: 30px; transition: background .4s, color .4s; } .nx-foot span button:hover { background: #f4ece1; color: #111; } .nx-foot b { font-weight: 500; opacity: .7; }
+@media (max-height: 700px) and (min-width: 821px) { .nx-in { transform: translateY(-49%); } .nx-in h2 { font-size: 46px; margin: 12px 0 8px; } .nx-in dl { margin-top: 14px; } .nx-in dl div { padding: 8px 0; } .nx-in .pr, .nx-in .act { margin-top: 15px; } .nx-in dd { font-size: 12px; } }
+@media (max-width: 820px) {
+  .nx-logo img { height: 36px; } .nx-top { left: auto; right: 18px; transform: none; padding: 10px 14px; }
+  .nx-shade { background: linear-gradient(0deg, #000 40%, rgba(0, 0, 0, .8) 49%, rgba(0, 0, 0, 0) 56%); }
+  .nx-pic { left: 50%; top: -24.5vh; height: 83.4vh; } .nx-bot { left: 50%; top: 13.5vh; height: 33vh; }
+  .nx-in { top: auto; bottom: 84px; width: auto; right: 22px; transform: none; } .nx-in h2 { font-size: 42px; margin: 8px 0 6px; } .nx-in .sh { font-size: 13px; } .nx-in dl { margin-top: 12px; } .nx-in dl div { padding: 7px 0; grid-template-columns: 58px 1fr; } .nx-in dd { font-size: 11.5px; line-height: 1.45; } .nx-in .pr { margin-top: 12px; font-size: 22px; } .nx-in .act { margin-top: 14px; gap: 22px; }
+  .nx-foot { right: 22px; width: auto; bottom: 22px; }
+}
 </style>
 </head>
 <body>
@@ -274,24 +287,18 @@ footer { padding: clamp(50px, 6vw, 90px) var(--edge) 34px; }
         <img class="pw-base" src="assets/wall-feminista-noir.webp" alt="Vers, Locken and Fresca, each lit in its own niche of basalt">
       <a class="pw-n" href="house-vers.html" data-i="0" data-k="vers" data-name="Vers" style="--x:14.92%;--l:7.62%;--w:14.6%" aria-label="Vers, The Intimate: play its fusion">
         <img class="pw-lit" src="assets/wall-feminista-noir.webp" alt=""><span class="pw-beam"></span><span class="pw-hit"></span>
-        <span class="pw-cap"><i>The Intimate</i><b>Vers</b><em>₹8,000 <span>· Watch it fuse →</span></em></span>
+        <span class="pw-cap"><i>The Intimate</i><b>Vers</b><em>₹8,000 <span>· Enter →</span></em></span>
       </a>
       <a class="pw-n" href="house-locken.html" data-i="1" data-k="locken" data-name="Locken" style="--x:49.98%;--l:42.58%;--w:14.8%" aria-label="Locken, The Magnetic: play its fusion">
         <img class="pw-lit" src="assets/wall-feminista-noir.webp" alt=""><span class="pw-beam"></span><span class="pw-hit"></span>
-        <span class="pw-cap"><i>The Magnetic</i><b>Locken</b><em>₹8,000 <span>· Watch it fuse →</span></em></span>
+        <span class="pw-cap"><i>The Magnetic</i><b>Locken</b><em>₹8,000 <span>· Enter →</span></em></span>
       </a>
       <a class="pw-n" href="house-fresca.html" data-i="2" data-k="fresca" data-name="Fresca" style="--x:85.35%;--l:78.2%;--w:14.3%" aria-label="Fresca, The Luminous: play its fusion">
         <img class="pw-lit" src="assets/wall-feminista-noir.webp" alt=""><span class="pw-beam"></span><span class="pw-hit"></span>
-        <span class="pw-cap"><i>The Luminous</i><b>Fresca</b><em>₹7,000 <span>· Watch it fuse →</span></em></span>
+        <span class="pw-cap"><i>The Luminous</i><b>Fresca</b><em>₹7,000 <span>· Enter →</span></em></span>
       </a>
       </div>
-      <p class="pw-hint"><b>The signature collection</b> · Select a bottle to watch its notes fuse</p>
-    </div>
-    <p class="fw-wait" aria-live="polite">Opening <b>Locken</b><i></i></p>
-    <div class="fw-play" id="fwPlay" aria-hidden="true">
-      <iframe id="fwFrame" title="The fusion: every note of the perfume flowing into its bottle" allow="autoplay"></iframe>
-      <button class="fw-back" type="button" id="fwBack">← The wall</button>
-      <a class="fw-go" id="fwGo" href="house-locken.html">Locken · scent journey →</a>
+      <p class="pw-hint"><b>The signature collection</b> · Select a bottle to enter its niche</p>
     </div>
   </div>
 
@@ -346,18 +353,28 @@ footer { padding: clamp(50px, 6vw, 90px) var(--edge) 34px; }
   </div>
   <p class="fine"><span>© 2026 Feminista · Demo site</span><span>India · English</span></p>
 </footer>
+<!-- one niche, full page -->
+<div class="nx" id="nx" role="dialog" aria-modal="true" aria-label="The niche" tabindex="-1" hidden>
+  <div class="nx-bg" id="nxBg"><img class="nx-pic" alt=""><img class="nx-bot" alt=""></div>
+  <iframe class="nx-fx" id="nxFx" title="The fusion: every note of the perfume flowing into its bottle"></iframe>
+  <div class="nx-shade"></div>
+  <a class="nx-logo" href="house.html" aria-label="Feminista"><img src="site/img/logo.webp" alt="Feminista"></a>
+  <div class="nx-top"><a href="luxe/fragrances.html">Collection</a><i></i><span>Bag <b id="nxBag">0</b></span></div>
+  <div class="nx-in" id="nxIn"></div>
+  <div class="nx-foot"><button type="button" id="nxBack">← Back to the wall</button><span><button type="button" id="nxPrev" aria-label="Previous perfume">‹</button><b id="nxNo">01 / 03</b><button type="button" id="nxNext" aria-label="Next perfume">›</button></span></div>
+</div>
 <div class="toast" id="toast"></div>
 
 <script>
   const P = [
     { k: 'locken', name: 'Locken', tag: 'The Magnetic', notes: 'Almond, coffee and vanilla notes', price: '₹8,000', n: 5, bg: 'luxe/img/locken-driftwood-bg.webp', img: 'site/img/p-locken-3.webp' },
-    { k: 'vers', name: 'Vers', tag: 'The Intimate', notes: 'Warm spice and soft woods', price: '₹8,000', n: 4, bg: 'luxe/img/vers-stone-bg.webp', img: 'site/img/p-vers-4.webp' },
-    { k: 'fresca', name: 'Fresca', tag: 'The Luminous', notes: 'Fruits, magnolia and jasmine', price: '₹7,000', n: 3, bg: 'luxe/img/fresca-true-bg.webp', img: 'site/img/p-fresca-4.webp' }];
+    { k: 'vers', name: 'Vers', tag: 'The Intimate', notes: 'Cinnamon, praline and vanilla', price: '₹8,000', n: 4, bg: 'luxe/img/vers-stone-bg.webp', img: 'site/img/p-vers-4.webp' },
+    { k: 'fresca', name: 'Fresca', tag: 'The Luminous', notes: 'Fruits, apple and whipped cream', price: '₹7,000', n: 3, bg: 'luxe/img/fresca-true-bg.webp', img: 'site/img/p-fresca-4.webp' }];
   const $ = (s) => document.querySelector(s);
   const dots = (n) => `<span class="dots">${[1, 2, 3, 4, 5].map((i) => `<i class="${i <= n ? 'f' : ''}"></i>`).join('')}</span>`;
   $('#trio').innerHTML = P.map((p, i) => `<article class="card"><figure class="cv" style="--d:${i}"><a href="luxe/product.html?p=${p.k}"><img src="${p.bg}" alt="${p.name} by Feminista" loading="lazy"><img class="alt" src="${p.img}" alt="" loading="lazy"></a>
       <button class="plus" type="button" data-add="${p.name}" aria-label="Add ${p.name} to bag">+</button></figure>
-    <div class="txt rv" style="--d:${i}"><p class="label">${p.tag} · Extrait de parfum</p><h3 class="caps"><a href="luxe/product.html?p=${p.k}">${p.name}</a></h3><p class="copy">${p.notes}</p><p class="copy">Intensity ${dots(p.n)}</p><p class="pr">${p.price} · 50 ml</p></div></article>`).join('');
+    <div class="txt rv" style="--d:${i}"><p class="label">${p.tag} · Extrait de parfum</p><h3 class="caps"><a href="luxe/product.html?p=${p.k}">${p.name}</a></h3><p class="copy">${p.notes}</p><p class="copy">Intensity ${dots(p.n)}</p><p class="pr">${p.price} · 100 ml</p></div></article>`).join('');
 
   // a quiet toast and a bag count
   let bag = 0, tt; const say = (t) => { const el = $('#toast'); el.textContent = t; el.classList.add('on'); clearTimeout(tt); tt = setTimeout(() => el.classList.remove('on'), 2200); };
@@ -372,19 +389,34 @@ footer { padding: clamp(50px, 6vw, 90px) var(--edge) 34px; }
         f.firstElementChild.style.transform = `translateY(${((1 - Math.min(1, Math.max(0, p - k + 1))) * 6 - Math.min(1, Math.max(0, p - k)) * 4).toFixed(2)}%) scale(1.1)`; });
       const k = Math.min(n - 1, Math.round(p)); if (k !== cur) { cur = k; txt.forEach((t, i) => t.classList.toggle('on', i === k)); $('#stn').textContent = '0' + (k + 1); } })(); })();
 
-  // the wall: a bottle is chosen; the Fusion study loads behind the wall and only takes its place once it is ready
-  (() => { const fw = $('#fw'), frame = $('#fwFrame'), KEYS = ['vers', 'locken', 'fresca'], NAMES = ['Vers', 'Locken', 'Fresca']; let want = -1;
-    const post = (m) => frame.contentWindow && frame.contentWindow.postMessage(m, location.origin);
-    addEventListener('message', (e) => { if (e.source !== frame.contentWindow || !e.data || e.data.type !== 'fusion-ready' || want < 0) return; show(); });
-    function show() { fw.classList.remove('loading'); fw.style.setProperty('--fwh', fw.offsetHeight + 'px'); fw.offsetHeight;
-      fw.style.setProperty('--fwh', Math.round(Math.max(520, Math.min(innerHeight - $('#bar').offsetHeight, innerWidth * .62))) + 'px'); fw.classList.add('playing'); $('#fwPlay').setAttribute('aria-hidden', 'false');
-      scrollTo({ top: fw.getBoundingClientRect().top + scrollY - $('#bar').offsetHeight, behavior: 'smooth' }); post({ type: 'fusion-play' }); }
-    function play(i) { want = i; const go = $('#fwGo'); go.href = `house-${KEYS[i]}.html`; go.textContent = `${NAMES[i]} · scent journey →`;
-      fw.querySelector('.fw-wait b').textContent = NAMES[i]; fw.classList.add('loading'); frame.src = `fusion.html?embed&solo&p=${i}`; }
-    function back() { want = -1; fw.classList.remove('playing', 'loading'); $('#fwPlay').setAttribute('aria-hidden', 'true'); post({ type: 'fusion-pause' });
-      const w = $('#collection-wall'); fw.style.setProperty('--fwh', w.offsetHeight + 'px'); setTimeout(() => { if (!fw.classList.contains('playing')) { fw.style.removeProperty('--fwh'); frame.removeAttribute('src'); } }, 1300); }
-    document.querySelectorAll('#collection-wall .pw-n').forEach((a) => a.addEventListener('click', (e) => { e.preventDefault(); play(+a.dataset.i); }));
-    $('#fwBack').addEventListener('click', back); })();
+  // the wall: a bottle is chosen and its niche opens, full page; the fusion of that perfume alone plays inside it
+  (() => { let fx = $('#nxFx'); const nx = $('#nx'), box = $('#nxIn'), pic = nx.querySelector('.nx-pic'), bot = nx.querySelector('.nx-bot');
+    const NX = [
+      { k: 'vers', name: ['Ve', 'rs'], c: '#F0915A', cx: .5111, line: 'A little unexpected. A little irresistible. Never quite what it seems.', price: '₹8,000', notes: ['Cinnamon, cardamom, ginger', 'Praline, candied fruits, white flowers', 'Vanilla, coffee, tonka bean, benzoin, musk'] },
+      { k: 'locken', name: ['Loc', 'ken'], c: '#E3B860', cx: .5004, line: 'Beneath the familiar lies something unexpected. A depth that reveals itself slowly.', price: '₹8,000', notes: ['Almond, coffee, bergamot, lemon', 'Tuberose, jasmine sambac, orange blossom, Bulgarian rose, orris', 'Tonka bean, cacao, vanilla, praline, sandalwood, musk, amber, cashmere wood, patchouli, cinnamon, cedar'] },
+      { k: 'fresca', name: ['Fres', 'ca'], c: '#E58A92', cx: .4946, line: 'Delicate at first. A little more indulgent with time. Effortlessly intriguing.', price: '₹7,000', notes: ['Fruits', 'Apple', 'Whipped cream, vanilla'] }];
+    let cur = -1, timer = 0, from = null;
+    addEventListener('message', (e) => { if (e.source !== fx.contentWindow || !e.data || cur < 0) return;
+      if (e.data.type === 'fusion-ready') { nx.classList.add('ready'); fx.contentWindow.postMessage({ type: 'fusion-play' }, location.origin); }
+      if (e.data.type === 'fusion-tier') { const row = box.querySelectorAll('dl div')[e.data.i]; if (row) row.classList.add('lit'); } });
+    // a new frame each time: re-pointing the old one would add an entry to the browser's Back history
+    function load(src) { const n = fx.cloneNode(false); if (src) n.src = src; else n.removeAttribute('src'); fx.replaceWith(n); fx = n; }
+    function fill(i) { const d = NX[i]; cur = i; nx.style.setProperty('--c', d.c); nx.classList.remove('ready'); box.classList.remove('on');
+      pic.src = `assets/niche-${d.k}.webp`; pic.style.setProperty('--px', `${(-d.cx * 100).toFixed(2)}%`); bot.src = `assets/${d.k}-cut.webp`;
+      box.innerHTML = [`<p class="num">N°0${i + 1} · Extrait de parfum</p>`, `<h2>${d.name[0]}<em>${d.name[1]}</em></h2>`, `<p class="sh">${d.line}</p>`, `<dl>${['Top', 'Heart', 'Base'].map((t, j) => `<div><dt>${t}</dt><dd>${d.notes[j]}</dd></div>`).join('')}</dl>`,
+        `<p class="pr">${d.price}<small>Extrait · 100 ml</small></p>`, `<p class="act"><button type="button" data-add="${d.name.join('')}">Add to bag →</button><a href="house-${d.k}.html">Scent journey</a></p>`].map((h, j) => h.replace(/^<(\w+)/, `<$1 style="--i:${j}"`)).join('');
+      $('#nxNo').textContent = `0${i + 1} / 03`; $('#nxBag').textContent = bag; load(`fusion.html?embed&niche&p=${i}&v=43`); requestAnimationFrame(() => requestAnimationFrame(() => box.classList.add('on'))); }
+    function open(i, push) { clearTimeout(timer); from = document.activeElement; nx.hidden = false; document.body.classList.add('nx-open'); fill(i); nx.offsetHeight; nx.classList.add('on'); if (push) history.pushState({ nx: i }, '', `#${NX[i].k}`); nx.focus({ preventScroll: true }); }
+    function shut() { if (cur < 0) return; cur = -1; nx.classList.remove('on', 'ready'); document.body.classList.remove('nx-open'); if (from && from.focus) from.focus({ preventScroll: true }); timer = setTimeout(() => { nx.hidden = true; load(''); }, 950); }
+    const back = () => { if (history.state && history.state.nx !== undefined) history.back(); else { history.replaceState(null, '', location.pathname + location.search); shut(); } };
+    const turn = (d) => { const i = (cur + d + 3) % 3; fill(i); history.replaceState(history.state, '', `#${NX[i].k}`); };
+    const byHash = () => NX.findIndex((d) => `#${d.k}` === location.hash);
+    document.querySelectorAll('#collection-wall .pw-n').forEach((a) => a.addEventListener('click', (e) => { e.preventDefault(); open(+a.dataset.i, true); }));
+    $('#nxBack').onclick = back; $('#nxPrev').onclick = () => turn(-1); $('#nxNext').onclick = () => turn(1);
+    document.addEventListener('keydown', (e) => { if (cur < 0) return; if (e.key === 'Escape') back(); if (e.key === 'ArrowRight') turn(1); if (e.key === 'ArrowLeft') turn(-1); });
+    document.addEventListener('click', () => { $('#nxBag').textContent = bag; });
+    addEventListener('popstate', () => { const i = byHash(); if (i < 0) shut(); else if (cur < 0) open(i, false); });
+    if (byHash() >= 0) open(byHash(), false); })();
 
   // reveals
   const io = new IntersectionObserver((es) => es.forEach((e) => { if (e.isIntersecting) { e.target.classList.add('in'); io.unobserve(e.target); } }), { threshold: .12, rootMargin: '0px 0px -6% 0px' });
