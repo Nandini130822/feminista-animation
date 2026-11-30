@@ -79,7 +79,7 @@ h1, h2, h3, p, figure, ul, ol { margin: 0; padding: 0; } li { list-style: none; 
 .air div { display: grid; grid-template-columns: 26px 1fr; gap: 2px 8px; align-items: center; padding: 8px 10px; background: #fff; border: 1px solid var(--line); }
 .air i { grid-row: span 2; display: grid; place-items: center; width: 26px; height: 26px; font: 400 14px/1 var(--serif); font-style: normal; color: var(--wine); } .air i img { max-width: 100%; max-height: 100%; }
 .air b { font: 600 10.5px/1.2 var(--sans); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; } .air s { display: block; height: 2px; background: var(--line); position: relative; text-decoration: none; } .air s::after { content: ''; position: absolute; left: 0; top: 0; bottom: 0; width: var(--v); background: var(--wine); transition: width 1s var(--ease); }
-.steps li { display: grid; grid-template-columns: 14px 104px 1fr; gap: 10px; padding: 10px 8px; border-top: 1px solid var(--line); color: rgba(9, 9, 9, .42); transition: color .6s, background .6s; }
+.steps li { display: grid; grid-template-columns: 14px 124px 1fr; gap: 10px; padding: 10px 8px; border-top: 1px solid var(--line); color: rgba(9, 9, 9, .42); transition: color .6s, background .6s; }
 .steps li:last-child { border-bottom: 1px solid var(--line); }
 .steps li > i { width: 9px; height: 9px; margin-top: 4px; border-radius: 50%; border: 1px solid currentColor; } .steps li.done > i { background: currentColor; }
 .steps li.on { color: var(--noir); background: #fff; } .steps li.on > i { background: var(--wine); border-color: var(--wine); }
@@ -161,8 +161,8 @@ footer { padding: 26px var(--edge); border-top: 1px solid var(--line); display: 
       <div class="why">
         <p class="label">How to read the timer</p>
         <h3 class="serif">Locken changes as you <em>wear it</em></h3>
-        <p>A perfume never smells the same all day. The lightest notes lift first, the heart follows, and the base stays longest. This timer plays Locken’s 12 hours on skin in under a minute, showing which notes you would smell at each hour.</p>
-        <div class="why-row"><span><b>Top</b>15 minutes</span><span><b>Heart</b>5 hours</span><span><b>Base</b>7 hours</span></div>
+        <p>A perfume never smells the same all day. The lightest notes lift first, the middle notes follow, and the base stays longest. This timer plays Locken’s 12 hours on skin in under a minute, showing which notes you would smell, and for how long.</p>
+        <div class="why-row"><span><b>Top</b>15 minutes</span><span><b>Middle</b>5 hours</span><span><b>Base</b>7 hours</span></div>
       </div>
       <div class="jr">
         <div class="jr-head"><div><p class="label">Time on skin</p><p class="clock" id="clock">0 min</p></div><span class="pill swap" id="pill">Opening</span></div>
@@ -183,14 +183,14 @@ footer { padding: 26px var(--edge); border-top: 1px solid var(--line); display: 
 <div class="toast" id="toast"></div>
 
 <script>
-  const D = {"name": "Locken", "edge": [0, 15, 120, 300, 480, 720], "wear": ["15 minutes", "5 hours", "7 hours"], "lasts": "12 hours", "first": "almond, coffee, bergamot and lemon", "notes": [["Almond", "Coffee", "Bergamot", "Lemon"], ["Tuberose", "Jasmine Sambac", "Orange Blossom", "Bulgarian Rose", "Orris"], ["Tonka Bean", "Cacao", "Vanilla", "Praline", "Sandalwood", "Musk", "Amber", "Cashmere Wood", "Patchouli", "Cinnamon", "Cedar"]], "accords": [["Citrus", "#F0C419", [81, 15, 9, 0, 0]], ["Spicy", "#D9542B", [0, 0, 0, 43, 0]], ["Floral", "#F08FB4", [0, 97, 98, 0, 0]], ["Gourmand", "#8F5B3A", [93, 0, 0, 85, 0]], ["Sweet", "#E56BA8", [38, 0, 0, 85, 0]], ["Creamy", "#E8C48E", [0, 18, 17, 45, 17]], ["Woody", "#B27A3F", [18, 0, 0, 26, 90]], ["Amber", "#E89D1B", [0, 0, 0, 32, 70]], ["Musky", "#A795C4", [0, 12, 29, 0, 73]]], "phases": [["0–15 min", "Top notes", "Almond & Coffee", "Bitter-sweet almond and freshly ground coffee arrive first, cut by the brightness of bergamot and lemon. Warm, and wide awake.", ["An espresso at a marble counter", "Citrus peel, just twisted", "The first minute of an evening"], [["Almond", 95], ["Coffee", 90], ["Bergamot", 70], ["Lemon", 62]]], ["15 min – 2 h", "Heart opens", "White Flowers Arrive", "The brightness lifts away and the flowers step forward: creamy tuberose, jasmine sambac and orange blossom, warmed by the skin beneath them.", ["A bouquet carried indoors", "Cool petals, warm skin", "Silk at the collarbone"], [["Tuberose", 88], ["Jasmine Sambac", 82], ["Orange Blossom", 76], ["Bulgarian Rose", 46], ["Orris", 30]]], ["2 – 5 h", "Heart in full", "The Luminous Heart", "Tuberose and Bulgarian rose at full bloom, powdered softly by orris. This is Locken at its most radiant.", ["A room that turns to look", "Petals in candlelight", "Powder on white linen"], [["Bulgarian Rose", 90], ["Tuberose", 84], ["Orris", 72], ["Jasmine Sambac", 58], ["Orange Blossom", 44]]], ["5 – 8 h", "Base emerges", "Gourmand Warmth", "Tonka bean, cacao, vanilla and praline rise into the place the flowers leave, with cinnamon as a low glow. Sweet, but never just sweet.", ["Dark chocolate, still warm", "A cashmere wrap", "The last table at dinner"], [["Vanilla", 90], ["Tonka Bean", 84], ["Cacao", 78], ["Praline", 72], ["Cinnamon", 54], ["Patchouli", 44]]], ["8 – 12 h", "Dry-down", "The Lingering Trail", "What stays: sandalwood, cashmere wood and cedar, wrapped in amber and musk. Close, warm, remembered.", ["Skin, only warmer", "A scarf the next morning", "Wood, amber, a little sweetness"], [["Sandalwood", 84], ["Amber", 78], ["Musk", 74], ["Cashmere Wood", 68], ["Cedar", 52]]]]}, IMG = {"Almond": "almond", "Coffee": "coffee", "Bergamot": "bergamot", "Lemon": "lemon", "Tuberose": "tuberose", "Jasmine Sambac": "jasmine", "Orange Blossom": "orangeblossom", "Bulgarian Rose": "rose", "Orris": "iris", "Tonka Bean": "tonka", "Cacao": "cacao", "Vanilla": "vanilla", "Sandalwood": "sandalwood", "Amber": "amber", "Cashmere Wood": "woodchips", "Patchouli": "patchouli", "Cinnamon": "cinnamon", "Cedar": "cedar", "Cardamom": "cardamom", "Ginger": "ginger", "Candied Fruits": "candied", "White Flowers": "jasmine", "Benzoin": "benzoin", "Fruits": "raspberry", "Apple": "apple", "Whipped Cream": "cream-warm"};
+  const D = {"name": "Locken", "edge": [0, 15, 300, 720], "wear": ["15 minutes", "5 hours", "7 hours"], "lasts": "12 hours", "notes": [["Almond", "Coffee", "Bergamot", "Lemon"], ["Tuberose", "Jasmine Sambac", "Orange Blossom", "Bulgarian Rose", "Orris"], ["Tonka Bean", "Cacao", "Vanilla", "Praline", "Sandalwood", "Musk", "Amber", "Cashmere Wood", "Patchouli", "Cinnamon", "Cedar"]], "accords": [["Citrus", "#F0C419", [81, 14, 0]], ["Spicy", "#D9542B", [0, 0, 46]], ["Floral", "#F08FB4", [0, 99, 0]], ["Gourmand", "#8F5B3A", [93, 0, 88]], ["Sweet", "#E56BA8", [38, 0, 86]], ["Creamy", "#E8C48E", [0, 18, 54]], ["Woody", "#B27A3F", [18, 0, 92]], ["Amber", "#E89D1B", [0, 0, 79]], ["Musky", "#A795C4", [0, 25, 72]]], "phases": [["0 – 15 min", "Top notes · 15 minutes", "Almond & Coffee", "Bitter-sweet almond and freshly ground coffee, cut by the brightness of bergamot and lemon. Warm, and wide awake.", ["An espresso at a marble counter", "Citrus peel, just twisted", "The first minute of an evening"], [["Almond", 95], ["Coffee", 90], ["Bergamot", 70], ["Lemon", 62]]], ["Up to 5 h", "Middle notes · 5 hours", "The Luminous Heart", "Creamy tuberose, jasmine sambac and orange blossom with Bulgarian rose, powdered softly by orris. Locken at its most radiant.", ["A room that turns to look", "Petals in candlelight", "Powder on white linen"], [["Tuberose", 90], ["Bulgarian Rose", 84], ["Jasmine Sambac", 80], ["Orange Blossom", 72], ["Orris", 62]]], ["Up to 12 h", "Base notes · 7 hours", "Warmth That Lingers", "Tonka bean, cacao, vanilla and praline, with cinnamon as a low glow, over sandalwood, cedar, amber and musk. Sweet, but never just sweet.", ["Dark chocolate, still warm", "A cashmere wrap", "A scarf the next morning"], [["Tonka Bean", 88], ["Cacao", 84], ["Vanilla", 90], ["Praline", 78], ["Sandalwood", 80], ["Musk", 72], ["Amber", 76], ["Cashmere Wood", 66], ["Patchouli", 54], ["Cinnamon", 58], ["Cedar", 50]]]]}, IMG = {"Almond": "almond", "Coffee": "coffee", "Bergamot": "bergamot", "Lemon": "lemon", "Tuberose": "tuberose", "Jasmine Sambac": "jasmine", "Orange Blossom": "orangeblossom", "Bulgarian Rose": "rose", "Orris": "iris", "Tonka Bean": "tonka", "Cacao": "cacao", "Vanilla": "vanilla", "Sandalwood": "sandalwood", "Amber": "amber", "Cashmere Wood": "woodchips", "Patchouli": "patchouli", "Cinnamon": "cinnamon", "Cedar": "cedar", "Cardamom": "cardamom", "Ginger": "ginger", "Candied Fruits": "candied", "White Flowers": "jasmine", "Benzoin": "benzoin", "Fruits": "raspberry", "Apple": "apple", "Whipped Cream": "cream-warm"};
   const $ = (s) => document.querySelector(s), $$ = (s) => [...document.querySelectorAll(s)];
   const pic = (n) => IMG[n] ? `<img src="assets/ing/${IMG[n]}.webp" alt="">` : n[0];
   const stage = $('#stage'), bottle = $('#bottle'), panel = $('#panel');
 
   // the note chips under the bottle, the timeline, the character bars
-  $('#tiers').innerHTML = ['Top', 'Heart', 'Base'].map((t, i) => `<div><b>${t}<small>${D.wear[i]}</small></b><span>${D.notes[i].map((n) => `<em data-n="${n}">${n}</em>`).join('')}</span></div>`).join('');
-  $('#steps').innerHTML = D.phases.map((p) => `<li><i></i><div><small>${p[0]}</small><small>${p[1]}</small></div><div><b>${p[2]}</b><p>${p[5].map((n) => n[0]).join(' · ')}</p></div></li>`).join('');
+  $('#tiers').innerHTML = ['Top', 'Middle', 'Base'].map((t, i) => `<div><b>${t}<small>${D.wear[i]}</small></b><span>${D.notes[i].map((n) => `<em data-n="${n}">${n}</em>`).join('')}</span></div>`).join('');
+  $('#steps').innerHTML = D.phases.map((p) => `<li><i></i><div><small>${p[1].split(' · ')[1]}</small><small>${p[1].split(' · ')[0]}</small></div><div><b>${p[2]}</b><p>${p[5].map((n) => n[0]).join(' · ')}</p></div></li>`).join('');
   $('#acc').insertAdjacentHTML('beforeend', D.accords.map(([n, c]) => `<div style="--c:${c}"><span>${n}</span><s></s><u>0</u></div>`).join(''));
 
   // ── the spray: cap lifts and is set down, two presses, cap returns ──
@@ -220,21 +220,22 @@ footer { padding: 26px var(--edge); border-top: 1px solid var(--line); display: 
     await Promise.race([done, wait(25000)]); onDone = null; begin(); busy = false; }
   bottle.addEventListener('click', spray); bottle.addEventListener('keydown', (e) => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); spray(); } });
 
-  // ── the journey: five phases; the clock runs in skin-minutes ──
-  const EDGE = D.edge, SEG = 11;                    // minutes at each phase boundary; seconds a phase lasts at normal speed
+  // ── the journey: three phases; the clock runs in skin-minutes ──
+  const EDGE = D.edge, SEG = [12, 18, 24], AT = [0, 12, 30, 54];                    // minutes at each phase boundary; seconds a phase lasts at normal speed
   let t = 0, speed = 1, running = false, paused = false, cur = -1, last = 0;
   const fmt = (m) => { m = Math.round(m); return m < 60 ? `${m} min` : m % 60 ? `${Math.floor(m / 60)} h ${String(m % 60).padStart(2, '0')} min` : `${m / 60} h`; };
-  const PILL = ['Opening', 'Heart opens', 'Heart', 'Base', 'Dry-down'], REACH = [.92, .8, .64, .42, .24], SAY = (v) => v > .84 ? 'Fills the room' : v > .55 ? 'Arm’s length' : v > .33 ? 'Close by' : 'On the skin';
+  const PILL = ['Top notes', 'Middle notes', 'Base notes'], REACH = [.92, .64, .3, .16], SAY = (v) => v > .84 ? 'Fills the room' : v > .5 ? 'Arm’s length' : v > .28 ? 'Close by' : 'On the skin';
   // the accords and the reach glide from one phase's values to the next, so they are always moving a little
   const accRows = $$('#acc div');
-  function meters(k, f) { const e = f * f * (3 - 2 * f), j = Math.min(4, k + 1);
-    accRows.forEach((row, i) => { const v = D.accords[i][2], x = v[k] + (v[j] - v[k]) * e; row.children[1].style.setProperty('--v', x.toFixed(1)); row.children[2].textContent = Math.round(x); });
-    const r = REACH[k] + (REACH[j] - REACH[k]) * e; $('#proj').style.setProperty('--v', r.toFixed(3)); $('#projT').textContent = SAY(r); const li = $$('#steps li')[k]; if (li) li.style.setProperty('--f', f.toFixed(3)); }
+  function meters(k, f) { const e = f * f * (3 - 2 * f), j = Math.min(2, k + 1), soft = k === 2 ? 1 - .3 * e : 1;
+    accRows.forEach((row, i) => { const v = D.accords[i][2], x = (v[k] + (v[j] - v[k]) * e) * soft; row.children[1].style.setProperty('--v', x.toFixed(1)); row.children[2].textContent = Math.round(x); });
+    const r = REACH[k] + (REACH[k + 1] - REACH[k]) * e; $('#proj').style.setProperty('--v', r.toFixed(3)); $('#projT').textContent = SAY(r); const li = $$('#steps li')[k]; if (li) li.style.setProperty('--f', f.toFixed(3)); }
   // the spray is over: the panel opens whole, the timer runs and the notes gather round the bottle
   function begin() { t = 0; cur = -1; running = true; paused = false; $('#pause').textContent = 'Pause'; panel.classList.add('live-on'); last = performance.now(); }
-  function phase(k) { cur = k; const p = D.phases[k];
+  let set = 0;
+  function phase(k) { cur = k; set = 0; const p = D.phases[k];
     const sw = $$('.swap'); sw.forEach((el) => el.classList.add('out'));
-    setTimeout(() => { $('#pill').textContent = PILL[k]; $('#when').textContent = `${p[0]} · ${p[1]}`; $('#ptitle').textContent = p[2]; $('#smell').textContent = p[3];
+    setTimeout(() => { $('#pill').textContent = PILL[k]; $('#when').textContent = p[1]; $('#ptitle').textContent = p[2]; $('#smell').textContent = p[3];
       $('#feels').innerHTML = p[4].map((f) => `<em>${f}</em>`).join(''); sw.forEach((el) => el.classList.remove('out')); }, cur === 0 && !$('#ptitle').textContent ? 0 : 420);
     $('#air').innerHTML = p[5].map(([n, v]) => `<div><i>${pic(n)}</i><b>${n}</b><s style="--v:0%" data-v="${v}"></s></div>`).join('');
     requestAnimationFrame(() => requestAnimationFrame(() => $$('#air s').forEach((s) => s.style.setProperty('--v', s.dataset.v + '%'))));
@@ -249,15 +250,17 @@ footer { padding: 26px var(--edge); border-top: 1px solid var(--line); display: 
     list.forEach(([n, f], i) => { const b = document.createElement('div'); b.className = 'bub'; const nx = innerWidth < 900 ? (SLOT[i][0] < 50 ? Math.max(10, SLOT[i][0] - 7) : Math.min(90, SLOT[i][0] + 7)) : SLOT[i][0]; b.style.cssText = `left:${nx}%;top:${SLOT[i][1]}%;--k:${i}`; b.innerHTML = `<i>${f ? `<img src="assets/ing/${f}.webp" alt="">` : pic(n)}</i><span>${n}</span>`;
       stage.appendChild(b); setTimeout(() => b.classList.add('on'), 250 + i * 130); }); }
   (function tick(now) { requestAnimationFrame(tick); const dt = Math.max(0, Math.min(.1, (now - last) / 1000 || 0)); last = now; if (!running || paused) return;
-    t = Math.min(5 * SEG, t + dt * speed); const k = Math.min(4, Math.floor(t / SEG)), f = Math.min(1, t / SEG - k);
-    $('#clock').textContent = fmt(EDGE[k] + (EDGE[k + 1] - EDGE[k]) * f); if (k !== cur) phase(k); meters(k, f); if (t >= 5 * SEG) running = false; })(0);
+    t = Math.min(54, t + dt * speed); const k = t < 12 ? 0 : t < 30 ? 1 : 2, f = Math.min(1, (t - AT[k]) / SEG[k]);
+    $('#clock').textContent = fmt(EDGE[k] + (EDGE[k + 1] - EDGE[k]) * f); if (k !== cur) phase(k); meters(k, f);
+    const many = D.phases[k][5]; if (many.length > 6) { const half = f < .5 ? 0 : 1; if (half !== set) { set = half; bubbles(many.slice(half * 6, half * 6 + 6)); } }
+    if (t >= 54) running = false; })(0);
   $('#pause').onclick = () => { paused = !paused; $('#pause').textContent = paused ? 'Resume' : 'Pause'; };
   $('#again').onclick = () => { if (!busy) { scrollTo({ top: 0, behavior: 'smooth' }); spray(); } };
   $$('#speed button').forEach((b) => b.onclick = () => { speed = +b.dataset.s; $$('#speed button').forEach((x) => x.classList.toggle('on', x === b)); });
 
-  // review: ?at=0…5 holds a moment (0 = waiting, 1–5 = a phase), ?open shows the cap set down
+  // review: ?at=0…5 holds a moment (0 = waiting, 1–3 = a phase), ?open shows the cap set down
   const Q = new URLSearchParams(location.search);
-  if (Q.has('at') && +Q.get('at') > 0) { wrapEl.classList.remove('pre'); stage.classList.add('live'); panel.classList.add('live-on'); const k = Math.min(4, +Q.get('at') - 1); phase(k); meters(k, .5); $('#clock').textContent = fmt((EDGE[k] + EDGE[k + 1]) / 2); }
+  if (Q.has('at') && +Q.get('at') > 0) { wrapEl.classList.remove('pre'); stage.classList.add('live'); panel.classList.add('live-on'); const k = Math.min(2, +Q.get('at') - 1); phase(k); meters(k, .5); $('#clock').textContent = fmt((EDGE[k] + EDGE[k + 1]) / 2); }
   
 
   if (Q.has('autospray')) setTimeout(spray, +Q.get('autospray') || 600);   // review: click the bottle by itself
