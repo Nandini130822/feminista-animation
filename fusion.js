@@ -347,6 +347,15 @@ function makeSprayer(p) {
   return { g, actuator, nozzle };
 }
 
+const UNTONE = `uniform float uExp;
+  vec3 untone(vec3 c){ mat3 Bi = mat3(.643038, .059269, .005962, .311187, .931436, .063929, .045775, .009295, .930118);
+    mat3 Ai = mat3(1.764741, -.147028, -.036337, -.675778, 1.160252, -.162436, -.088963, -.013224, 1.198773);
+    vec3 y = clamp(Bi * c, 0., .98); vec3 a = 1. - .983729 * y, b = .0245786 - .4329510 * y, k = -.000090537 - .238081 * y;
+    vec3 v = (-b + sqrt(max(b * b - 4. * a * k, 0.))) / (2. * a); return max(Ai * v, 0.) / uExp; }`;
+const WALL = [{ img: 'assets/wall-vers.webp', cap: .7312, pad: .06, bw: .7882 }, { img: 'assets/wall-locken.webp', cap: .8042, pad: .05751, bw: .831 }, { img: 'assets/wall-fresca.webp', cap: .7836, pad: .05882, bw: .8075 }];
+function wallMat(m) { m.uniforms.uExp = { value: renderer.toneMappingExposure / .6 };
+  m.fragmentShader = `uniform sampler2D map; uniform float uFlash, uOpacity; uniform vec3 uColor; varying vec2 vUv; ${UNTONE}
+    void main(){ vec4 t = texture2D(map, vUv); if (t.a < .02) discard; gl_FragColor = vec4(untone(t.rgb) * (1. + uFlash * .3) + uColor * uFlash * .12 * t.a, t.a * uOpacity); }`; }
 const loader = new THREE.TextureLoader();
 const loads = [];
 const rigs = PERFUMES.map((p, i) => {
@@ -357,6 +366,7 @@ const rigs = PERFUMES.map((p, i) => {
   mirror.renderOrder = -1;
   const mats = [body.material, cap.material, mirror.material];
   if (LAB) mirror.material.uniforms.uReflectK.value = .16;
+  if (NICHE) { Object.assign(p, { img: WALL[i].img, cap: WALL[i].cap }); mats.forEach(wallMat); }
   body.material.uniforms.uRange.value.set(0, p.cap);
   cap.material.uniforms.uRange.value.set(p.cap, 1);
   for (const m of mats) { m.uniforms.uColor.value.set(p.liquid); m.uniforms.uTop.value = p.top; }
@@ -376,29 +386,25 @@ const rigs = PERFUMES.map((p, i) => {
 // the niche: the wall's own photograph, bottle taken out, on a plane just behind the bottle and exactly its size on the wall,
 // so the zoom from the wall runs straight into it. The picture is un-tone-mapped so its colours arrive as photographed.
 const NZ = -.45, NPIC = [{ src: 'assets/niche-vers.webp', floor: .8301, cx: .5114, h: .4213 }, { src: 'assets/niche-locken.webp', floor: .8329, cx: .5022, h: .4396 }, { src: 'assets/niche-fresca.webp', floor: .8315, cx: .4952, h: .4298 }];
-const NVIEW = () => (innerWidth < 760 ? { x: .5, y: .47, b: .34 } : { x: .58, y: .885, b: .6 });
+const NVIEW = () => (innerWidth < 760 ? { x: .5, y: .4686, b: .34 } : { x: .58, y: .8824, b: .6 });   // a hair above the page's own numbers: the camera looks slightly down
 let nichePlane = null, nichePic = null;
 if (NICHE) { nichePic = NPIC[qs.has('p') ? +qs.get('p') : 1]; let done; loads.push(new Promise((r) => { done = r; }));
   scene.background = new THREE.Color('#000'); backdrop.visible = floor.visible = pool.visible = track.visible = false; rigs.forEach((r) => { r.mirror.visible = false; });
   const tex = loader.load(nichePic.src, done, undefined, done); tex.colorSpace = THREE.SRGBColorSpace; tex.generateMipmaps = false; tex.minFilter = THREE.LinearFilter;
   nichePlane = new THREE.Mesh(new THREE.PlaneGeometry(1, 1), new THREE.ShaderMaterial({ depthWrite: false, uniforms: { map: { value: tex }, uExp: { value: renderer.toneMappingExposure / .6 } },
     vertexShader: 'varying vec2 vUv; void main(){ vUv = uv; gl_Position = projectionMatrix * modelViewMatrix * vec4(position, 1.); }',
-    fragmentShader: `uniform sampler2D map; uniform float uExp; varying vec2 vUv;
-      void main(){ vec3 c = texture2D(map, vUv).rgb; c *= 1. - smoothstep(.3, .66, abs(vUv.x - .5) * 2.);
-        mat3 Bi = mat3(.643038, .059269, .005962, .311187, .931436, .063929, .045775, .009295, .930118);
-        mat3 Ai = mat3(1.764741, -.147028, -.036337, -.675778, 1.160252, -.162436, -.088963, -.013224, 1.198773);
-        vec3 y = clamp(Bi * c, 0., .98); vec3 a = 1. - .983729 * y, b = .0245786 - .4329510 * y, k = -.000090537 - .238081 * y;
-        vec3 v = (-b + sqrt(max(b * b - 4. * a * k, 0.))) / (2. * a); gl_FragColor = vec4(max(Ai * v, 0.) / uExp, 1.); }` }));
+    fragmentShader: `uniform sampler2D map; varying vec2 vUv; ${UNTONE}
+      void main(){ gl_FragColor = vec4(untone(texture2D(map, vUv).rgb * (1. - smoothstep(.3, .66, abs(vUv.x - .5) * 2.))), 1.); }` }));
   nichePlane.renderOrder = -20; scene.add(nichePlane); }
 function layout(r) {
-  const asp = r.p.aspect || .45, s = r.scale, H = BOTTLE_H * s, w = H * asp, c = r.p.cap;
+  const pad = NICHE ? WALL[r.i].pad : 0, asp = r.p.aspect || .45, s = r.scale, H = BOTTLE_H * s * (1 + 2 * pad), w = H * asp, c = r.p.cap, base = FLOOR_Y - BOTTLE_H * s * pad;   // the wall cut-outs carry a margin all round
   r.w = w;
-  r.body.scale.set(w, H * c, 1); r.body.position.set(0, FLOOR_Y + H * c / 2, 0);
-  r.capBase = FLOOR_Y + H * c + H * (1 - c) / 2;
+  r.body.scale.set(w, H * c, 1); r.body.position.set(0, base + H * c / 2, 0);
+  r.capBase = base + H * c + H * (1 - c) / 2;
   r.cap.scale.set(w, H * (1 - c), 1); r.cap.position.set(0, r.capBase, .002);
   r.mirror.scale.set(w, -H, 1); r.mirror.position.set(0, FLOOR_Y - H / 2, 0);
-  r.neckY = FLOOR_Y + H * c;
-  r.W = w * r.p.neck;
+  r.neckY = base + H * c;
+  r.W = w * r.p.neck * (NICHE ? WALL[r.i].bw : 1);
   r.spray.g.scale.setScalar(r.W); r.spray.g.position.set(0, r.neckY - r.W * .03, -r.W * .55);
   r.shaft.scale.set(w * .8, H * .75, 1); r.shaft.position.set(0, r.neckY + H * .22, -.01);
 }
