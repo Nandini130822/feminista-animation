@@ -63,12 +63,6 @@ h1, h2, h3, p, figure, ul, ol { margin: 0; padding: 0; } li { list-style: none; 
 
 /* ── right: the journey ── */
 .panel { position: relative; min-height: min(78vh, 760px); padding: clamp(20px, 2.4vw, 36px); background: var(--pale); }
-.wait { position: absolute; inset: 0; padding: clamp(60px, 12vh, 120px) clamp(24px, 4vw, 64px) 30px; transition: opacity .6s; }
-.seg { display: grid; grid-template-columns: repeat(5, 1fr); gap: 6px; max-width: 420px; margin-bottom: clamp(26px, 4vh, 44px); } .seg i { position: relative; height: 2px; background: var(--line); overflow: hidden; } .seg i::after { content: ''; position: absolute; inset: 0; background: var(--wine); transform: scaleX(0); transform-origin: left; transition: transform .5s var(--ease); } .seg i.done::after { transform: none; }
-.seg i.on::after { transform: none; transition: transform var(--d, 1.6s) linear; }
-.tell { transition: opacity .35s var(--ease), transform .6s var(--ease); } .tell.out { opacity: 0; transform: translateY(10px); }
-.tell .serif { margin: 12px 0 16px; font-size: clamp(28px, 3.2vw, 46px); } .tell p:last-child { max-width: 46ch; font-size: 15px; line-height: 1.75; color: rgba(9, 9, 9, .74); }
-.live-on .wait { opacity: 0; pointer-events: none; }
 .jr { opacity: 0; transform: translateY(14px); transition: opacity .8s var(--ease) .2s, transform 1s var(--ease) .2s; } .live-on .jr { opacity: 1; transform: none; }
 .jr-head { display: flex; justify-content: space-between; align-items: flex-start; gap: 16px; }
 .clock { font: 400 clamp(38px, 4.4vw, 62px)/1 var(--serif); margin: 4px 0 12px; }
@@ -147,7 +141,7 @@ footer { padding: 26px var(--edge); border-top: 1px solid var(--line); display: 
       <div class="stage" id="stage">
         <p class="hint"><b></b>Click the bottle</p>
         <img class="poster" src="assets/locken-cut.webp" alt="" aria-hidden="true">
-        <iframe class="fx" id="fx" src="fusion.html?embed&amp;spray&amp;p=1&amp;v=43" title="Locken: the cap lifts and it sprays" tabindex="-1"></iframe>
+        <iframe class="fx" id="fx" src="fusion.html?embed&amp;spray&amp;p=1&amp;v=44" title="Locken: the cap lifts and it sprays" tabindex="-1"></iframe>
         <div class="bottle" id="bottle" role="button" tabindex="0" aria-label="Spray Locken"></div>
       </div>
       <div class="id">
@@ -161,10 +155,6 @@ footer { padding: 26px var(--edge); border-top: 1px solid var(--line); display: 
     </div>
 
     <div class="panel" id="panel">
-      <div class="wait" id="wait" aria-live="polite">
-        <div class="seg" id="seg"><i></i><i></i><i></i><i></i><i></i></div>
-        <div class="tell" id="tell"><p class="label" id="tk">What is happening</p><h3 class="serif" id="th"></h3><p id="tp"></p></div>
-      </div>
       <div class="jr">
         <div class="jr-head"><div><p class="label">Time on skin</p><p class="clock" id="clock">0 min</p></div><span class="pill swap" id="pill">Opening</span></div>
         <p class="label when swap" id="when"></p>
@@ -208,27 +198,18 @@ footer { padding: 26px var(--edge); border-top: 1px solid var(--line); display: 
   const lw = () => { const cs = getComputedStyle(wrapEl), W = wrapEl.clientWidth - parseFloat(cs.paddingLeft) - parseFloat(cs.paddingRight), gap = parseFloat(cs.columnGap) || 20;
     wrapEl.style.setProperty('--lw', innerWidth > 900 ? `${Math.round((W - gap) * .46)}px` : 'auto'); }; lw(); addEventListener('resize', lw);
   const fx = $('#fx'); let fxReady = false, fxWait = null;
-  const TELL = [['The cap lifts', `Sealed until this moment, ${D.name} meets the air for the first time. It has rested for nearly 180 days to get here.`, 2.2],
-    ['The atomiser settles', 'A fine nozzle clicks onto the neck. It will break the perfume into droplets small enough to hang in the air.', 1.9],
-    ['The first spray', `Thousands of droplets leave in a widening cone. The alcohol lifts away first, and carries the lightest notes with it: ${D.first}.`, 1.9],
-    ['The second spray', 'A second veil over the first. The heart and the base are in it too, only heavier: they stay on the skin and wait their turn.', 2.1],
-    ['The cap returns', `The bottle is sealed again, and on your skin ${D.name} begins. The top notes speak for ${D.wear[0]}, then the heart, then the base, for ${D.lasts} in all.`, 2.4]];
-  const STEP = { open: 0, atomiser: 1, spray1: 2, spray2: 3, close: 4 };
-  let told = -1, onDone = null;
-  function tell(i) { if (i === told) return; told = i; const box = $('#tell'); box.classList.add('out');
-    $$('#seg i').forEach((el, j) => { el.style.setProperty('--d', `${TELL[j][2]}s`); el.classList.toggle('done', j < i); el.classList.toggle('on', j === i); });
-    setTimeout(() => { $('#tk').textContent = `What is happening · ${i + 1} of 5`; $('#th').textContent = TELL[i][0]; $('#tp').textContent = TELL[i][1]; box.classList.remove('out'); }, i ? 320 : 0); }
+  let onDone = null;
   addEventListener('message', (e) => { if (e.source !== fx.contentWindow || !e.data) return; const m = e.data.type;
     if (m === 'fusion-ready') { fxReady = true; stage.classList.add('fxon'); if (fxWait) fxWait(); }
-    if (m === 'fusion-step' && busy && e.data.step in STEP) tell(STEP[e.data.step]);
+    if (m === 'fusion-step' && busy && e.data.step === 'spray1') go();
     if (m === 'fusion-done' && onDone) onDone(); });
   async function spray() { if (busy) return; busy = true; stage.classList.add('live');
-    running = false; panel.classList.remove('live-on'); $$('.bub').forEach((b) => b.classList.remove('on')); $$('#tiers em').forEach((b) => b.classList.remove('on')); told = -1; tell(0);
+    ready();
     if (wrapEl.classList.contains('pre')) await glide();
     if (!fxReady) await new Promise((r) => { fxWait = r; });
     const done = new Promise((r) => { onDone = r; });
     fx.contentWindow.postMessage({ type: 'fusion-spray' }, location.origin);
-    await Promise.race([done, wait(25000)]); onDone = null; begin(); busy = false; }
+    await Promise.race([done, wait(25000)]); onDone = null; go(); busy = false; }
   bottle.addEventListener('click', spray); bottle.addEventListener('keydown', (e) => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); spray(); } });
 
   // ── the journey: five phases; the clock runs in skin-minutes ──
@@ -241,8 +222,10 @@ footer { padding: 26px var(--edge); border-top: 1px solid var(--line); display: 
   function meters(k, f) { const e = f * f * (3 - 2 * f), j = Math.min(4, k + 1);
     accRows.forEach((row, i) => { const v = D.accords[i][2], x = v[k] + (v[j] - v[k]) * e; row.children[1].style.setProperty('--v', x.toFixed(1)); row.children[2].textContent = Math.round(x); });
     const r = REACH[k] + (REACH[j] - REACH[k]) * e; $('#proj').style.setProperty('--v', r.toFixed(3)); $('#projT').textContent = SAY(r); const li = $$('#steps li')[k]; if (li) li.style.setProperty('--f', f.toFixed(3)); }
-  function begin() { t = 0; cur = -1; running = true; paused = false; $('#pause').textContent = 'Pause'; panel.classList.add('live-on'); last = performance.now(); }
-  function phase(k) { cur = k; const p = D.phases[k];
+  // ready: the whole panel, at zero, at once. go: the first spray lands, the timer runs and the notes gather round the bottle
+  function ready() { t = 0; running = false; paused = false; $('#pause').textContent = 'Pause'; $$('.bub').forEach((b) => b.classList.remove('on')); panel.classList.add('live-on'); $('#clock').textContent = '0 min'; phase(0, true); meters(0, 0); }
+  function go() { if (running || t > 0) return; running = true; last = performance.now(); bubbles(D.phases[0][5].slice(0, 6)); }
+  function phase(k, quiet) { cur = k; const p = D.phases[k];
     const sw = $$('.swap'); sw.forEach((el) => el.classList.add('out'));
     setTimeout(() => { $('#pill').textContent = PILL[k]; $('#when').textContent = `${p[0]} · ${p[1]}`; $('#ptitle').textContent = p[2]; $('#smell').textContent = p[3];
       $('#feels').innerHTML = p[4].map((f) => `<em>${f}</em>`).join(''); sw.forEach((el) => el.classList.remove('out')); }, cur === 0 && !$('#ptitle').textContent ? 0 : 420);
@@ -250,7 +233,7 @@ footer { padding: 26px var(--edge); border-top: 1px solid var(--line); display: 
     requestAnimationFrame(() => requestAnimationFrame(() => $$('#air s').forEach((s) => s.style.setProperty('--v', s.dataset.v + '%'))));
     $$('#steps li').forEach((li, i) => { li.classList.toggle('on', i === k); li.classList.toggle('done', i < k); });
     const live = p[5].map((n) => n[0]); $$('#tiers em').forEach((e) => e.classList.toggle('on', live.includes(e.dataset.n)));
-    bubbles(p[5].slice(0, 6)); }
+    if (!quiet) bubbles(p[5].slice(0, 6)); }
   // the notes gather beside the bottle: three places on each side
   const SLOT = [[17, 34], [83, 30], [12, 58], [88, 55], [20, 80], [80, 79]];
   const MANY = { Fruits: [['Raspberry', 'raspberry'], ['Strawberry', 'strawberry'], ['Cherry', 'cherry'], ['Blackberry', 'blackberry']] };
@@ -268,7 +251,6 @@ footer { padding: 26px var(--edge); border-top: 1px solid var(--line); display: 
   // review: ?at=0…5 holds a moment (0 = waiting, 1–5 = a phase), ?open shows the cap set down
   const Q = new URLSearchParams(location.search);
   if (Q.has('at') && +Q.get('at') > 0) { wrapEl.classList.remove('pre'); stage.classList.add('live'); panel.classList.add('live-on'); const k = Math.min(4, +Q.get('at') - 1); phase(k); meters(k, .5); $('#clock').textContent = fmt((EDGE[k] + EDGE[k + 1]) / 2); }
-  if (Q.has('tell')) { wrapEl.classList.remove('pre'); stage.classList.add('live'); tell(Math.min(4, +Q.get('tell'))); }
   
 
   if (Q.has('autospray')) setTimeout(spray, +Q.get('autospray') || 600);   // review: click the bottle by itself

@@ -84,7 +84,7 @@ const T = {
   capClose: 12.2,                    // the cap goes back on
   done: 13.6, previewNext: 16,
 };
-if (SPRAY) Object.assign(T, { tier: [900, 901, 902], vortex: 950, fuse: -3, capOpen: 1.55, capRest: 2.7, crimp: 3.7, reveal: 3.9, sprays: [5.6, 7.5], capClose: 9.6, done: 12 });
+if (SPRAY) Object.assign(T, { tier: [900, 901, 902], vortex: 950, fuse: -3, capOpen: 1.55, capRest: 2.4, crimp: 3.1, reveal: 3.3, sprays: [4.3, 5.1], capClose: 6, done: 7.8 });
 const TURN = 1.6; // seconds for the turntable to bring the next bottle forward
 
 /* ── renderer, scene, camera ──────────────────────────────────────────── */
