@@ -84,6 +84,7 @@ const T = {
   capClose: 12.2,                    // the cap goes back on
   done: 13.6, previewNext: 16,
 };
+if (NICHE) T.capRest = 7.8;                          // the cap is gone before the atomiser comes down
 if (SPRAY) Object.assign(T, { tier: [900, 901, 902], vortex: 950, fuse: -3, capOpen: 1.55, capRest: 2.4, crimp: 3.1, reveal: 3.3, sprays: [4.3, 5.1], capClose: 6, done: 7.8 });
 const TURN = 1.6; // seconds for the turntable to bring the next bottle forward
 
@@ -93,7 +94,7 @@ let renderer;
 try {
   renderer = new THREE.WebGLRenderer({ canvas, antialias: true, powerPreference: 'high-performance' });
 } catch (e) { document.body.classList.add('no-gl'); throw e; }
-renderer.setPixelRatio(Math.min(devicePixelRatio, PREVIEW ? 1 : 1.75));
+renderer.setPixelRatio(Math.min(devicePixelRatio, PREVIEW || NICHE ? 1 : 1.75));
 renderer.toneMapping = THREE.ACESFilmicToneMapping;
 renderer.toneMappingExposure = 1.05;
 
@@ -106,7 +107,7 @@ const camera = new THREE.PerspectiveCamera(32, 1, .1, 100);
 const composer = new EffectComposer(renderer);
 composer.addPass(new RenderPass(scene, camera));
 const bloom = new UnrealBloomPass(new THREE.Vector2(1, 1), .45, .65, .9);
-composer.addPass(bloom);
+composer.addPass(bloom); if (NICHE || (SPRAY && !qs.has('dark'))) bloom.enabled = false;      // the light, small-laptop path
 composer.addPass(new OutputPass());
 
 const key = new THREE.SpotLight('#ffe9d2', 38, 30, .6, .7, 1.4); key.position.set(2.5, 7, 6); scene.add(key);
@@ -372,14 +373,23 @@ const rigs = PERFUMES.map((p, i) => {
   layout(rig);
   return rig;
 });
-// the niche: a picture of the emptied niche on a plane just behind the bottle, sized so the bottle stands on its floor
-const NZ = -.45, NH = 6.95, NPIC = [{ src: 'assets/niche-vers.webp', floor: .8513, cx: .5111 }, { src: 'assets/niche-locken.webp', floor: .8503, cx: .5004 }, { src: 'assets/niche-fresca.webp', floor: .8584, cx: .4946 }];
+// the niche: the wall's own photograph, bottle taken out, on a plane just behind the bottle and exactly its size on the wall,
+// so the zoom from the wall runs straight into it. The picture is un-tone-mapped so its colours arrive as photographed.
+const NZ = -.45, NPIC = [{ src: 'assets/niche-vers.webp', floor: .8301, cx: .5114, h: .4213 }, { src: 'assets/niche-locken.webp', floor: .8329, cx: .5022, h: .4396 }, { src: 'assets/niche-fresca.webp', floor: .8315, cx: .4952, h: .4298 }];
+const NVIEW = () => (innerWidth < 760 ? { x: .5, y: .47, b: .34 } : { x: .58, y: .885, b: .6 });
 let nichePlane = null, nichePic = null;
 if (NICHE) { nichePic = NPIC[qs.has('p') ? +qs.get('p') : 1]; let done; loads.push(new Promise((r) => { done = r; }));
   scene.background = new THREE.Color('#000'); backdrop.visible = floor.visible = pool.visible = track.visible = false; rigs.forEach((r) => { r.mirror.visible = false; });
-  const tex = loader.load(nichePic.src, done, undefined, done); tex.colorSpace = THREE.SRGBColorSpace; tex.anisotropy = 8;
-  nichePlane = new THREE.Mesh(new THREE.PlaneGeometry(1, 1), new THREE.MeshBasicMaterial({ map: tex, color: new THREE.Color(1.25, 1.25, 1.25), depthWrite: false })); nichePlane.renderOrder = -20; scene.add(nichePlane);
-  const foot = new THREE.Mesh(new THREE.PlaneGeometry(2.1, .7), new THREE.MeshBasicMaterial({ color: '#000', alphaMap: glowTex, transparent: true, opacity: .75, depthWrite: false })); foot.rotation.x = -Math.PI / 2; foot.position.set(0, FLOOR_Y + .004, 0); foot.renderOrder = -10; scene.add(foot); }
+  const tex = loader.load(nichePic.src, done, undefined, done); tex.colorSpace = THREE.SRGBColorSpace; tex.generateMipmaps = false; tex.minFilter = THREE.LinearFilter;
+  nichePlane = new THREE.Mesh(new THREE.PlaneGeometry(1, 1), new THREE.ShaderMaterial({ depthWrite: false, uniforms: { map: { value: tex }, uExp: { value: renderer.toneMappingExposure / .6 } },
+    vertexShader: 'varying vec2 vUv; void main(){ vUv = uv; gl_Position = projectionMatrix * modelViewMatrix * vec4(position, 1.); }',
+    fragmentShader: `uniform sampler2D map; uniform float uExp; varying vec2 vUv;
+      void main(){ vec3 c = texture2D(map, vUv).rgb; c *= 1. - smoothstep(.3, .66, abs(vUv.x - .5) * 2.);
+        mat3 Bi = mat3(.643038, .059269, .005962, .311187, .931436, .063929, .045775, .009295, .930118);
+        mat3 Ai = mat3(1.764741, -.147028, -.036337, -.675778, 1.160252, -.162436, -.088963, -.013224, 1.198773);
+        vec3 y = clamp(Bi * c, 0., .98); vec3 a = 1. - .983729 * y, b = .0245786 - .4329510 * y, k = -.000090537 - .238081 * y;
+        vec3 v = (-b + sqrt(max(b * b - 4. * a * k, 0.))) / (2. * a); gl_FragColor = vec4(max(Ai * v, 0.) / uExp, 1.); }` }));
+  nichePlane.renderOrder = -20; scene.add(nichePlane); }
 function layout(r) {
   const asp = r.p.aspect || .45, s = r.scale, H = BOTTLE_H * s, w = H * asp, c = r.p.cap;
   r.w = w;
@@ -418,7 +428,8 @@ function makePhoto(key) {
   if (rec.ok || rec.fail) fit(); else rec.waiters.push(fit);
   return g;
 }
-Object.keys(PSIZE).forEach(photoRec); // start loading every photograph now
+const mine = SOLO ? new Set(SPRAY ? [] : PERFUMES[qs.has('p') ? +qs.get('p') : 1].tiers.flat().flatMap((n) => n[1])) : null;
+Object.keys(PSIZE).filter((k) => !mine || mine.has(k)).forEach(photoRec); // start loading the photographs now (alone: only this perfume's)
 
 // the shockwave ring at the moment of fusion
 const ring = new THREE.Mesh(new THREE.RingGeometry(.988, 1, 160), new THREE.MeshBasicMaterial({ color: '#fff', transparent: true, opacity: 0, blending: THREE.AdditiveBlending, depthWrite: false, side: THREE.DoubleSide }));
@@ -607,7 +618,7 @@ function cast(idx) {
         const it = {
           obj, s: (isPhoto ? PSIZE[make] : SIZE.get(make) || .3) * rand(.9, 1.1), tier, color: new THREE.Color(color),
           th: (k / count) * TAU + rand(-.12, .12) + tier * .7,
-          r: ringR[tier] + rand(-.3, .3), y: ringY[tier] + rand(-.25, .25), w: .34 * dir[tier] * rand(.85, 1.15),
+          r: (ringR[tier] + rand(-.3, .3)) * (NICHE ? (innerWidth < 760 ? .5 : .7) : 1), y: ringY[tier] + rand(-.25, .25), w: .34 * dir[tier] * rand(.85, 1.15),
           bob: rand(0, 6), bobA: rand(.05, .12), roll: rand(-.5, .5), rollV: rand(-.18, .18),
           spin: V(rand(-.6, .6), rand(-.8, .8), rand(-.5, .5)),
           from: V(side * rand(6, 9), rand(-2.5, 4), rand(-5, 3)),
@@ -807,7 +818,7 @@ function frame(t, dt) {
   const rest = easeInOut(clamp01((t - T.capRest) / 1));
   const capBack = clamp01((t - T.capClose) / 1.2);
   const hx = open * .16, hy = r.capBase + open * (.5 + Math.sin(t * 1.4) * .04), hr = -open * (.24 + Math.sin(t * 1.1) * .03);
-  const restX = NICHE ? [.62, .74, .6][active] : r.w * .5 + r.cap.scale.x * .6 + .15, restY = FLOOR_Y + r.cap.scale.y / 2 + (NICHE ? .035 : 0), restZ = NICHE ? .12 : .3;
+  const restX = NICHE ? .16 : r.w * .5 + r.cap.scale.x * .6 + .15, restY = NICHE ? r.capBase + 1.25 : FLOOR_Y + r.cap.scale.y / 2, restZ = NICHE ? .02 : .3;   // in the niche there is no room beside the bottle: the cap lifts away and dissolves
   let cx = THREE.MathUtils.lerp(hx, restX, rest), cy = THREE.MathUtils.lerp(hy, restY, rest) + Math.sin(Math.PI * rest) * .3, cz = .002 + rest * restZ, cr = hr * (1 - rest);
   if (capBack > 0) {
     const above = r.capBase + .32;
@@ -815,7 +826,7 @@ function frame(t, dt) {
     else { const u = easeIn((capBack - .72) / .28); cx = 0; cy = above + (r.capBase - above) * u; cz = .05 * (1 - u) + .002; }
     cr = 0;
   }
-  r.cap.position.set(cx, cy, cz); r.cap.rotation.z = cr;
+  r.cap.position.set(cx, cy, cz); r.cap.rotation.z = cr; if (NICHE) r.cap.material.uniforms.uOpacity.value = capBack > 0 ? clamp01(capBack / .4) : 1 - rest;
   const closed = capBack >= 1;
   // the atomiser comes down from above, clicks onto the neck, and sprays twice
   const drop = clamp01((t - T.crimp) / .8), land = 1 - Math.pow(1 - drop, 3);
@@ -971,13 +982,17 @@ function frame(t, dt) {
   dust.rotation.y = clockTotal * .01; dust.position.y = Math.sin(clockTotal * .2) * .1;
 
   // camera: slow sway; leans in for the pour, eases back for the reveal and the turn
-  const yaw = Math.sin(clockTotal * .13) * .16;
-  const lean = SPRAY ? 0 : smooth(T.capOpen, T.fuse, t) - smooth(T.reveal, T.done + 1, t) * .7;
+  const yaw = NICHE ? 0 : Math.sin(clockTotal * .13) * .16;
+  const lean = SPRAY || NICHE ? 0 : smooth(T.capOpen, T.fuse, t) - smooth(T.reveal, T.done + 1, t) * .7;
   const back = turning ? Math.sin(Math.PI * turnT) * .12 : 0;
   const dist = baseDist * (1 - lean * .12 + back);
   camera.position.set(Math.sin(yaw) * dist, .35 + lean * .12 + back * 2, Math.cos(yaw) * dist);
   if (STAGE && shakeT < .4) { shakeT += dt; const q = Math.exp(-shakeT * 12) * .05; camera.position.y += Math.sin(shakeT * 70) * q; }
   camera.lookAt(0, .05 + lean * .08, 0);
+  if (NICHE) {                                                    // the bottle's foot sits exactly where the zoom brought it
+    const W = innerWidth, H = innerHeight, at = NVIEW(); camera.clearViewOffset(); camera.updateProjectionMatrix(); camera.updateMatrixWorld();
+    const q = V(0, FLOOR_Y, 0).project(camera); camera.setViewOffset(W, H, (q.x - (at.x * 2 - 1)) * W / 2, ((1 - at.y * 2) - q.y) * H / 2, W, H); camera.updateProjectionMatrix();
+  }
   if (STAGE && stageBg.material.uniforms.hasB.value > .5) {
     // nudge the view so the bottle's foot lands on the stone disc in the photograph
     const W = innerWidth, H = innerHeight, sa = W / H, ia = stageBg.material.uniforms.uImg.value;
@@ -1027,12 +1042,11 @@ function resize() {
   camera.aspect = w / h;
   const halfH = Math.tan(THREE.MathUtils.degToRad(camera.fov / 2));
   baseDist = Math.max(2.55 / halfH, 2.9 / (halfH * camera.aspect));
-  if (NICHE) { baseDist = Math.max(2.5 / halfH, 1.95 / (halfH * camera.aspect)); const k = (baseDist + (-NZ)) / baseDist, cy = .35, ph = NH * k, pw = ph * 1.6;
+  if (NICHE) { baseDist = BOTTLE_H / (2 * halfH * NVIEW().b); const k = (baseDist - NZ) / baseDist, cy = .35, ph = BOTTLE_H / nichePic.h * k, pw = ph * 1140 / 712;
     nichePlane.scale.set(pw, ph, 1); nichePlane.position.set((.5 - nichePic.cx) * pw, cy + (FLOOR_Y - cy) * k + (nichePic.floor - .5) * ph, NZ); }
   if (SPRAY) baseDist = Math.max(BOTTLE_H / (2 * halfH * .56), 2.75 / (halfH * camera.aspect));
   if (STAGE) { baseDist = Math.max(BOTTLE_H / (2 * halfH * (w < 760 ? .36 : LAB ? .56 : .5)), 3.1 / (halfH * camera.aspect)); stageBg.material.uniforms.uScreen.value = w / h; }
-  if (NICHE && w < 760) camera.setViewOffset(w, h, 0, h * .2, w, h);
-  else if (NICHE) camera.setViewOffset(w, h, -w * .08, 0, w, h);
+  if (NICHE) camera.clearViewOffset();
   else if (w < 760 && !STAGE) camera.setViewOffset(w, h, 0, h * .1, w, h); else camera.clearViewOffset();
   camera.updateProjectionMatrix();
   sparks.mat.uniforms.uScale.value = h * renderer.getPixelRatio() * .9;
@@ -1084,11 +1098,13 @@ if (qs.has('t')) {
     still = qs.has('still'); paused = false; last = performance.now();
   });
 }
+let slow = .016, seenFrames = 0, res = 1;
 function loop(now) {
   requestAnimationFrame(loop);
   if (paused || hold) return;
   if (still) { frame(clock, 0); window.__fusion = { t: clock, T, active, turning: false }; composer.render(); return; }
-  const dt = Math.min(SPRAY ? .2 : .05, (now - last) / 1000); last = now;
+  const raw = (now - last) / 1000, dt = Math.min(SPRAY ? .2 : NICHE ? .1 : .05, raw) * (NICHE ? 1.2 : 1); last = now;
+  if (NICHE && raw < .5) { slow = slow * .92 + raw * .08; if (++seenFrames > 40 && slow > .034 && res > .5) { res -= .17; seenFrames = 0; renderer.setPixelRatio(res); composer.setPixelRatio(res); resize(); } }   // a struggling machine gets fewer pixels, not a slower film
   clock += dt; clockTotal += dt;
   if ((PREVIEW || STAGE) && clock > (STAGE ? T.done + (LAB ? 3.2 : 2.4) : T.previewNext)) next();
   window.__fusion = { t: clock, T, active, turning: turnT < 1 };

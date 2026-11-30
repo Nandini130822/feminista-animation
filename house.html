@@ -234,11 +234,14 @@ footer { padding: clamp(50px, 6vw, 90px) var(--edge) 34px; }
 @media (max-width: 760px) { .fw .pwall { aspect-ratio: 1679 / 937; } .fw .pw-hint { display: none; } }
 /* one niche, full page */
 body.nx-open { overflow: hidden; }
-.nx { position: fixed; inset: 0; z-index: 80; background: #000; color: #f4ece1; opacity: 0; transition: opacity .9s var(--ease); overflow: hidden; } .nx:focus { outline: none; } .nx[hidden] { display: none; } .nx.on { opacity: 1; }
-.nx-bg { position: absolute; inset: 0; transform: scale(.82); transform-origin: 58% 60%; transition: transform 1.8s cubic-bezier(.22, .7, .16, 1); } .nx.on .nx-bg { transform: none; }
-.nx-bg img { position: absolute; max-width: none; } .nx-pic { left: 58%; top: -38.9vh; height: 139vh; width: auto; transform: translateX(var(--px, -50%)); } .nx-bot { left: 58%; top: 24.4vh; height: 55vh; width: auto; transform: translateX(-50%); }
-.nx-fx { position: absolute; inset: 0; width: 100%; height: 100%; border: 0; opacity: 0; transition: opacity 1.1s var(--ease); pointer-events: none; background: #000; } .nx.ready .nx-fx { opacity: 1; }
-.nx-shade { position: absolute; inset: 0; pointer-events: none; background: linear-gradient(90deg, rgba(0, 0, 0, .86) 0, rgba(0, 0, 0, .62) 24%, rgba(0, 0, 0, 0) 42%); }
+.nx { position: fixed; inset: 0; z-index: 80; color: #f4ece1; overflow: hidden; } .nx:focus { outline: none; } .nx[hidden] { display: none; }
+.nx-black, .nx-fall, .nx-shade, .nx-cover { position: absolute; inset: 0; pointer-events: none; opacity: 0; transition: opacity 1.1s var(--ease); } .nx-black { background: #000; } .nx-cover { background: #000; transition-duration: .35s; }
+.nx-wall { position: absolute; left: 0; top: 0; max-width: none; transform-origin: 0 0; will-change: transform; }
+.nx-fall { background: linear-gradient(90deg, #000 calc(58% - 73.7vh), transparent calc(58% - 33.5vh), transparent calc(58% + 33.5vh), #000 calc(58% + 73.7vh)); }
+.nx-fx { position: absolute; inset: 0; width: 100%; height: 100%; border: 0; opacity: 0; transition: opacity .6s linear; pointer-events: none; }
+.nx-shade { background: linear-gradient(90deg, rgba(0, 0, 0, .8) 0, rgba(0, 0, 0, .55) 24%, rgba(0, 0, 0, 0) 40%); }
+.nx.on .nx-black, .nx.on .nx-fall, .nx.on .nx-shade, .nx.cov .nx-cover { opacity: 1; } .nx.ready.there .nx-fx { opacity: 1; }
+.nx-logo, .nx-top, .nx-foot { opacity: 0; transition: opacity .7s var(--ease); } .nx.there .nx-logo, .nx.there .nx-top, .nx.there .nx-foot { opacity: 1; }
 .nx-logo { position: absolute; left: clamp(22px, 3.8vw, 60px); top: 26px; } .nx-logo img { height: 50px; width: auto; }
 .nx-top { position: absolute; top: 26px; left: 58%; transform: translateX(-50%); display: flex; align-items: center; gap: 14px; padding: 13px 22px; border: 1px solid rgba(244, 236, 225, .14); background: rgba(20, 17, 16, .55); backdrop-filter: blur(8px); font: 500 12px/1 var(--sans); } .nx-top i { width: 3px; height: 3px; border-radius: 50%; background: currentColor; opacity: .5; } .nx-top b { display: inline-grid; place-items: center; min-width: 18px; height: 18px; margin-left: 4px; background: var(--c, #e2b795); color: #111; font-size: 10px; }
 .nx-in { position: absolute; left: clamp(22px, 3.8vw, 60px); top: 50%; width: min(400px, 31vw); transform: translateY(-52%); } .nx-in > * { opacity: 0; transform: translateY(16px); transition: opacity .9s var(--ease), transform 1.1s var(--ease); transition-delay: calc(.35s + var(--i, 0) * 80ms); } .nx-in.on > * { opacity: 1; transform: none; }
@@ -252,7 +255,7 @@ body.nx-open { overflow: hidden; }
 @media (max-width: 820px) {
   .nx-logo img { height: 36px; } .nx-top { left: auto; right: 18px; transform: none; padding: 10px 14px; }
   .nx-shade { background: linear-gradient(0deg, #000 40%, rgba(0, 0, 0, .8) 49%, rgba(0, 0, 0, 0) 56%); }
-  .nx-pic { left: 50%; top: -24.5vh; height: 83.4vh; } .nx-bot { left: 50%; top: 13.5vh; height: 33vh; }
+  .nx-fall { background: linear-gradient(90deg, #000 calc(50% - 41.8vh), transparent calc(50% - 19vh), transparent calc(50% + 19vh), #000 calc(50% + 41.8vh)); }
   .nx-in { top: auto; bottom: 84px; width: auto; right: 22px; transform: none; } .nx-in h2 { font-size: 42px; margin: 8px 0 6px; } .nx-in .sh { font-size: 13px; } .nx-in dl { margin-top: 12px; } .nx-in dl div { padding: 7px 0; grid-template-columns: 58px 1fr; } .nx-in dd { font-size: 11.5px; line-height: 1.45; } .nx-in .pr { margin-top: 12px; font-size: 22px; } .nx-in .act { margin-top: 14px; gap: 22px; }
   .nx-foot { right: 22px; width: auto; bottom: 22px; }
 }
@@ -355,9 +358,9 @@ body.nx-open { overflow: hidden; }
 </footer>
 <!-- one niche, full page -->
 <div class="nx" id="nx" role="dialog" aria-modal="true" aria-label="The niche" tabindex="-1" hidden>
-  <div class="nx-bg" id="nxBg"><img class="nx-pic" alt=""><img class="nx-bot" alt=""></div>
+  <div class="nx-black"></div><img class="nx-wall" id="nxWall" src="assets/wall-feminista-noir.webp" alt="" loading="lazy"><div class="nx-fall"></div>
   <iframe class="nx-fx" id="nxFx" title="The fusion: every note of the perfume flowing into its bottle"></iframe>
-  <div class="nx-shade"></div>
+  <div class="nx-shade"></div><div class="nx-cover"></div>
   <a class="nx-logo" href="house.html" aria-label="Feminista"><img src="site/img/logo.webp" alt="Feminista"></a>
   <div class="nx-top"><a href="luxe/fragrances.html">Collection</a><i></i><span>Bag <b id="nxBag">0</b></span></div>
   <div class="nx-in" id="nxIn"></div>
@@ -390,33 +393,47 @@ body.nx-open { overflow: hidden; }
       const k = Math.min(n - 1, Math.round(p)); if (k !== cur) { cur = k; txt.forEach((t, i) => t.classList.toggle('on', i === k)); $('#stn').textContent = '0' + (k + 1); } })(); })();
 
   // the wall: a bottle is chosen and its niche opens, full page; the fusion of that perfume alone plays inside it
-  (() => { let fx = $('#nxFx'); const nx = $('#nx'), box = $('#nxIn'), pic = nx.querySelector('.nx-pic'), bot = nx.querySelector('.nx-bot');
+  (() => { let fx = $('#nxFx'); const nx = $('#nx'), box = $('#nxIn'), wall = $('#nxWall'), frameEl = document.querySelector('#collection-wall .pw-frame');
     const NX = [
-      { k: 'vers', name: ['Ve', 'rs'], c: '#F0915A', cx: .5111, line: 'A little unexpected. A little irresistible. Never quite what it seems.', price: '₹8,000', notes: ['Cinnamon, cardamom, ginger', 'Praline, candied fruits, white flowers', 'Vanilla, coffee, tonka bean, benzoin, musk'] },
-      { k: 'locken', name: ['Loc', 'ken'], c: '#E3B860', cx: .5004, line: 'Beneath the familiar lies something unexpected. A depth that reveals itself slowly.', price: '₹8,000', notes: ['Almond, coffee, bergamot, lemon', 'Tuberose, jasmine sambac, orange blossom, Bulgarian rose, orris', 'Tonka bean, cacao, vanilla, praline, sandalwood, musk, amber, cashmere wood, patchouli, cinnamon, cedar'] },
-      { k: 'fresca', name: ['Fres', 'ca'], c: '#E58A92', cx: .4946, line: 'Delicate at first. A little more indulgent with time. Effortlessly intriguing.', price: '₹7,000', notes: ['Fruits', 'Apple', 'Whipped cream, vanilla'] }];
-    let cur = -1, timer = 0, from = null;
+      { k: 'vers', name: ['Ve', 'rs'], c: '#F0915A', wall: [.15664, .64781, .32017], line: 'A little unexpected. A little irresistible. Never quite what it seems.', price: '₹8,000', notes: ['Cinnamon, cardamom, ginger', 'Praline, candied fruits, white flowers', 'Vanilla, coffee, tonka bean, benzoin, musk'] },
+      { k: 'locken', name: ['Loc', 'ken'], c: '#E3B860', wall: [.5006, .64995, .33404], line: 'Beneath the familiar lies something unexpected. A depth that reveals itself slowly.', price: '₹8,000', notes: ['Almond, coffee, bergamot, lemon', 'Tuberose, jasmine sambac, orange blossom, Bulgarian rose, orris', 'Tonka bean, cacao, vanilla, praline, sandalwood, musk, amber, cashmere wood, patchouli, cinnamon, cedar'] },
+      { k: 'fresca', name: ['Fres', 'ca'], c: '#E58A92', wall: [.84961, .64888, .32657], line: 'Delicate at first. A little more indulgent with time. Effortlessly intriguing.', price: '₹7,000', notes: ['Fruits', 'Apple', 'Whipped cream, vanilla'] }];
+    let cur = -1, from = null;
     addEventListener('message', (e) => { if (e.source !== fx.contentWindow || !e.data || cur < 0) return;
       if (e.data.type === 'fusion-ready') { nx.classList.add('ready'); fx.contentWindow.postMessage({ type: 'fusion-play' }, location.origin); }
       if (e.data.type === 'fusion-tier') { const row = box.querySelectorAll('dl div')[e.data.i]; if (row) row.classList.add('lit'); } });
     // a new frame each time: re-pointing the old one would add an entry to the browser's Back history
     function load(src) { const n = fx.cloneNode(false); if (src) n.src = src; else n.removeAttribute('src'); fx.replaceWith(n); fx = n; }
+    const still = matchMedia('(prefers-reduced-motion: reduce)').matches, wait = (ms) => new Promise((r) => setTimeout(r, ms));
     function fill(i) { const d = NX[i]; cur = i; nx.style.setProperty('--c', d.c); nx.classList.remove('ready'); box.classList.remove('on');
-      pic.src = `assets/niche-${d.k}.webp`; pic.style.setProperty('--px', `${(-d.cx * 100).toFixed(2)}%`); bot.src = `assets/${d.k}-cut.webp`;
       box.innerHTML = [`<p class="num">N°0${i + 1} · Extrait de parfum</p>`, `<h2>${d.name[0]}<em>${d.name[1]}</em></h2>`, `<p class="sh">${d.line}</p>`, `<dl>${['Top', 'Middle', 'Base'].map((t, j) => `<div><dt>${t}</dt><dd>${d.notes[j]}</dd></div>`).join('')}</dl>`,
         `<p class="pr">${d.price}<small>Extrait · 100 ml</small></p>`, `<p class="act"><button type="button" data-add="${d.name.join('')}">Add to bag →</button><a href="house-${d.k}.html">Scent journey</a></p>`].map((h, j) => h.replace(/^<(\w+)/, `<$1 style="--i:${j}"`)).join('');
-      $('#nxNo').textContent = `0${i + 1} / 03`; $('#nxBag').textContent = bag; load(`fusion.html?embed&niche&p=${i}&v=44`); requestAnimationFrame(() => requestAnimationFrame(() => box.classList.add('on'))); }
-    function open(i, push) { clearTimeout(timer); from = document.activeElement; nx.hidden = false; document.body.classList.add('nx-open'); fill(i); nx.offsetHeight; nx.classList.add('on'); if (push) history.pushState({ nx: i }, '', `#${NX[i].k}`); nx.focus({ preventScroll: true }); }
-    function shut() { if (cur < 0) return; cur = -1; nx.classList.remove('on', 'ready'); document.body.classList.remove('nx-open'); if (from && from.focus) from.focus({ preventScroll: true }); timer = setTimeout(() => { nx.hidden = true; load(''); }, 950); }
+      $('#nxNo').textContent = `0${i + 1} / 03`; $('#nxBag').textContent = bag; }
+    // the 3D view is started only once nothing is moving, so neither the zoom nor the words ever stutter
+    async function start(i) { await wait(750); if (cur === i) load(`fusion.html?embed&niche&p=${i}&v=52`); }
+    // where the wall picture must go for this bottle to stand where the 3D view will draw it
+    function aim(i, r) { const p = innerWidth < 760 ? { x: .5, y: .47, b: .34 } : { x: .58, y: .885, b: .6 }, [wx, wy, wh] = NX[i].wall, k = p.b * innerHeight / (wh * r.height);
+      return `translate(${(p.x * innerWidth - wx * r.width * k).toFixed(1)}px, ${(p.y * innerHeight - wy * r.height * k).toFixed(1)}px) scale(${k.toFixed(4)})`; }
+    const home = (r) => `translate(${r.left.toFixed(1)}px, ${r.top.toFixed(1)}px) scale(1)`;
+    const place = (r) => { wall.style.width = `${r.width}px`; wall.style.height = `${r.height}px`; };
+    async function zoom(a, b, ms) { wall.style.transform = b; if (still) return; await wall.animate([{ transform: a }, { transform: b }], { duration: ms, easing: 'cubic-bezier(.62, .03, .18, 1)' }).finished.catch(() => {}); }
+    async function open(i, push, jump) { if (cur >= 0) return; from = document.activeElement; const r = frameEl.getBoundingClientRect(), bar = innerWidth - document.documentElement.clientWidth;
+      nx.hidden = false; nx.classList.remove('there', 'cov', 'ready'); place(r); wall.style.transform = home(r); document.body.style.paddingRight = `${bar}px`; document.body.classList.add('nx-open'); cur = i; nx.offsetHeight; nx.classList.add('on');
+      if (push) history.pushState({ nx: i }, '', `#${NX[i].k}`); nx.focus({ preventScroll: true }); fill(i);
+      await zoom(home(r), aim(i, r), jump ? 1 : 1500); if (cur !== i) return; nx.classList.add('there'); box.classList.add('on'); start(i); }
+    async function shut() { if (cur < 0) return; const i = cur; cur = -1; nx.classList.remove('there', 'ready'); box.classList.remove('on'); await wait(still ? 0 : 320); load('');
+      const r = frameEl.getBoundingClientRect(); place(r); nx.classList.remove('on'); await zoom(aim(i, r), home(r), 1100); if (cur >= 0) return; nx.hidden = true; document.body.classList.remove('nx-open'); document.body.style.paddingRight = ''; if (from && from.focus) from.focus({ preventScroll: true }); }
     const back = () => { if (history.state && history.state.nx !== undefined) history.back(); else { history.replaceState(null, '', location.pathname + location.search); shut(); } };
-    const turn = (d) => { const i = (cur + d + 3) % 3; fill(i); history.replaceState(history.state, '', `#${NX[i].k}`); };
+    async function turnTo(i) { nx.classList.add('cov'); cur = i; await wait(360); if (cur !== i) return; nx.classList.remove('ready'); load(''); wall.style.transform = aim(i, frameEl.getBoundingClientRect()); fill(i); await wait(60); nx.classList.remove('cov'); box.classList.add('on'); start(i); }
+    addEventListener('resize', () => { if (cur >= 0) { const r = frameEl.getBoundingClientRect(); place(r); wall.style.transform = aim(cur, r); } });
+    const turn = (d) => { const i = (cur + d + 3) % 3; turnTo(i); history.replaceState(history.state, '', `#${NX[i].k}`); };
     const byHash = () => NX.findIndex((d) => `#${d.k}` === location.hash);
     document.querySelectorAll('#collection-wall .pw-n').forEach((a) => a.addEventListener('click', (e) => { e.preventDefault(); open(+a.dataset.i, true); }));
     $('#nxBack').onclick = back; $('#nxPrev').onclick = () => turn(-1); $('#nxNext').onclick = () => turn(1);
     document.addEventListener('keydown', (e) => { if (cur < 0) return; if (e.key === 'Escape') back(); if (e.key === 'ArrowRight') turn(1); if (e.key === 'ArrowLeft') turn(-1); });
     document.addEventListener('click', () => { $('#nxBag').textContent = bag; });
     addEventListener('popstate', () => { const i = byHash(); if (i < 0) shut(); else if (cur < 0) open(i, false); });
-    if (byHash() >= 0) open(byHash(), false); })();
+    if (byHash() >= 0) open(byHash(), false, true); })();
 
   // reveals
   const io = new IntersectionObserver((es) => es.forEach((e) => { if (e.isIntersecting) { e.target.classList.add('in'); io.unobserve(e.target); } }), { threshold: .12, rootMargin: '0px 0px -6% 0px' });
