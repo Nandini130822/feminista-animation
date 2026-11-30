@@ -63,6 +63,9 @@ h1, h2, h3, p, figure, ul, ol { margin: 0; padding: 0; } li { list-style: none; 
 
 /* ── right: the journey ── */
 .panel { position: relative; min-height: min(78vh, 760px); padding: clamp(20px, 2.4vw, 36px); background: var(--pale); }
+.why { position: absolute; inset: 0; padding: clamp(60px, 12vh, 120px) clamp(24px, 4vw, 64px) 30px; transition: opacity .6s var(--ease), transform .8s var(--ease); } .live-on .why { opacity: 0; transform: translateY(-12px); pointer-events: none; }
+.why .serif { margin: 14px 0 18px; font-size: clamp(28px, 3vw, 44px); } .why > p:not(.label) { max-width: 50ch; font-size: 15px; line-height: 1.75; color: rgba(9, 9, 9, .74); }
+.why-row { display: flex; flex-wrap: wrap; gap: 14px clamp(26px, 4vw, 60px); margin-top: 30px; padding-top: 20px; border-top: 1px solid var(--line); max-width: 520px; font-size: 13px; } .why-row b { display: block; margin-bottom: 4px; font: 600 9.5px/1 var(--sans); letter-spacing: .16em; text-transform: uppercase; color: var(--wine); }
 .jr { opacity: 0; transform: translateY(14px); transition: opacity .8s var(--ease) .2s, transform 1s var(--ease) .2s; } .live-on .jr { opacity: 1; transform: none; }
 .jr-head { display: flex; justify-content: space-between; align-items: flex-start; gap: 16px; }
 .clock { font: 400 clamp(38px, 4.4vw, 62px)/1 var(--serif); margin: 4px 0 12px; }
@@ -155,6 +158,12 @@ footer { padding: 26px var(--edge); border-top: 1px solid var(--line); display: 
     </div>
 
     <div class="panel" id="panel">
+      <div class="why">
+        <p class="label">How to read the timer</p>
+        <h3 class="serif">Locken changes as you <em>wear it</em></h3>
+        <p>A perfume never smells the same all day. The lightest notes lift first, the heart follows, and the base stays longest. This timer plays Locken’s 12 hours on skin in under a minute, showing which notes you would smell at each hour.</p>
+        <div class="why-row"><span><b>Top</b>15 minutes</span><span><b>Heart</b>5 hours</span><span><b>Base</b>7 hours</span></div>
+      </div>
       <div class="jr">
         <div class="jr-head"><div><p class="label">Time on skin</p><p class="clock" id="clock">0 min</p></div><span class="pill swap" id="pill">Opening</span></div>
         <p class="label when swap" id="when"></p>
@@ -201,15 +210,14 @@ footer { padding: 26px var(--edge); border-top: 1px solid var(--line); display: 
   let onDone = null;
   addEventListener('message', (e) => { if (e.source !== fx.contentWindow || !e.data) return; const m = e.data.type;
     if (m === 'fusion-ready') { fxReady = true; stage.classList.add('fxon'); if (fxWait) fxWait(); }
-    if (m === 'fusion-step' && busy && e.data.step === 'spray1') go();
     if (m === 'fusion-done' && onDone) onDone(); });
   async function spray() { if (busy) return; busy = true; stage.classList.add('live');
-    ready();
+    running = false; t = 0; panel.classList.remove('live-on'); $$('.bub').forEach((b) => b.classList.remove('on')); $$('#tiers em').forEach((b) => b.classList.remove('on'));
     if (wrapEl.classList.contains('pre')) await glide();
     if (!fxReady) await new Promise((r) => { fxWait = r; });
     const done = new Promise((r) => { onDone = r; });
     fx.contentWindow.postMessage({ type: 'fusion-spray' }, location.origin);
-    await Promise.race([done, wait(25000)]); onDone = null; go(); busy = false; }
+    await Promise.race([done, wait(25000)]); onDone = null; begin(); busy = false; }
   bottle.addEventListener('click', spray); bottle.addEventListener('keydown', (e) => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); spray(); } });
 
   // ── the journey: five phases; the clock runs in skin-minutes ──
@@ -222,10 +230,9 @@ footer { padding: 26px var(--edge); border-top: 1px solid var(--line); display: 
   function meters(k, f) { const e = f * f * (3 - 2 * f), j = Math.min(4, k + 1);
     accRows.forEach((row, i) => { const v = D.accords[i][2], x = v[k] + (v[j] - v[k]) * e; row.children[1].style.setProperty('--v', x.toFixed(1)); row.children[2].textContent = Math.round(x); });
     const r = REACH[k] + (REACH[j] - REACH[k]) * e; $('#proj').style.setProperty('--v', r.toFixed(3)); $('#projT').textContent = SAY(r); const li = $$('#steps li')[k]; if (li) li.style.setProperty('--f', f.toFixed(3)); }
-  // ready: the whole panel, at zero, at once. go: the first spray lands, the timer runs and the notes gather round the bottle
-  function ready() { t = 0; running = false; paused = false; $('#pause').textContent = 'Pause'; $$('.bub').forEach((b) => b.classList.remove('on')); panel.classList.add('live-on'); $('#clock').textContent = '0 min'; phase(0, true); meters(0, 0); }
-  function go() { if (running || t > 0) return; running = true; last = performance.now(); bubbles(D.phases[0][5].slice(0, 6)); }
-  function phase(k, quiet) { cur = k; const p = D.phases[k];
+  // the spray is over: the panel opens whole, the timer runs and the notes gather round the bottle
+  function begin() { t = 0; cur = -1; running = true; paused = false; $('#pause').textContent = 'Pause'; panel.classList.add('live-on'); last = performance.now(); }
+  function phase(k) { cur = k; const p = D.phases[k];
     const sw = $$('.swap'); sw.forEach((el) => el.classList.add('out'));
     setTimeout(() => { $('#pill').textContent = PILL[k]; $('#when').textContent = `${p[0]} · ${p[1]}`; $('#ptitle').textContent = p[2]; $('#smell').textContent = p[3];
       $('#feels').innerHTML = p[4].map((f) => `<em>${f}</em>`).join(''); sw.forEach((el) => el.classList.remove('out')); }, cur === 0 && !$('#ptitle').textContent ? 0 : 420);
@@ -233,7 +240,7 @@ footer { padding: 26px var(--edge); border-top: 1px solid var(--line); display: 
     requestAnimationFrame(() => requestAnimationFrame(() => $$('#air s').forEach((s) => s.style.setProperty('--v', s.dataset.v + '%'))));
     $$('#steps li').forEach((li, i) => { li.classList.toggle('on', i === k); li.classList.toggle('done', i < k); });
     const live = p[5].map((n) => n[0]); $$('#tiers em').forEach((e) => e.classList.toggle('on', live.includes(e.dataset.n)));
-    if (!quiet) bubbles(p[5].slice(0, 6)); }
+    bubbles(p[5].slice(0, 6)); }
   // the notes gather beside the bottle: three places on each side
   const SLOT = [[17, 34], [83, 30], [12, 58], [88, 55], [20, 80], [80, 79]];
   const MANY = { Fruits: [['Raspberry', 'raspberry'], ['Strawberry', 'strawberry'], ['Cherry', 'cherry'], ['Blackberry', 'blackberry']] };
