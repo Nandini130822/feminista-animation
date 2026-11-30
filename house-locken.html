@@ -77,7 +77,7 @@ h1, h2, h3, p, figure, ul, ol { margin: 0; padding: 0; } li { list-style: none; 
 .feels { display: flex; flex-wrap: wrap; gap: 6px; margin-bottom: 18px; } .feels em { padding: 7px 12px; background: #fff; border: 1px solid var(--line); font: italic 400 13px/1.2 var(--serif); }
 .air { display: grid; grid-template-columns: repeat(3, 1fr); gap: 6px; margin-bottom: 20px; min-height: 96px; align-content: start; }
 .air div { display: grid; grid-template-columns: 26px 1fr; gap: 2px 8px; align-items: center; padding: 8px 10px; background: #fff; border: 1px solid var(--line); }
-.air i { grid-row: span 2; display: grid; place-items: center; width: 26px; height: 26px; font: 400 14px/1 var(--serif); font-style: normal; color: var(--wine); } .air i img { max-width: 100%; max-height: 100%; }
+.air .plain { grid-template-columns: 1fr; } .air i { grid-row: span 2; display: grid; place-items: center; width: 26px; height: 26px; font: 400 14px/1 var(--serif); font-style: normal; color: var(--wine); } .air i img { max-width: 100%; max-height: 100%; }
 .air b { font: 600 10.5px/1.2 var(--sans); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; } .air s { display: block; height: 2px; background: var(--line); position: relative; text-decoration: none; } .air s::after { content: ''; position: absolute; left: 0; top: 0; bottom: 0; width: var(--v); background: var(--wine); transition: width 1s var(--ease); }
 .steps li { display: grid; grid-template-columns: 14px 124px 1fr; gap: 10px; padding: 10px 8px; border-top: 1px solid var(--line); color: rgba(9, 9, 9, .42); transition: color .6s, background .6s; }
 .steps li:last-child { border-bottom: 1px solid var(--line); }
@@ -144,7 +144,7 @@ footer { padding: 26px var(--edge); border-top: 1px solid var(--line); display: 
       <div class="stage" id="stage">
         <p class="hint"><b></b>Click the bottle</p>
         <img class="poster" src="assets/locken-cut.webp" alt="" aria-hidden="true">
-        <iframe class="fx" id="fx" src="fusion.html?embed&amp;spray&amp;p=1&amp;v=55" title="Locken: the cap lifts and it sprays" tabindex="-1"></iframe>
+        <iframe class="fx" id="fx" src="fusion.html?embed&amp;spray&amp;p=1&amp;v=56" title="Locken: the cap lifts and it sprays" tabindex="-1"></iframe>
         <div class="bottle" id="bottle" role="button" tabindex="0" aria-label="Spray Locken"></div>
       </div>
       <div class="id">
@@ -237,7 +237,7 @@ footer { padding: 26px var(--edge); border-top: 1px solid var(--line); display: 
     const sw = $$('.swap'); sw.forEach((el) => el.classList.add('out'));
     setTimeout(() => { $('#pill').textContent = PILL[k]; $('#when').textContent = p[1]; $('#ptitle').textContent = p[2]; $('#smell').textContent = p[3];
       $('#feels').innerHTML = p[4].map((f) => `<em>${f}</em>`).join(''); sw.forEach((el) => el.classList.remove('out')); }, cur === 0 && !$('#ptitle').textContent ? 0 : 420);
-    $('#air').innerHTML = p[5].map(([n, v]) => `<div><i>${pic(n)}</i><b>${n}</b><s style="--v:0%" data-v="${v}"></s></div>`).join('');
+    $('#air').innerHTML = p[5].map(([n, v]) => `<div${IMG[n] ? '' : ' class="plain"'}>${IMG[n] ? `<i>${pic(n)}</i>` : ''}<b>${n}</b><s style="--v:0%" data-v="${v}"></s></div>`).join('');
     requestAnimationFrame(() => requestAnimationFrame(() => $$('#air s').forEach((s) => s.style.setProperty('--v', s.dataset.v + '%'))));
     $$('#steps li').forEach((li, i) => { li.classList.toggle('on', i === k); li.classList.toggle('done', i < k); });
     const live = p[5].map((n) => n[0]); $$('#tiers em').forEach((e) => e.classList.toggle('on', live.includes(e.dataset.n)));
@@ -245,7 +245,7 @@ footer { padding: 26px var(--edge); border-top: 1px solid var(--line); display: 
   // the notes gather beside the bottle: three places on each side
   const SLOT = [[17, 34], [83, 30], [12, 58], [88, 55], [20, 80], [80, 79]];
   const MANY = { Fruits: [['Raspberry', 'raspberry'], ['Strawberry', 'strawberry'], ['Cherry', 'cherry'], ['Blackberry', 'blackberry']] };
-  function bubbles(src) { const list = []; src.forEach(([n, v]) => { if (MANY[n]) MANY[n].slice(0, v > 80 ? 4 : v > 50 ? 3 : 2).forEach(([l, f]) => list.push([l, f])); else list.push([n, null]); }); list.length = Math.min(6, list.length);
+  function bubbles(src) { const list = []; src.forEach(([n, v]) => { if (MANY[n]) MANY[n].slice(0, v > 80 ? 4 : v > 50 ? 3 : 2).forEach(([l, f]) => list.push([l, f])); else if (IMG[n]) list.push([n, null]); }); list.length = Math.min(6, list.length);
     const old = $$('.bub'); old.forEach((b) => b.classList.remove('on')); setTimeout(() => old.forEach((b) => b.remove()), 900);
     list.forEach(([n, f], i) => { const b = document.createElement('div'); b.className = 'bub'; const nx = innerWidth < 900 ? (SLOT[i][0] < 50 ? Math.max(10, SLOT[i][0] - 7) : Math.min(90, SLOT[i][0] + 7)) : SLOT[i][0]; b.style.cssText = `left:${nx}%;top:${SLOT[i][1]}%;--k:${i}`; b.innerHTML = `<i>${f ? `<img src="assets/ing2/${f}.webp" alt="">` : pic(n)}</i><span>${n}</span>`;
       stage.appendChild(b); setTimeout(() => b.classList.add('on'), 250 + i * 130); }); }
