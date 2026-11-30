@@ -32,8 +32,8 @@ const PERFUMES = [
     name: 'Vers', slug: 'vers', price: 2950, family: 'Spice & Vanilla', split: ['Ve', 'rs'], num: 'N°01', img: 'assets/vers-cut.webp', accent: '#f0915a', liquid: '#ff7a3a', top: .6, cap: .765, neck: .42, metal: '#d6b06a', act: '#151314',
     tiers: [
       [['Cinnamon', ['cinnamon'], '#c06a30'], ['Cardamom', ['cardamom'], '#a8c070'], ['Ginger', ['ginger'], '#e8c080']],
-      [['Praline', ['praline'], '#d08a40'], ['Candied fruits', ['candied'], '#ff6a50'], ['White flowers', ['jasmine', 'tuberose', 'orangeblossom'], '#fff6ea']],
-      [['Vanilla', ['vanilla'], '#f4dfb0'], ['Coffee', ['coffee'], '#a0603a'], ['Tonka bean', ['tonka'], '#b07a50'], ['Benzoin', ['benzoin'], '#e07a30'], ['Musk', [], '#fff0f4']],
+      [['Praline', ['praline'], '#d08a40'], ['Candied fruits', ['candied'], '#ff6a50'], ['White flowers', ['whiteflowers'], '#fff6ea']],
+      [['Vanilla', ['vanilla'], '#f4dfb0'], ['Coffee', ['coffee'], '#a0603a'], ['Tonka bean', ['tonka'], '#b07a50'], ['Benzoin', ['benzoin'], '#e07a30'], ['Musk', ['musk'], '#fff0f4']],
     ],
   },
   {
@@ -42,7 +42,7 @@ const PERFUMES = [
       [['Almond', ['almond'], '#e0b080'], ['Coffee', ['coffee'], '#a0603a'], ['Bergamot', ['bergamot'], '#d8e070'], ['Lemon', ['lemon'], '#fff060']],
       [['Tuberose', ['tuberose'], '#fff4ee'], ['Jasmine sambac', ['jasmine'], '#fffbe8'], ['Orange blossom', ['orangeblossom'], '#fff2c0'], ['Bulgarian rose', ['rose'], '#ff4a7a'], ['Orris', ['iris'], '#b090ff']],
       [['Tonka bean', ['tonka'], '#b07a50'], ['Cacao', ['cacao'], '#a05a3a'], ['Vanilla', ['vanilla'], '#f4dfb0'], ['Praline', ['praline'], '#d08a40'],
-        ['Sandalwood', ['sandalwood'], '#e0b890'], ['Musk', [], '#fff0f4'], ['Amber', ['amber'], '#ffa030'], ['Cashmere wood', ['woodchips'], '#c8a088'],
+        ['Sandalwood', ['sandalwood'], '#e0b890'], ['Musk', ['musk'], '#fff0f4'], ['Amber', ['amber'], '#ffa030'], ['Cashmere wood', ['woodchips'], '#c8a088'],
         ['Patchouli', ['patchouli'], '#90c070'], ['Cinnamon', ['cinnamon'], '#c06a30'], ['Cedar', ['cedar'], '#d08050']],
     ],
   },
@@ -56,7 +56,9 @@ const PERFUMES = [
   },
 ];
 // photographs: display size (world units, longest side) and the 3D model used if a photo is missing
-const PSIZE = { coffee: .5, almond: .48, bergamot: .55, lemon: .55, tuberose: .62, jasmine: .55, orangeblossom: .55, rose: .62, iris: .68,
+// the studio-lit set the House supplied (assets/ing2); anything not in it still comes from assets/ing
+const NEW = new Set('almond amber benzoin bergamot blackberry cacao candied cardamom cedar cherry cinnamon coffee cream ginger iris jasmine lemon musk orangeblossom patchouli raspberry rose sandalwood strawberry tonka tuberose vanilla whiteflowers woodchips'.split(' '));
+const PSIZE = { whiteflowers: .72, musk: .62, coffee: .5, almond: .48, bergamot: .55, lemon: .55, tuberose: .62, jasmine: .55, orangeblossom: .55, rose: .62, iris: .68,
   tonka: .5, cacao: .66, vanilla: .8, praline: .5, sandalwood: .66, amber: .5, woodchips: .58, patchouli: .64, cinnamon: .66, cedar: .66,
   cardamom: .46, ginger: .62, candied: .55, benzoin: .5, raspberry: .44, cherry: .5, blackberry: .44, strawberry: .5, apple: .62, cream: .62 };
 const FALLBACK = { coffee: I.coffeeBean, almond: I.almond, bergamot: I.bergamotSlice, lemon: I.lemonSlice, tuberose: I.tuberose, jasmine: I.jasmine,
@@ -417,7 +419,7 @@ function photoRec(key) {
   const rec = PHOTO[key] = { aspect: 1, ok: false, fail: false, waiters: [] };
   const settle = () => { rec.waiters.forEach((f) => f()); rec.waiters = []; };
   let done; loads.push(new Promise((r) => { done = r; }));
-  rec.tex = loader.load(`assets/ing/${key}.webp`, (tx) => { rec.aspect = tx.image.width / tx.image.height; rec.ok = true; settle(); done(); },
+  rec.tex = loader.load(`assets/${NEW.has(key) ? 'ing2' : 'ing'}/${key}.webp`, (tx) => { rec.aspect = tx.image.width / tx.image.height; rec.ok = true; settle(); done(); },
     undefined, () => { rec.fail = true; settle(); done(); });
   rec.tex.colorSpace = THREE.SRGBColorSpace; rec.tex.anisotropy = 8;
   return rec;
