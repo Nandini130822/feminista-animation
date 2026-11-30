@@ -37,7 +37,7 @@ const PERFUMES = [
     ],
   },
   {
-    name: 'Locken', slug: 'locken', price: 3450, family: 'Amber & Gourmand', split: ['Loc', 'ken'], num: 'N°02', img: 'assets/locken-cut.webp', accent: '#e3b860', liquid: '#ffbe45', top: .62, cap: .835, neck: .34, metal: '#e2c27c', act: '#e2c27c',
+    name: 'Locken', slug: 'locken', price: 3450, family: 'Amber & Gourmand', split: ['Loc', 'ken'], num: 'N°02', img: 'assets/locken-cut.webp', accent: '#e3b860', liquid: '#ffbe45', top: .62, cap: .7176, neck: .36, metal: '#e2c27c', act: '#e2c27c',
     tiers: [
       [['Almond', ['almond'], '#e0b080'], ['Coffee', ['coffee'], '#a0603a'], ['Bergamot', ['bergamot'], '#d8e070'], ['Lemon', ['lemon'], '#fff060']],
       [['Tuberose', ['tuberose'], '#fff4ee'], ['Jasmine sambac', ['jasmine'], '#fffbe8'], ['Orange blossom', ['orangeblossom'], '#fff2c0'], ['Bulgarian rose', ['rose'], '#ff4a7a'], ['Orris', ['iris'], '#b090ff']],
@@ -47,7 +47,7 @@ const PERFUMES = [
     ],
   },
   {
-    name: 'Fresca', slug: 'fresca', price: 2750, family: 'Fruit & Cream', split: ['Fres', 'ca'], num: 'N°03', img: 'assets/fresca-cut.webp', accent: '#df6b74', liquid: '#ff3a64', top: .58, cap: .815, neck: .33, metal: '#c8ccd2', act: '#151314',
+    name: 'Fresca', slug: 'fresca', price: 2750, family: 'Fruit & Cream', split: ['Fres', 'ca'], num: 'N°03', img: 'assets/fresca-cut.webp', accent: '#df6b74', liquid: '#ff3a64', top: .58, cap: .7023, neck: .4, metal: '#c8ccd2', act: '#151314',
     tiers: [
       [['Fruits', ['raspberry', 'cherry', 'blackberry', 'strawberry'], '#ff3060']],
       [['Apple', ['apple'], '#ff4040']],
@@ -354,7 +354,7 @@ const UNTONE = `uniform float uExp;
     mat3 Ai = mat3(1.764741, -.147028, -.036337, -.675778, 1.160252, -.162436, -.088963, -.013224, 1.198773);
     vec3 y = clamp(Bi * c, 0., .98); vec3 a = 1. - .983729 * y, b = .0245786 - .4329510 * y, k = -.000090537 - .238081 * y;
     vec3 v = (-b + sqrt(max(b * b - 4. * a * k, 0.))) / (2. * a); return max(Ai * v, 0.) / uExp; }`;
-const WALL = [{ img: 'assets/wall-vers.webp', cap: .7312, pad: .06, bw: .7882 }, { img: 'assets/wall-locken.webp', cap: .8042, pad: .05751, bw: .831 }, { img: 'assets/wall-fresca.webp', cap: .7836, pad: .05882, bw: .8075 }];
+const WALL = [{ img: 'assets/wall-vers.webp', cap: .7312, pad: .06, bw: .7882 }, { img: 'assets/wall-locken.webp?v=2', cap: .681, pad: .05751, bw: .831 }, { img: 'assets/wall-fresca.webp?v=2', cap: .6871, pad: .05882, bw: .8075 }];
 function wallMat(m) { m.uniforms.uExp = { value: renderer.toneMappingExposure / .6 };
   m.fragmentShader = `uniform sampler2D map; uniform float uFlash, uOpacity; uniform vec3 uColor; varying vec2 vUv; ${UNTONE}
     void main(){ vec4 t = texture2D(map, vUv); if (t.a < .02) discard; gl_FragColor = vec4(untone(t.rgb) * (1. + uFlash * .3) + uColor * uFlash * .12 * t.a, t.a * uOpacity); }`; }
@@ -596,7 +596,7 @@ const TAU = Math.PI * 2;
 const stage = new THREE.Group(); scene.add(stage);
 let active = 1, current = PERFUMES[1], items = [], leaving = [], absorbed = 0, clock = 0, fused = false, crimped = false, opened = false, capped = false, sprayed = [];
 const bodyBox = { x: .4, y0: -1.2, y1: .2 };
-const labelsEl = document.getElementById('labels');
+const labelsEl = document.getElementById('labels'); labelsEl.style.display = 'none';   // no names beside the ingredients
 
 function cast(idx) {
   current = PERFUMES[idx];
