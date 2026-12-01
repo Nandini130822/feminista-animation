@@ -91,7 +91,7 @@ const T = {
 };
 if (NICHE) T.capRest = 7.8;                          // the cap is gone before the atomiser comes down
 if (SPRAY) Object.assign(T, { tier: [900, 901, 902], vortex: 950, fuse: -3, capOpen: 1.55, capRest: 2.4, crimp: 3.1, reveal: 3.3, sprays: [4.3, 5.1], capClose: 6, done: 7.8 });
-if (OVER) Object.assign(T, { capOpen: 900, capRest: 901, crimp: 902, reveal: 903, sprays: [1.5, 2.3], capClose: 904, done: 4.6 });   // no cap, no atomiser: two sprays straight away
+if (OVER) Object.assign(T, { capOpen: 1.3, capRest: 2.1, crimp: -100, reveal: 903, sprays: [3.3, 4.1], capClose: 5.1, done: 7 });   // the cap lifts, the atomiser is already on the neck, two sprays, the cap returns
 const TURN = 1.6; // seconds for the turntable to bring the next bottle forward
 
 /* ── renderer, scene, camera ──────────────────────────────────────────── */
@@ -304,6 +304,10 @@ if (STAGE) { backdrop.visible = false; }
 
 /* ── bottles: the cut-out photograph in two pieces, cap and body ──────── */
 const BOTTLE_H = 2.75;
+// the photograph as it is: no light, no shimmer, no tone mapping, so the 3D bottle is the page's own picture
+const plainMat = (a, b, tex) => new THREE.ShaderMaterial({ transparent: true, side: THREE.DoubleSide, uniforms: { map: { value: tex }, uRange: { value: new THREE.Vector2(a, b) } },
+  vertexShader: 'uniform vec2 uRange; varying vec2 vUv; void main(){ vUv = vec2(uv.x, mix(uRange.x, uRange.y, uv.y)); gl_Position = projectionMatrix * modelViewMatrix * vec4(position, 1.); }',
+  fragmentShader: 'uniform sampler2D map; varying vec2 vUv; void main(){ vec4 t = texture2D(map, vUv); if (t.a < .02) discard; gl_FragColor = t;\n#include <colorspace_fragment>\n}' });
 const bottleMat = (reflect) => new THREE.ShaderMaterial({
   transparent: true, depthWrite: !reflect, side: THREE.DoubleSide,
   uniforms: { map: { value: null }, uTime: { value: 0 }, uFill: { value: 0 }, uGlow: { value: 0 }, uFlash: { value: 0 },
@@ -845,7 +849,7 @@ function frame(t, dt) {
     nameA.position.y = .55 + e * .25; nameB.position.y = .55 - (1 - e) * .25;
   }
 
-  const r = rigs[active], bu = r.body.material.uniforms;
+  const r = rigs[active], bu = r.mats[0].uniforms;   // the original body material: its uniforms still drive the light, whichever material is drawn
   // colour of the room follows the bottle in front
   bgTo.set(current.accent); bg.lerp(bgTo, Math.min(1, dt * 2.5));
   backdrop.material.uniforms.uColor.value.copy(bg); pool.material.color.copy(bg);
@@ -875,7 +879,7 @@ function frame(t, dt) {
   let press = 0;
   for (const st of T.sprays) { const k = (t - st) / .35; if (k >= 0 && k < 1) press = Math.sin(Math.PI * k); }
   r.spray.actuator.position.y = .37 - press * .09;
-  if (t > T.crimp + .8 && !crimped) { crimped = true; burstAt(r.neckY + r.W * .25, PREVIEW ? 40 : 70, new THREE.Color('#fff3dc'), .7); }
+  if (t > T.crimp + .8 && !crimped) { crimped = true; if (!OVER) burstAt(r.neckY + r.W * .25, PREVIEW ? 40 : 70, new THREE.Color('#fff3dc'), .7); }
   T.sprays.forEach((st, i) => { if (t > st && !sprayed[i]) { sprayed[i] = true; spray(r); } });
   if (closed && !capped) { capped = true; burstAt(r.capBase - r.cap.scale.y * .4, PREVIEW ? 30 : 50, new THREE.Color('#fff3dc'), .5); }
   rigs.forEach((o) => { if (o !== r) { o.cap.position.set(0, o.capBase, .002); o.cap.rotation.z = 0; o.spray.g.visible = false; o.shaft.material.opacity = 0; } });
@@ -1116,7 +1120,7 @@ canvas.addEventListener('pointerdown', (e) => { sx = e.clientX; });
 addEventListener('pointerup', (e) => { if (sx === null) return; const dx = e.clientX - sx; sx = null; if (Math.abs(dx) > 60) (dx < 0 ? next : prev)(); });
 document.addEventListener('visibilitychange', () => { paused = document.hidden; last = performance.now(); });
 
-if (OVER) { scene.background = null; renderer.setClearColor(0x000000, 0); track.visible = false; dust.visible = false; rigs.forEach((r) => { r.body.visible = r.cap.visible = r.mirror.visible = r.shaft.visible = false; }); }
+if (OVER) { scene.background = null; renderer.setClearColor(0x000000, 0); track.visible = false; dust.visible = false; rigs.forEach((r) => { r.mirror.visible = r.shaft.visible = false; const tex = r.mats[0].uniforms.map.value; r.body.material = plainMat(0, r.p.cap, tex); r.cap.material = plainMat(r.p.cap, 1, tex); }); }
 const draw = () => OVER ? renderer.render(scene, camera) : composer.render();   // over the photograph the plain renderer keeps the ground clear
 go(qs.has('p') ? +qs.get('p') : 1, true);
 // inside another page: wait until it says play, restart from the beginning the first time

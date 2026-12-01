@@ -221,7 +221,7 @@ footer { padding: clamp(50px, 6vw, 90px) var(--edge) 34px; }
 .st-right figure { position: absolute; inset: 0; overflow: hidden; }
 .st-right img { width: 100%; height: 100%; object-fit: cover; object-position: center; will-change: transform; }
 /* the laboratory photograph is wide: shown whole, on the dark of its own edges, so no bottle is cut */
-.st-right figure[data-k="1"] { background: linear-gradient(180deg, #3a3133, #221c1e 55%, #2b2325); } .st-right figure[data-k="1"] img { object-fit: contain; }
+.st-right figure[data-k="1"] { background: var(--pale); } .st-right figure[data-k="1"] img { position: absolute; left: 0; top: 7%; height: 86%; }
 .st-t { position: absolute; left: clamp(24px, 7vw, 120px); right: clamp(24px, 5vw, 80px); top: 50%; transform: translateY(-50%); opacity: 0; visibility: hidden; transition: opacity .6s var(--ease), visibility 0s .6s; }
 .st-t.on { opacity: 1; visibility: visible; transition: opacity .9s var(--ease) .2s; }
 .st-t > * { transform: translateY(18px); transition: transform 1.2s var(--ease) .15s; } .st-t.on > * { transform: none; } .st-t.on > *:nth-child(2) { transition-delay: .22s; } .st-t.on > *:nth-child(3) { transition-delay: .29s; } .st-t.on > *:nth-child(4) { transition-delay: .36s; }
@@ -410,7 +410,7 @@ body.nx-open { overflow: hidden; }
     const play = () => { if (landed && set === cur && cur >= 0) { nx.classList.add('ready'); post({ type: 'fusion-play' }); clearTimeout(watch); watch = setTimeout(stuck, 6000); } };
     // played, and nothing moved: the 3D view is made afresh, twice at most
     // it stopped, or the graphics memory ran out: the 3D view is made afresh, lighter, twice at most; after that the niche simply stays as it is
-    const load = (q) => { up = false; set = -1; live = true; fx.contentWindow.location.replace(`fusion.html?embed&niche&v=68${q}`); };
+    const load = (q) => { up = false; set = -1; live = true; fx.contentWindow.location.replace(`fusion.html?embed&niche&v=70${q}`); };
     const stuck = () => { if (document.hidden) { watch = setTimeout(stuck, 6000); return; } if (cur < 0) return; nx.classList.remove('ready'); if (again > 1) { nx.classList.add('rest'); return; } again++; lite = true; load(`&p=${cur}&r=${again}`); };
     const boot = () => { if (!live) load(`&p=${cur < 0 ? 1 : cur}${lite ? '&r=1' : ''}`); };
     document.querySelectorAll('.pw-n[data-i]').forEach((a) => ['pointerenter', 'touchstart', 'focus'].forEach((t) => a.addEventListener(t, () => { boot(); if (up && cur < 0 && set !== +a.dataset.i) { set = -1; post({ type: 'fusion-niche', i: +a.dataset.i }); } }, { passive: true })));
