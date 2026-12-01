@@ -16,6 +16,8 @@ const EMBED = qs.has('embed');
 const SPRAY = qs.has('spray');                                   // embedded on a perfume page: only cap off, two sprays, cap on
 const NICHE = qs.has('niche');                                   // the House wall, opened full page: the bottle stands in its own niche
 const SOLO = qs.has('solo') || SPRAY || NICHE;
+const OVER = SPRAY && qs.has('fit');                              // over the page's photograph: only the mist is drawn, on a clear ground, and the bottle sprays at once
+if (OVER) document.body.classList.add('over');
 const FIT = SPRAY && qs.has('fit') ? (() => { const [t, h] = qs.get('fit').split(',').map(Number); return t >= 0 && h > 0 ? { t, h } : null; })() : null;   // the page's photograph of the bottle: top and height, as fractions of this view, so the 3D bottle lands exactly on it
 if (SOLO) document.body.classList.add('solo');
 if (SPRAY) document.body.classList.add('spray-only');
@@ -89,6 +91,7 @@ const T = {
 };
 if (NICHE) T.capRest = 7.8;                          // the cap is gone before the atomiser comes down
 if (SPRAY) Object.assign(T, { tier: [900, 901, 902], vortex: 950, fuse: -3, capOpen: 1.55, capRest: 2.4, crimp: 3.1, reveal: 3.3, sprays: [4.3, 5.1], capClose: 6, done: 7.8 });
+if (OVER) Object.assign(T, { capOpen: 900, capRest: 901, crimp: 902, reveal: 903, sprays: [1.5, 2.3], capClose: 904, done: 4.6 });   // no cap, no atomiser: two sprays straight away
 const TURN = 1.6; // seconds for the turntable to bring the next bottle forward
 
 /* ── renderer, scene, camera ──────────────────────────────────────────── */
@@ -96,7 +99,7 @@ const canvas = document.getElementById('gl');
 let renderer;
 const LITE = NICHE && qs.has('r');   // the graphics memory ran out once already: ask for much less of it
 try {
-  renderer = new THREE.WebGLRenderer({ canvas, antialias: !(NICHE || SPRAY), powerPreference: 'high-performance' });
+  renderer = new THREE.WebGLRenderer({ canvas, antialias: !(NICHE || SPRAY), alpha: OVER, powerPreference: 'high-performance' });
 } catch (e) { document.body.classList.add('no-gl'); throw e; }
 renderer.setPixelRatio(Math.min(devicePixelRatio, PREVIEW || NICHE ? (LITE ? .66 : 1) : 1.75));
 renderer.toneMapping = THREE.ACESFilmicToneMapping;
@@ -765,8 +768,8 @@ let plumeT = -1; const plumeP0 = V(), plumeDir = V();
 
 function spray(r) {
   r.group.updateMatrixWorld(true);
-  const p0 = V(); r.spray.nozzle.getWorldPosition(p0);
-  const dir = V(-1, .1, 0).applyQuaternion(r.group.quaternion).normalize();
+  const p0 = V(); if (OVER) p0.set(-r.w * .1, FLOOR_Y + BOTTLE_H * r.scale * .94, .05).applyMatrix4(r.group.matrixWorld); else r.spray.nozzle.getWorldPosition(p0);   // over the photograph: from the top of the bottle
+  const dir = V(-1, OVER ? .3 : .1, 0).applyQuaternion(r.group.quaternion).normalize();
   const tint = LIGHT ? new THREE.Color('#5a5563') : new THREE.Color('#ffffff').lerp(new THREE.Color(current.liquid), .12);
   // 1. the jet: a cone streaked with fine vapour, flashing out over a split second
   const L = 2.3;
@@ -1113,6 +1116,8 @@ canvas.addEventListener('pointerdown', (e) => { sx = e.clientX; });
 addEventListener('pointerup', (e) => { if (sx === null) return; const dx = e.clientX - sx; sx = null; if (Math.abs(dx) > 60) (dx < 0 ? next : prev)(); });
 document.addEventListener('visibilitychange', () => { paused = document.hidden; last = performance.now(); });
 
+if (OVER) { scene.background = null; renderer.setClearColor(0x000000, 0); track.visible = false; dust.visible = false; rigs.forEach((r) => { r.body.visible = r.cap.visible = r.mirror.visible = r.shaft.visible = false; }); }
+const draw = () => OVER ? renderer.render(scene, camera) : composer.render();   // over the photograph the plain renderer keeps the ground clear
 go(qs.has('p') ? +qs.get('p') : 1, true);
 // inside another page: wait until it says play, restart from the beginning the first time
 let tierSent = 0;
@@ -1162,14 +1167,14 @@ let slow = .016, seenFrames = 0, res = 1;
 function loop(now) {
   requestAnimationFrame(loop);
   if (paused || hold) return;
-  if (still) { frame(clock, 0); window.__fusion = { t: clock, T, active, turning: false }; composer.render(); return; }
+  if (still) { frame(clock, 0); window.__fusion = { t: clock, T, active, turning: false }; draw(); return; }
   const raw = (now - last) / 1000, dt = Math.min(SPRAY ? .2 : NICHE ? .1 : .05, raw) * (NICHE ? 1.2 : 1); last = now;
   if (NICHE && raw < .5) { slow = slow * .92 + raw * .08; if (++seenFrames > 40 && slow > .034 && res > .5) { res -= .17; seenFrames = 0; renderer.setPixelRatio(res); composer.setPixelRatio(res); resize(); } }   // a struggling machine gets fewer pixels, not a slower film
   clock += dt; clockTotal += dt;
   if ((PREVIEW || STAGE) && clock > (STAGE ? T.done + (LAB ? 3.2 : 2.4) : T.previewNext)) next();
   window.__fusion = { t: clock, T, active, turning: turnT < 1 };
   frame(clock, dt);
-  composer.render();
+  draw();
   if (NICHE && !alive) { alive = true; if (parent !== window) parent.postMessage({ type: 'fusion-alive' }, '*'); }
   if (SPRAY && !still && parent !== window) while (beat < BEATS.length && clock > BEATS[beat][1]) parent.postMessage({ type: 'fusion-step', step: BEATS[beat++][0] }, '*');
   if (NICHE && parent !== window) while (tierSent < 3 && clock > T.tier[tierSent]) parent.postMessage({ type: 'fusion-tier', i: tierSent++ }, '*');

@@ -217,7 +217,9 @@ footer { padding: clamp(50px, 6vw, 90px) var(--edge) 34px; }
 .story { position: relative; height: 380vh; padding: 0; margin-top: clamp(80px, 11vw, 160px); }
 .st-pin { position: sticky; top: 0; height: 100vh; height: 100svh; display: grid; grid-template-columns: 1fr 1fr; overflow: hidden; background: var(--pale); }
 .st-left { position: relative; } .st-right { position: relative; overflow: hidden; }
-.st-right figure { position: absolute; inset: 0; overflow: hidden; padding: clamp(28px, 6vh, 64px) clamp(24px, 4vw, 64px); } .st-right img { width: 100%; height: 100%; object-fit: contain; object-position: center; will-change: transform; }
+/* each picture in the same portrait frame, as large as the column allows: a wide photograph is cropped to it, never left floating */
+.st-right figure { position: absolute; inset: 0; overflow: hidden; padding: clamp(24px, 5vh, 56px) clamp(20px, 3.5vw, 44px); display: flex; align-items: center; justify-content: center; }
+.st-right img { height: 100%; width: auto; max-width: 100%; flex: none; aspect-ratio: 4 / 5; object-fit: cover; object-position: center; will-change: transform; }
 .st-t { position: absolute; left: clamp(24px, 7vw, 120px); right: clamp(24px, 5vw, 80px); top: 50%; transform: translateY(-50%); opacity: 0; visibility: hidden; transition: opacity .6s var(--ease), visibility 0s .6s; }
 .st-t.on { opacity: 1; visibility: visible; transition: opacity .9s var(--ease) .2s; }
 .st-t > * { transform: translateY(18px); transition: transform 1.2s var(--ease) .15s; } .st-t.on > * { transform: none; } .st-t.on > *:nth-child(2) { transition-delay: .22s; } .st-t.on > *:nth-child(3) { transition-delay: .29s; } .st-t.on > *:nth-child(4) { transition-delay: .36s; }
@@ -331,7 +333,7 @@ body.nx-open { overflow: hidden; }
       <div class="st-right">
         <figure data-k="0"><img src="site/img/story-flatlay.webp" alt="Locken among orange, vanilla and orchid" loading="lazy"></figure>
         <figure data-k="1"><img src="site/img/maturation.webp" alt="Locken, Vers and Fresca on the laboratory bench" loading="lazy"></figure>
-        <figure data-k="2"><img src="luxe/img/art-of-180-locken-loom.webp" alt="Locken on folded linen beside a hand spindle" loading="lazy" style="object-position:82% center"></figure>
+        <figure data-k="2"><img src="luxe/img/art-of-180-locken-loom.webp" alt="Locken on folded linen beside a hand spindle" loading="lazy" style="object-position:72% center"></figure>
         <figure data-k="3"><img src="site/img/p-set-3.webp" alt="The Discovery Set case, open, with three travel sprays" loading="lazy"></figure>
       </div>
     </div>
@@ -406,7 +408,7 @@ body.nx-open { overflow: hidden; }
     const play = () => { if (landed && set === cur && cur >= 0) { nx.classList.add('ready'); post({ type: 'fusion-play' }); clearTimeout(watch); watch = setTimeout(stuck, 6000); } };
     // played, and nothing moved: the 3D view is made afresh, twice at most
     // it stopped, or the graphics memory ran out: the 3D view is made afresh, lighter, twice at most; after that the niche simply stays as it is
-    const load = (q) => { up = false; set = -1; live = true; fx.contentWindow.location.replace(`fusion.html?embed&niche&v=66${q}`); };
+    const load = (q) => { up = false; set = -1; live = true; fx.contentWindow.location.replace(`fusion.html?embed&niche&v=67${q}`); };
     const stuck = () => { if (document.hidden) { watch = setTimeout(stuck, 6000); return; } if (cur < 0) return; nx.classList.remove('ready'); if (again > 1) { nx.classList.add('rest'); return; } again++; lite = true; load(`&p=${cur}&r=${again}`); };
     const boot = () => { if (!live) load(`&p=${cur < 0 ? 1 : cur}${lite ? '&r=1' : ''}`); };
     document.querySelectorAll('.pw-n[data-i]').forEach((a) => ['pointerenter', 'touchstart', 'focus'].forEach((t) => a.addEventListener(t, () => { boot(); if (up && cur < 0 && set !== +a.dataset.i) { set = -1; post({ type: 'fusion-niche', i: +a.dataset.i }); } }, { passive: true })));

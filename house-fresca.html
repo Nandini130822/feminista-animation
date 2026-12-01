@@ -110,7 +110,7 @@ footer { padding: 26px var(--edge); border-top: 1px solid var(--line); display: 
 /* the stage is the Fusion renderer: dark, lit, the bottle sprays in 3D */
 .stage { background: #F2EEEB !important; overflow: hidden !important; }
 .fx { position: absolute; left: 0; top: 0; width: 100%; height: 124%; border: 0; pointer-events: none; opacity: 0; transition: opacity .7s var(--ease); } .stage.go .fx { opacity: 1; }
-.poster { position: absolute; left: 50%; top: 21.5%; height: 59.5%; width: auto; transform: translateX(-50%); transition: opacity .7s var(--ease); } .stage.go .poster { opacity: 0; }
+.poster { position: absolute; left: 50%; top: 21.5%; height: 59.5%; width: auto; transform: translateX(-50%); transition: opacity .7s var(--ease); }
 .left { width: var(--lw, auto); }
 .wrap.pre .left { justify-self: center; transform: scale(1.12); transform-origin: 50% 0; }
 .wrap.pre .stage { height: min(64vh, 620px); }
@@ -145,7 +145,7 @@ footer { padding: 26px var(--edge); border-top: 1px solid var(--line); display: 
       <div class="stage" id="stage">
         <p class="hint"><b></b>Click the bottle</p>
         <img class="poster" src="assets/fresca-cut.webp" alt="" aria-hidden="true">
-        <iframe class="fx" id="fx" data-src="fusion.html?embed&amp;spray&amp;p=2&amp;v=66" title="Fresca: the cap lifts and it sprays" tabindex="-1"></iframe>
+        <iframe class="fx" id="fx" data-src="fusion.html?embed&amp;spray&amp;p=2&amp;v=67" title="Fresca: the cap lifts and it sprays" tabindex="-1"></iframe>
         <div class="bottle" id="bottle" role="button" tabindex="0" aria-label="Spray Fresca"></div>
       </div>
       <div class="id">
@@ -219,7 +219,7 @@ footer { padding: 26px var(--edge); border-top: 1px solid var(--line); display: 
     running = false; t = 0; panel.classList.remove('live-on'); $$('.bub').forEach((b) => b.classList.remove('on')); $$('#tiers em').forEach((b) => b.classList.remove('on'));
     if (wrapEl.classList.contains('pre')) await glide();
     if (!fxReady) await new Promise((r) => { fxWait = r; });
-    if (!stage.classList.contains('go')) { stage.classList.add('go'); await wait(700); }   // the photograph gives way to the 3D bottle, in the same place, only now
+    if (!stage.classList.contains('go')) { stage.classList.add('go'); await wait(150); }   // the mist layer comes on over the photograph
     const done = new Promise((r) => { onDone = r; });
     fx.contentWindow.postMessage({ type: 'fusion-spray' }, location.origin);
     await Promise.race([done, wait(25000)]); onDone = null; begin(); busy = false; }
