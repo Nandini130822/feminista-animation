@@ -220,6 +220,8 @@ footer { padding: clamp(50px, 6vw, 90px) var(--edge) 34px; }
 /* each picture in the same portrait frame, as large as the column allows: a wide photograph is cropped to it, never left floating */
 .st-right figure { position: absolute; inset: 0; overflow: hidden; }
 .st-right img { width: 100%; height: 100%; object-fit: cover; object-position: center; will-change: transform; }
+/* the laboratory photograph is wide: shown whole, on the dark of its own edges, so no bottle is cut */
+.st-right figure[data-k="1"] { background: linear-gradient(180deg, #3a3133, #221c1e 55%, #2b2325); } .st-right figure[data-k="1"] img { object-fit: contain; }
 .st-t { position: absolute; left: clamp(24px, 7vw, 120px); right: clamp(24px, 5vw, 80px); top: 50%; transform: translateY(-50%); opacity: 0; visibility: hidden; transition: opacity .6s var(--ease), visibility 0s .6s; }
 .st-t.on { opacity: 1; visibility: visible; transition: opacity .9s var(--ease) .2s; }
 .st-t > * { transform: translateY(18px); transition: transform 1.2s var(--ease) .15s; } .st-t.on > * { transform: none; } .st-t.on > *:nth-child(2) { transition-delay: .22s; } .st-t.on > *:nth-child(3) { transition-delay: .29s; } .st-t.on > *:nth-child(4) { transition-delay: .36s; }
