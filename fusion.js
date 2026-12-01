@@ -16,6 +16,7 @@ const EMBED = qs.has('embed');
 const SPRAY = qs.has('spray');                                   // embedded on a perfume page: only cap off, two sprays, cap on
 const NICHE = qs.has('niche');                                   // the House wall, opened full page: the bottle stands in its own niche
 const SOLO = qs.has('solo') || SPRAY || NICHE;
+const FIT = SPRAY && qs.has('fit') ? (() => { const [t, h] = qs.get('fit').split(',').map(Number); return t >= 0 && h > 0 ? { t, h } : null; })() : null;   // the page's photograph of the bottle: top and height, as fractions of this view, so the 3D bottle lands exactly on it
 if (SOLO) document.body.classList.add('solo');
 if (SPRAY) document.body.classList.add('spray-only');
 if (NICHE) document.body.classList.add('niche');
@@ -851,7 +852,9 @@ function frame(t, dt) {
   const rest = easeInOut(clamp01((t - T.capRest) / 1));
   const capBack = clamp01((t - T.capClose) / 1.2);
   const hx = open * .16, hy = r.capBase + open * (.5 + Math.sin(t * 1.4) * .04), hr = -open * (.24 + Math.sin(t * 1.1) * .03);
-  const restX = NICHE ? .16 : r.w * .5 + r.cap.scale.x * .6 + .15, restY = NICHE ? r.capBase + 1.25 : FLOOR_Y + r.cap.scale.y / 2, restZ = NICHE ? .02 : .3;   // in the niche there is no room beside the bottle: the cap lifts away and dissolves
+  let restX = NICHE ? .16 : r.w * .5 + r.cap.scale.x * .6 + .15;
+  if (SPRAY && FIT) restX = Math.min(restX, Math.tan(THREE.MathUtils.degToRad(camera.fov / 2)) * baseDist * camera.aspect - r.cap.scale.x * .6);   // on a narrow screen the cap rests just inside the edge
+  const restY = NICHE ? r.capBase + 1.25 : FLOOR_Y + r.cap.scale.y / 2, restZ = NICHE ? .02 : .3;   // in the niche there is no room beside the bottle: the cap lifts away and dissolves
   let cx = THREE.MathUtils.lerp(hx, restX, rest), cy = THREE.MathUtils.lerp(hy, restY, rest) + Math.sin(Math.PI * rest) * .3, cz = .002 + rest * restZ, cr = hr * (1 - rest);
   if (capBack > 0) {
     const above = r.capBase + .32;
@@ -1027,6 +1030,10 @@ function frame(t, dt) {
   camera.position.set(Math.sin(yaw) * dist, .35 + lean * .12 + back * 2, Math.cos(yaw) * dist);
   if (STAGE && shakeT < .4) { shakeT += dt; const q = Math.exp(-shakeT * 12) * .05; camera.position.y += Math.sin(shakeT * 70) * q; }
   camera.lookAt(0, .05 + lean * .08, 0);
+  if (SPRAY && FIT) {                                             // the bottle's top sits exactly where the page's photograph has it
+    const W = innerWidth, H = innerHeight; camera.clearViewOffset(); camera.updateProjectionMatrix(); camera.updateMatrixWorld();
+    const q = V(0, FLOOR_Y + BOTTLE_H * rigs[active].scale, 0).project(camera); camera.setViewOffset(W, H, q.x * W / 2, ((1 - FIT.t * 2) - q.y) * H / 2, W, H); camera.updateProjectionMatrix();
+  }
   if (NICHE) {                                                    // the bottle's foot sits exactly where the zoom brought it
     const W = innerWidth, H = innerHeight, at = NVIEW(); camera.clearViewOffset(); camera.updateProjectionMatrix(); camera.updateMatrixWorld();
     const q = V(0, FLOOR_Y, 0).project(camera); camera.setViewOffset(W, H, (q.x - (at.x * 2 - 1)) * W / 2, ((1 - at.y * 2) - q.y) * H / 2, W, H); camera.updateProjectionMatrix();
@@ -1082,7 +1089,7 @@ function resize() {
   baseDist = Math.max(2.55 / halfH, 2.9 / (halfH * camera.aspect));
   if (NICHE) { baseDist = BOTTLE_H / (2 * halfH * NVIEW().b * (nichePic.tall || 1)); const k = (baseDist - NZ) / baseDist, cy = .35, ph = BOTTLE_H / nichePic.h * k, pw = ph * 1140 / 712;
     nichePlane.scale.set(pw, ph, 1); nichePlane.position.set((.5 - nichePic.cx) * pw, cy + (FLOOR_Y - cy) * k + (nichePic.floor - .5) * ph, NZ); }
-  if (SPRAY) baseDist = Math.max(BOTTLE_H / (2 * halfH * .56), 2.75 / (halfH * camera.aspect));
+  if (SPRAY) baseDist = FIT ? BOTTLE_H / (2 * halfH * FIT.h) : Math.max(BOTTLE_H / (2 * halfH * .56), 2.75 / (halfH * camera.aspect));
   if (STAGE) { baseDist = Math.max(BOTTLE_H / (2 * halfH * (w < 760 ? .36 : LAB ? .56 : .5)), 3.1 / (halfH * camera.aspect)); stageBg.material.uniforms.uScreen.value = w / h; }
   if (NICHE) camera.clearViewOffset();
   else if (w < 760 && !STAGE) camera.setViewOffset(w, h, 0, h * .1, w, h); else camera.clearViewOffset();
