@@ -62,9 +62,9 @@ h1, h2, h3, p, figure, ul, ol { margin: 0; padding: 0; } li { list-style: none; 
 .buy { display: flex; justify-content: center; align-items: center; gap: 22px; flex-wrap: wrap; margin-top: 22px; } .buy b { font-weight: 600; }
 
 /* ── right: the journey ── */
-.panel { position: relative; min-height: min(78vh, 760px); padding: clamp(20px, 2.4vw, 36px); background: var(--pale); }
+.panel { position: relative; min-height: min(78vh, 760px); padding: clamp(20px, 2.4vw, 36px); background: #fff; border: 1px solid var(--line); }
 .why { position: absolute; inset: 0; padding: clamp(60px, 12vh, 120px) clamp(24px, 4vw, 64px) 30px; transition: opacity .6s var(--ease), transform .8s var(--ease); } .live-on .why { opacity: 0; transform: translateY(-12px); pointer-events: none; }
-.why .serif { margin: 14px 0 18px; font-size: clamp(28px, 3vw, 44px); } .why > p:not(.label) { max-width: 50ch; font-size: 15px; line-height: 1.75; color: rgba(9, 9, 9, .74); }
+.why .serif { margin: 14px 0 18px; font-size: clamp(26px, 2.8vw, 40px); } .why > p:not(.label) { max-width: 50ch; font-size: 14.5px; line-height: 1.8; color: rgba(9, 9, 9, .74); } .why > p:not(.label) + p:not(.label) { margin-top: 14px; }
 .why-row { display: flex; flex-wrap: wrap; gap: 14px clamp(26px, 4vw, 60px); margin-top: 30px; padding-top: 20px; border-top: 1px solid var(--line); max-width: 520px; font-size: 13px; } .why-row b { display: block; margin-bottom: 4px; font: 600 9.5px/1 var(--sans); letter-spacing: .16em; text-transform: uppercase; color: var(--wine); }
 .jr { opacity: 0; transform: translateY(14px); transition: opacity .8s var(--ease) .2s, transform 1s var(--ease) .2s; } .live-on .jr { opacity: 1; transform: none; }
 .jr-head { display: flex; justify-content: space-between; align-items: flex-start; gap: 16px; }
@@ -82,7 +82,7 @@ h1, h2, h3, p, figure, ul, ol { margin: 0; padding: 0; } li { list-style: none; 
 .steps li { display: grid; grid-template-columns: 14px 124px 1fr; gap: 10px; padding: 10px 8px; border-top: 1px solid var(--line); color: rgba(9, 9, 9, .42); transition: color .6s, background .6s; }
 .steps li:last-child { border-bottom: 1px solid var(--line); }
 .steps li > i { width: 9px; height: 9px; margin-top: 4px; border-radius: 50%; border: 1px solid currentColor; } .steps li.done > i { background: currentColor; }
-.steps li.on { color: var(--noir); background: #fff; } .steps li.on > i { background: var(--wine); border-color: var(--wine); }
+.steps li.on { color: var(--noir); background: rgba(109, 31, 58, .045); } .steps li.on > i { background: var(--wine); border-color: var(--wine); }
 .steps small { display: block; font: 600 10px/1.3 var(--sans); letter-spacing: .08em; } .steps small + small { font-weight: 500; font-size: 8.5px; letter-spacing: .14em; text-transform: uppercase; margin-top: 2px; }
 .steps b { display: block; font: 400 15.5px/1.25 var(--serif); } .steps p { font-size: 11px; margin-top: 2px; }
 .foot { display: grid; grid-template-columns: 1fr auto; gap: 24px; align-items: end; margin-top: 22px; }
@@ -109,8 +109,8 @@ footer { padding: 26px var(--edge); border-top: 1px solid var(--line); display: 
 .bottle, .halo, .id, .panel, .hint { will-change: transform; }
 /* the stage is the Fusion renderer: dark, lit, the bottle sprays in 3D */
 .stage { background: #F2EEEB !important; overflow: hidden !important; }
-.fx { position: absolute; left: 0; top: 0; width: 100%; height: 124%; border: 0; pointer-events: none; opacity: 0; transition: opacity .9s var(--ease); } .stage.fxon .fx { opacity: 1; }
-.poster { position: absolute; left: 50%; top: 21.5%; height: 59.5%; width: auto; transform: translateX(-50%); transition: opacity .9s var(--ease); } .stage.fxon .poster { opacity: 0; }
+.fx { position: absolute; left: 0; top: 0; width: 100%; height: 124%; border: 0; pointer-events: none; opacity: 0; transition: opacity .7s var(--ease); } .stage.go .fx { opacity: 1; }
+.poster { position: absolute; left: 50%; top: 21.5%; height: 59.5%; width: auto; transform: translateX(-50%); transition: opacity .7s var(--ease); } .stage.go .poster { opacity: 0; }
 .left { width: var(--lw, auto); }
 .wrap.pre .left { justify-self: center; transform: scale(1.12); transform-origin: 50% 0; }
 .wrap.pre .stage { height: min(64vh, 620px); }
@@ -119,9 +119,10 @@ footer { padding: 26px var(--edge); border-top: 1px solid var(--line); display: 
 @media (max-width: 900px) {
   .left { width: auto; } .wrap.pre .left { transform: none; } .wrap.pre .stage { height: 62vh; }
   .wrap.pre .bottle { --bh: min(48vh, 420px); }
-  .bar nav { gap: 16px; overflow-x: auto; justify-content: flex-start; scrollbar-width: none; white-space: nowrap; } .bar-top img { height: 36px; }
+  .bar nav { flex-wrap: wrap; justify-content: center; gap: 10px 18px; padding: 4px var(--edge) 12px; } .bar-top img { height: 36px; }
   .wrap { grid-template-columns: 1fr; } .left { position: static; } .stage { height: 62vh; } .bottle { --bh: min(40vh, 360px); }
-  .air { grid-template-columns: 1fr 1fr; } .steps li { grid-template-columns: 12px 84px 1fr; } .foot { grid-template-columns: 1fr !important; } .ctl { justify-items: start; } .panel { min-height: 560px; }
+  .air { grid-template-columns: 1fr 1fr; } .steps li { grid-template-columns: 12px 84px 1fr; } .foot { grid-template-columns: 1fr !important; } .ctl { justify-items: start; }
+  .panel { min-height: 0; } .why { position: relative; padding: clamp(28px, 6vw, 48px) clamp(16px, 4vw, 32px) 24px; } .live-on .why { display: none; } .panel:not(.live-on) .jr { position: absolute; visibility: hidden; }
   .bub { width: 64px; margin-left: -32px; } .bub i { width: 44px; height: 44px; }
 }
 @media (prefers-reduced-motion: reduce) { .cap, .bub, .jr { transition-duration: .01s; } .bub i, .hint b::after { animation: none; } }
@@ -144,7 +145,7 @@ footer { padding: 26px var(--edge); border-top: 1px solid var(--line); display: 
       <div class="stage" id="stage">
         <p class="hint"><b></b>Click the bottle</p>
         <img class="poster" src="assets/locken-cut.webp" alt="" aria-hidden="true">
-        <iframe class="fx" id="fx" src="fusion.html?embed&amp;spray&amp;p=1&amp;v=65" title="Locken: the cap lifts and it sprays" tabindex="-1"></iframe>
+        <iframe class="fx" id="fx" data-src="fusion.html?embed&amp;spray&amp;p=1&amp;v=66" title="Locken: the cap lifts and it sprays" tabindex="-1"></iframe>
         <div class="bottle" id="bottle" role="button" tabindex="0" aria-label="Spray Locken"></div>
       </div>
       <div class="id">
@@ -159,9 +160,10 @@ footer { padding: 26px var(--edge); border-top: 1px solid var(--line); display: 
 
     <div class="panel" id="panel">
       <div class="why">
-        <p class="label">How to read the timer</p>
-        <h3 class="serif">Locken changes as you <em>wear it</em></h3>
-        <p>A perfume never smells the same all day. The lightest notes lift first, the middle notes follow, and the base stays longest. This timer plays Locken’s 12 hours on skin in under a minute, showing which notes you would smell, and for how long.</p>
+        <p class="label">The Magnetic · Extrait de parfum</p>
+        <h3 class="serif">Warm, magnetic and <em>unapologetically expressive</em></h3>
+        <p>Locken opens with the addictive contrast of almond, coffee, bergamot and lemon, before unfolding into a luminous floral heart of tuberose, jasmine sambac, orange blossom and Bulgarian rose. Given nearly 180 days to mature, its notes deepen, soften and come together with greater balance.</p>
+        <p>Created for evenings, celebrations and moments that call for presence. Bold without becoming overwhelming, it is designed for the woman who never needs to announce her arrival. She enters. The room remembers.</p>
         <div class="why-row"><span><b>Top</b>15 minutes</span><span><b>Middle</b>5 hours</span><span><b>Base</b>7 hours</span></div>
       </div>
       <div class="jr">
@@ -207,14 +209,17 @@ footer { padding: 26px var(--edge); border-top: 1px solid var(--line); display: 
   const lw = () => { const cs = getComputedStyle(wrapEl), W = wrapEl.clientWidth - parseFloat(cs.paddingLeft) - parseFloat(cs.paddingRight), gap = parseFloat(cs.columnGap) || 20;
     wrapEl.style.setProperty('--lw', innerWidth > 900 ? `${Math.round((W - gap) * .46)}px` : 'auto'); }; lw(); addEventListener('resize', lw);
   const fx = $('#fx'); let fxReady = false, fxWait = null;
+  // the 3D view is told exactly where the photograph of the bottle sits (top and height, as fractions of its own height), so the two coincide and nothing moves when it takes over
+  { const po = $('.poster'), ph = fx.offsetHeight; fx.src = `${fx.dataset.src}&fit=${(po.offsetTop / ph).toFixed(4)},${(po.offsetHeight / ph).toFixed(4)}`; }
   let onDone = null;
   addEventListener('message', (e) => { if (e.source !== fx.contentWindow || !e.data) return; const m = e.data.type;
-    if (m === 'fusion-ready') { fxReady = true; stage.classList.add('fxon'); if (fxWait) fxWait(); }
+    if (m === 'fusion-ready') { fxReady = true; if (fxWait) fxWait(); }
     if (m === 'fusion-done' && onDone) onDone(); });
   async function spray() { if (busy) return; busy = true; stage.classList.add('live');
     running = false; t = 0; panel.classList.remove('live-on'); $$('.bub').forEach((b) => b.classList.remove('on')); $$('#tiers em').forEach((b) => b.classList.remove('on'));
     if (wrapEl.classList.contains('pre')) await glide();
     if (!fxReady) await new Promise((r) => { fxWait = r; });
+    if (!stage.classList.contains('go')) { stage.classList.add('go'); await wait(700); }   // the photograph gives way to the 3D bottle, in the same place, only now
     const done = new Promise((r) => { onDone = r; });
     fx.contentWindow.postMessage({ type: 'fusion-spray' }, location.origin);
     await Promise.race([done, wait(25000)]); onDone = null; begin(); busy = false; }
