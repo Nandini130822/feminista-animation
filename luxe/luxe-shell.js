@@ -3,6 +3,7 @@ const ORDER = ['locken', 'vers', 'fresca', 'discovery-set'];
 const CUT = { locken: '../assets/locken-cut.webp', vers: '../assets/vers-cut.webp', fresca: '../assets/fresca-cut.webp', 'discovery-set': '../site/img/p-set-1.webp' };
 const BANNER = { locken: 'img/locken-driftwood-bg.webp', vers: 'img/vers-stone-bg.webp', fresca: 'img/fresca-true-bg.webp', 'discovery-set': 'img/discovery-set-banner.webp' };
 const BANNER_P = { ...BANNER, 'discovery-set': 'img/discovery-set-portrait.webp' };
+const purl = (k) => k === 'discovery-set' ? 'discovery-set.html' : `product.html?p=${k}`;
 const inr = (v) => new Intl.NumberFormat('en-IN', { style: 'currency', currency: 'INR', maximumFractionDigits: 0 }).format(v);
 const $ = (s, r = document) => r.querySelector(s), $$ = (s, r = document) => [...r.querySelectorAll(s)];
 
@@ -17,7 +18,7 @@ const $ = (s, r = document) => r.querySelector(s), $$ = (s, r = document) => [..
   document.body.insertAdjacentHTML('afterbegin', `
 <div class="announce">Complimentary shipping across India<b>·</b>Delivered within 7 days</div>
 <header class="head" id="head">
-  <nav aria-label="Main">${nl('fragrances.html', 'Fragrances', 'shop')}${nl('product.html?p=discovery-set', 'Discovery Set', 'set')}${nl('art-of-180.html', 'The Art of 180', 'art')}</nav>
+  <nav aria-label="Main">${nl('fragrances.html', 'Fragrances', 'shop')}${nl('discovery-set.html', 'Discovery Set', 'set')}${nl('art-of-180.html', 'The Art of 180', 'art')}</nav>
   <button class="burger" type="button" id="open-menu" aria-label="Menu">${icon.menu}</button>
   <a class="mark" href="index.html" aria-label="Feminista, home"><img class="b" src="../site/img/logo-black.webp" alt="Feminista"><img class="w" src="../site/img/logo.webp" alt=""></a>
   <div class="tools">
@@ -29,7 +30,7 @@ const $ = (s, r = document) => r.querySelector(s), $$ = (s, r = document) => [..
 </header>
 <div class="menu" id="menu" aria-hidden="true">
   <button class="close" type="button" id="close-menu">Close</button>
-  <a class="big" href="index.html">Home</a><a class="big" href="fragrances.html">Fragrances</a><a class="big" href="product.html?p=discovery-set">The Discovery Set</a>
+  <a class="big" href="index.html">Home</a><a class="big" href="fragrances.html">Fragrances</a><a class="big" href="discovery-set.html">The Discovery Set</a>
   <a class="big" href="art-of-180.html">The Art of 180</a><a class="big" href="our-story.html">Our Story</a>
   <div class="sub"><a href="account.html">Account</a><a href="contact.html">Contact</a><a href="shipping.html">Shipping</a><a href="returns.html">Returns</a></div>
 </div>
@@ -51,7 +52,7 @@ const $ = (s, r = document) => r.querySelector(s), $$ = (s, r = document) => [..
   </div>
   <div class="wrap cols">
     <div><img src="../site/img/logo.webp" alt="Feminista"><p class="sign">Created for her.<br>Never adapted to her.</p></div>
-    <div><h4>Fragrances</h4><ul><li><a href="fragrances.html">Shop all</a></li><li><a href="product.html?p=locken">Locken</a></li><li><a href="product.html?p=vers">Vers</a></li><li><a href="product.html?p=fresca">Fresca</a></li><li><a href="product.html?p=discovery-set">Discovery Set</a></li></ul></div>
+    <div><h4>Fragrances</h4><ul><li><a href="fragrances.html">Shop all</a></li><li><a href="product.html?p=locken">Locken</a></li><li><a href="product.html?p=vers">Vers</a></li><li><a href="product.html?p=fresca">Fresca</a></li><li><a href="discovery-set.html">Discovery Set</a></li></ul></div>
     <div><h4>The House</h4><ul><li><a href="our-story.html">Our Story</a></li><li><a href="art-of-180.html">The Art of 180</a></li><li><a href="account.html">Account</a></li></ul></div>
     <div><h4>Client care</h4><ul><li><a href="contact.html">Contact us</a></li><li><a href="shipping.html">Shipping &amp; delivery</a></li><li><a href="returns.html">Returns &amp; refunds</a></li><li><a href="privacy.html">Privacy policy</a></li></ul></div>
   </div>
@@ -99,9 +100,9 @@ const $ = (s, r = document) => r.querySelector(s), $$ = (s, r = document) => [..
 /* a product card, used on every page */
 function pcard(k, opts = {}) {
   const p = PRODUCTS[k], g = p.gallery;
-  return `<article class="pcard ${opts.cls || ''}"><a href="product.html?p=${k}" class="ph rv-img">
+  return `<article class="pcard ${opts.cls || ''}"><a href="${purl(k)}" class="ph rv-img">
       <img src="${opts.img || g[g.length - 1]}" alt="${p.name} by Feminista" loading="lazy"><img class="alt" src="${opts.alt || BANNER_P[k]}" alt="" loading="lazy">
       <button type="button" class="quick" data-add="${k}">Add to bag · ${inr(p.price)}</button></a>
-    <div class="meta"><div><h3><a href="product.html?p=${k}">${p.name}</a></h3><p>${p.tagline}</p></div><b>${inr(p.price)}</b></div>
+    <div class="meta"><div><h3><a href="${purl(k)}">${p.name}</a></h3><p>${p.tagline}</p></div><b>${inr(p.price)}</b></div>
     <p class="tag">${p.tag}</p></article>`;
 }

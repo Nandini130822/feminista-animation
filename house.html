@@ -271,7 +271,7 @@ body.nx-open { overflow: hidden; }
     <a href="house.html" aria-label="Feminista"><img src="site/img/logo-black.webp" alt="Feminista"></a>
     <div class="r"><span class="h">Search</span><span class="h">Account</span><span>Bag (<i id="bagN" style="font-style:normal">0</i>)</span></div>
   </div>
-  <nav><a href="luxe/fragrances.html">Fragrances</a><a href="house-locken.html">Locken</a><a href="house-vers.html">Vers</a><a href="house-fresca.html">Fresca</a><a href="luxe/product.html?p=discovery-set">Discovery Set</a><a href="luxe/art-of-180.html">The Art of 180</a><a href="luxe/our-story.html">Our Story</a></nav>
+  <nav><a href="luxe/fragrances.html">Fragrances</a><a href="house-locken.html">Locken</a><a href="house-vers.html">Vers</a><a href="house-fresca.html">Fresca</a><a href="luxe/discovery-set.html">Discovery Set</a><a href="luxe/art-of-180.html">The Art of 180</a><a href="luxe/our-story.html">Our Story</a></nav>
 </header>
 
 <main>
@@ -282,7 +282,7 @@ body.nx-open { overflow: hidden; }
       <p class="label rv">Extraits de parfum</p>
       <h1 class="serif rv" style="--d:1">Modern femininity, <em>composed</em></h1>
       <p class="rv" style="--d:2">Three fragrances, each given nearly 180 days to become itself.</p>
-      <p class="hero-links rv" style="--d:3"><a class="u" href="luxe/fragrances.html">The collection</a><a class="u" href="luxe/product.html?p=discovery-set">The Discovery Set</a></p>
+      <p class="hero-links rv" style="--d:3"><a class="u" href="luxe/fragrances.html">The collection</a><a class="u" href="luxe/discovery-set.html">The Discovery Set</a></p>
     </div>
   </div>
 
@@ -328,7 +328,7 @@ body.nx-open { overflow: hidden; }
         <div class="st-t on" data-k="0"><p class="label">01 · Our Story</p><h3 class="serif">Where it <em>began</em></h3><p class="copy">A House created for her, never adapted to her. Where Feminista began, and the women it was made for.</p><a class="u" href="luxe/our-story.html">Discover</a></div>
         <div class="st-t" data-k="1"><p class="label">02 · Inside the Laboratory</p><h3 class="serif">Made by <em>hand</em></h3><p class="copy">Blending, maturation and evaluation, one unhurried step at a time.</p><a class="u" href="luxe/art-of-180.html">Discover</a></div>
         <div class="st-t" data-k="2"><p class="label">03 · The Art of 180</p><h3 class="serif">180 days to <em>become</em></h3><p class="copy">Every composition is left to rest for nearly 180 days, until each note has settled into the next.</p><a class="u" href="luxe/art-of-180.html">Explore</a></div>
-        <div class="st-t" data-k="3"><p class="label">04 · The Discovery Set</p><h3 class="serif">All three, <em>first</em></h3><p class="copy">Locken, Vers and Fresca in 10 ml, to wear before you choose. ₹2,500.</p><a class="u" href="luxe/product.html?p=discovery-set">Discover</a></div>
+        <div class="st-t" data-k="3"><p class="label">04 · The Discovery Set</p><h3 class="serif">All three, <em>first</em></h3><p class="copy">Locken, Vers and Fresca in 10 ml, to wear before you choose. ₹2,500.</p><a class="u" href="luxe/discovery-set.html">Discover</a></div>
       </div>
       <div class="st-right">
         <figure data-k="0"><img src="site/img/story-flatlay.webp" alt="Locken among orange, vanilla and orchid" loading="lazy"></figure>
@@ -352,7 +352,7 @@ body.nx-open { overflow: hidden; }
   <div class="news"><h2 class="serif">Be the first to know <em>what she wears next</em></h2>
     <form onsubmit="event.preventDefault();say('Thank you');this.reset()"><input type="email" required placeholder="Your email address" aria-label="Email"><button class="u" type="submit">Subscribe</button></form></div>
   <div class="cols">
-    <div><h4>Fragrances</h4><a href="luxe/product.html?p=locken">Locken</a><a href="luxe/product.html?p=vers">Vers</a><a href="luxe/product.html?p=fresca">Fresca</a><a href="luxe/product.html?p=discovery-set">Discovery Set</a></div>
+    <div><h4>Fragrances</h4><a href="luxe/product.html?p=locken">Locken</a><a href="luxe/product.html?p=vers">Vers</a><a href="luxe/product.html?p=fresca">Fresca</a><a href="luxe/discovery-set.html">Discovery Set</a></div>
     <div><h4>The House</h4><a href="luxe/our-story.html">Our Story</a><a href="luxe/art-of-180.html">The Art of 180</a></div>
     <div><h4>Client care</h4><a href="luxe/contact.html">Contact us</a><a href="luxe/shipping.html">Shipping &amp; delivery</a><a href="luxe/returns.html">Returns &amp; refunds</a></div>
     <div><h4>Legal</h4><a href="luxe/privacy.html">Privacy policy</a><a href="index.html">All studies</a></div>
@@ -408,7 +408,7 @@ body.nx-open { overflow: hidden; }
     const play = () => { if (landed && set === cur && cur >= 0) { nx.classList.add('ready'); post({ type: 'fusion-play' }); clearTimeout(watch); watch = setTimeout(stuck, 6000); } };
     // played, and nothing moved: the 3D view is made afresh, twice at most
     // it stopped, or the graphics memory ran out: the 3D view is made afresh, lighter, twice at most; after that the niche simply stays as it is
-    const load = (q) => { up = false; set = -1; live = true; fx.contentWindow.location.replace(`fusion.html?embed&niche&v=67${q}`); };
+    const load = (q) => { up = false; set = -1; live = true; fx.contentWindow.location.replace(`fusion.html?embed&niche&v=68${q}`); };
     const stuck = () => { if (document.hidden) { watch = setTimeout(stuck, 6000); return; } if (cur < 0) return; nx.classList.remove('ready'); if (again > 1) { nx.classList.add('rest'); return; } again++; lite = true; load(`&p=${cur}&r=${again}`); };
     const boot = () => { if (!live) load(`&p=${cur < 0 ? 1 : cur}${lite ? '&r=1' : ''}`); };
     document.querySelectorAll('.pw-n[data-i]').forEach((a) => ['pointerenter', 'touchstart', 'focus'].forEach((t) => a.addEventListener(t, () => { boot(); if (up && cur < 0 && set !== +a.dataset.i) { set = -1; post({ type: 'fusion-niche', i: +a.dataset.i }); } }, { passive: true })));

@@ -17,10 +17,11 @@
 <body data-page="product">
 <main id="pdp"></main>
 <script src="luxe-data.js?v=1"></script>
-<script src="luxe-shell.js?v=6"></script>
+<script src="luxe-shell.js?v=7"></script>
 <script src="luxe-motion.js?v=3"></script>
 <script>
 (() => {
+  if (new URLSearchParams(location.search).get('p') === 'discovery-set') { location.replace('discovery-set.html'); return; }
   const k = PRODUCTS[new URLSearchParams(location.search).get('p')] ? new URLSearchParams(location.search).get('p') : 'locken';
   const p = PRODUCTS[k];
   document.title = `${p.name} · ${p.tag} · Feminista`;

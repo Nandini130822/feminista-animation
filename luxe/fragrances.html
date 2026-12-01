@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>Fragrances · Feminista</title>
-<meta name="description" content="Find your essence: Locken, Vers, Fresca and the Discovery Set. Extraits de parfum rested 180 days.">
+<meta name="description" content="Find your essence: Locken, Vers and Fresca. Extraits de parfum rested 180 days.">
 <meta name="theme-color" content="#FBF8F6">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,500;1,400&family=Raleway:wght@400;500;600&display=swap" rel="stylesheet">
@@ -25,9 +25,9 @@
     <div class="filters">
       <div class="chips" role="group" aria-label="Filter">
         <button type="button" data-f="all" aria-pressed="true">All</button><button type="button" data-f="evening">For evenings</button>
-        <button type="button" data-f="day">For every day</button><button type="button" data-f="gift">To give</button>
+        <button type="button" data-f="day">For every day</button>
       </div>
-      <p class="small"><span id="n">4</span> fragrances · Extraits de parfum</p>
+      <p class="small"><span id="n">3</span> fragrances · Extraits de parfum</p>
     </div>
     <div class="shop-grid" id="grid"></div>
   </div>
@@ -40,18 +40,18 @@
         <a href="product.html?p=locken"><b>Magnetic, for the evening</b><span>Warm almond and coffee over tuberose and rose. She enters. The room remembers.</span><i>Locken →</i></a>
         <a href="product.html?p=vers"><b>Intimate, close to the skin</b><span>Soft spice, praline and white flowers, for everyday rituals and quiet confidence.</span><i>Vers →</i></a>
         <a href="product.html?p=fresca"><b>Luminous, effortless</b><span>Bright fruit, a soft apple heart, whipped cream and vanilla. Spontaneous days.</span><i>Fresca →</i></a>
-        <a href="product.html?p=discovery-set"><b>Not sure yet</b><span>All three in 10 ml, to wear on different days before choosing your signature.</span><i>Discovery Set →</i></a>
+        <a href="discovery-set.html"><b>Not sure yet</b><span>All three in 10 ml, to wear on different days before choosing your signature.</span><i>Discovery Set →</i></a>
       </div>
     </div>
   </section>
 </main>
 <script src="luxe-data.js?v=1"></script>
-<script src="luxe-shell.js?v=6"></script>
+<script src="luxe-shell.js?v=7"></script>
 <script src="luxe-motion.js?v=3"></script>
 <script>
   const MOOD = { locken: ['evening'], vers: ['day'], fresca: ['day', 'evening'], 'discovery-set': ['gift'] };
   const ALT = { locken: '../site/img/p-locken-4.webp', vers: '../site/img/p-vers-2.webp', fresca: '../site/img/p-fresca-2.webp', 'discovery-set': '../site/img/p-set-2.webp' };
-  $('#grid').innerHTML = ORDER.map((k) => pcard(k, { img: BANNER_P[k], alt: ALT[k], cls: `m-${MOOD[k].join(' m-')}` })).join('');
+  $('#grid').innerHTML = ORDER.filter((k) => k !== 'discovery-set').map((k) => pcard(k, { img: BANNER_P[k], alt: ALT[k], cls: `m-${MOOD[k].join(' m-')}` })).join('');
   watchReveals();
   $$('.chips button').forEach((b) => b.addEventListener('click', () => {
     $$('.chips button').forEach((x) => x.setAttribute('aria-pressed', String(x === b)));

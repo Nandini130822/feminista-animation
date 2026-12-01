@@ -652,7 +652,7 @@ function cast(idx) {
         stage.add(obj);
         const side = Math.random() < .5 ? -1 : 1;
         const it = {
-          obj, s: (isPhoto ? PSIZE[make] : SIZE.get(make) || .3) * rand(.95, 1.1) * (NICHE ? 1.12 : 1), tier, color: new THREE.Color(color),
+          obj, s: (isPhoto ? PSIZE[make] : SIZE.get(make) || .3) * rand(.95, 1.1) * (NICHE ? .94 : .86), tier, color: new THREE.Color(color),
           th: (k / count) * TAU + rand(-.12, .12) + tier * .7,
           r: (ringR[tier] + rand(-.3, .3)) * (NICHE ? (innerWidth < 760 ? .5 : .7) : 1), y: ringY[tier] + rand(-.25, .25), w: .34 * dir[tier] * rand(.85, 1.15),
           bob: rand(0, 6), bobA: rand(.05, .12), roll: rand(-.5, .5), rollV: rand(-.18, .18),
