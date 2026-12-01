@@ -22,11 +22,7 @@
       <p class="lede">Each fragrance is a chapter. Explore our collection and discover the one that feels like you.</p></div>
   </section>
   <div class="wrap">
-    <div class="filters">
-      <div class="chips" role="group" aria-label="Filter">
-        <button type="button" data-f="all" aria-pressed="true">All</button><button type="button" data-f="evening">For evenings</button>
-        <button type="button" data-f="day">For every day</button>
-      </div>
+    <div class="filters" style="justify-content:flex-end">
       <p class="small"><span id="n">3</span> fragrances · Extraits de parfum</p>
     </div>
     <div class="shop-grid" id="grid"></div>
@@ -53,11 +49,6 @@
   const ALT = { locken: '../site/img/p-locken-4.webp', vers: '../site/img/p-vers-2.webp', fresca: '../site/img/p-fresca-2.webp', 'discovery-set': '../site/img/p-set-2.webp' };
   $('#grid').innerHTML = ORDER.filter((k) => k !== 'discovery-set').map((k) => pcard(k, { img: BANNER_P[k], alt: ALT[k], cls: `m-${MOOD[k].join(' m-')}` })).join('');
   watchReveals();
-  $$('.chips button').forEach((b) => b.addEventListener('click', () => {
-    $$('.chips button').forEach((x) => x.setAttribute('aria-pressed', String(x === b)));
-    let n = 0; $$('#grid .pcard').forEach((c) => { const show = b.dataset.f === 'all' || c.classList.contains(`m-${b.dataset.f}`); c.classList.toggle('hide', !show); n += show; });
-    $('#n').textContent = n;
-  }));
 </script>
 </body>
 </html>
