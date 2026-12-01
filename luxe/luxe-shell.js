@@ -20,7 +20,7 @@ const $ = (s, r = document) => r.querySelector(s), $$ = (s, r = document) => [..
 <header class="head" id="head">
   <nav aria-label="Main">${nl('fragrances.html', 'Fragrances', 'shop')}${nl('discovery-set.html', 'Discovery Set', 'set')}${nl('art-of-180.html', 'The Art of 180', 'art')}</nav>
   <button class="burger" type="button" id="open-menu" aria-label="Menu">${icon.menu}</button>
-  <a class="mark" href="index.html" aria-label="Feminista, home"><img class="b" src="../site/img/logo-black.webp" alt="Feminista"><img class="w" src="../site/img/logo.webp" alt=""></a>
+  <a class="mark" href="../house.html" aria-label="Feminista, home"><img class="b" src="../site/img/logo-black.webp" alt="Feminista"><img class="w" src="../site/img/logo.webp" alt=""></a>
   <div class="tools">
     <nav aria-label="House">${nl('our-story.html', 'Our Story', 'story')}</nav>
     <a class="t-search" href="fragrances.html" aria-label="Search">${icon.search}</a>
@@ -30,7 +30,7 @@ const $ = (s, r = document) => r.querySelector(s), $$ = (s, r = document) => [..
 </header>
 <div class="menu" id="menu" aria-hidden="true">
   <button class="close" type="button" id="close-menu">Close</button>
-  <a class="big" href="index.html">Home</a><a class="big" href="fragrances.html">Fragrances</a><a class="big" href="discovery-set.html">The Discovery Set</a>
+  <a class="big" href="../house.html">Home</a><a class="big" href="fragrances.html">Fragrances</a><a class="big" href="discovery-set.html">The Discovery Set</a>
   <a class="big" href="art-of-180.html">The Art of 180</a><a class="big" href="our-story.html">Our Story</a>
   <div class="sub"><a href="account.html">Account</a><a href="contact.html">Contact</a><a href="shipping.html">Shipping</a><a href="returns.html">Returns</a></div>
 </div>

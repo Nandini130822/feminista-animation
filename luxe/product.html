@@ -17,7 +17,7 @@
 <body data-page="product">
 <main id="pdp"></main>
 <script src="luxe-data.js?v=1"></script>
-<script src="luxe-shell.js?v=7"></script>
+<script src="luxe-shell.js?v=8"></script>
 <script src="luxe-motion.js?v=3"></script>
 <script>
 (() => {
@@ -33,7 +33,7 @@
     ['Shipping & returns', 'Complimentary shipping across India, delivered within 7 days. As fragrances cannot be resold once dispatched, all sales are final; if your order arrives damaged, write to us within 48 hours for a replacement.'],
     ['The 180-day promise', 'Every Feminista composition is rested for nearly 180 days before it is bottled, so its notes can soften, deepen and settle into balance.']];
   $('#pdp').innerHTML = `
-  <div class="wrap crumbs"><a href="index.html">Home</a><span>/</span><a href="fragrances.html">Fragrances</a><span>/</span>${p.name}</div>
+  <div class="wrap crumbs"><a href="../house.html">Home</a><span>/</span><a href="fragrances.html">Fragrances</a><span>/</span>${p.name}</div>
   <section class="wrap pdp">
     <div class="pdp-gal">${shots.map((s, i) => `<figure class="rv-img ${i === 1 ? 'wide' : ''}"><img src="${s}" alt="${p.name} by Feminista" ${i ? 'loading="lazy"' : ''}></figure>`).join('')}</div>
     <aside class="pdp-buy">
