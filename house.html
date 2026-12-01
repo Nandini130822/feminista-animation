@@ -214,8 +214,8 @@ footer { padding: clamp(50px, 6vw, 90px) var(--edge) 34px; }
 .rail-bar { position: relative; height: 1px; margin: clamp(28px, 3vw, 44px) var(--edge) 0; background: var(--line); overflow: hidden; } .rail-bar i { position: absolute; left: 0; top: 0; height: 100%; width: 40%; background: var(--noir); transition: transform .3s linear; }
 @media (max-width: 820px) { .slide { flex-basis: 76vw; } .rail-nav button { display: none; } }
 /* the story, pinned */
-.story { position: relative; height: 380vh; padding: 0; margin-top: clamp(80px, 11vw, 160px); }
-.st-pin { position: sticky; top: 0; height: 100vh; height: 100svh; display: grid; grid-template-columns: 1fr 1fr; overflow: hidden; background: var(--pale); }
+.story { position: relative; height: 300vh; padding: 0; margin-top: clamp(80px, 11vw, 160px); }
+.st-pin { position: sticky; top: 0; height: 76vh; height: 76svh; min-height: 520px; display: grid; grid-template-columns: 1fr 1fr; overflow: hidden; background: var(--pale); }
 .st-left { position: relative; } .st-right { position: relative; overflow: hidden; }
 /* each picture in the same portrait frame, as large as the column allows: a wide photograph is cropped to it, never left floating */
 .st-right figure { position: absolute; inset: 0; overflow: hidden; isolation: isolate; padding: clamp(24px, 5vh, 56px) clamp(20px, 3.5vw, 48px); display: flex; align-items: center; justify-content: center; }
