@@ -12,7 +12,7 @@
 <link rel="stylesheet" href="luxe-fine.css?v=1">
 <link rel="stylesheet" href="luxe-motion.css?v=1">
 <link rel="stylesheet" href="luxe-calm.css?v=3">
-<link rel="stylesheet" href="luxe-pdp.css?v=8">
+<link rel="stylesheet" href="luxe-pdp.css?v=10">
 <noscript><style>body{opacity:1}</style></noscript>
 </head>
 <body data-page="product">
@@ -22,48 +22,79 @@
 <script src="luxe-motion.js?v=3"></script>
 <script>
 (() => {
-  if (new URLSearchParams(location.search).get('p') === 'discovery-set') { location.replace('discovery-set.html'); return; }
-  const k = PRODUCTS[new URLSearchParams(location.search).get('p')] ? new URLSearchParams(location.search).get('p') : 'locken';
+  const qs = new URLSearchParams(location.search);
+  if (qs.get('p') === 'discovery-set') { location.replace('discovery-set.html'); return; }
+  const k = PRODUCTS[qs.get('p')] ? qs.get('p') : 'locken';
   const p = PRODUCTS[k];
+  const D = Math.min(10, Math.max(1, +qs.get('d') || 1));   // which of the ten designs
   document.title = `${p.name} · ${p.tag} · Feminista`;
-  if (k === 'discovery-set') document.body.dataset.page = 'set';
-  const shots = p.gallery;   // four photographs: one large, two squares, one wide
+  const main = $('#pdp'); main.dataset.d = D;
   const tiers = [['Top notes', 'The opening'], ['Heart notes', 'The heart'], ['Base notes', 'The trail']];
-  const KEY = { locken: [['almond','Almond'],['coffee','Coffee'],['tuberose','Tuberose'],['vanilla','Vanilla']], vers: [['cinnamon','Cinnamon'],['cardamom','Cardamom'],['iris','Iris'],['vanilla','Vanilla']], fresca: [['apple','Apple'],['orangeblossom','Orange blossom'],['jasmine','Jasmine'],['sandalwood','Sandalwood']] }[k] || [];
-  const acc = [['How to wear', p.wear], ['Ingredients', p.ingredients],
-    ['Shipping & returns', 'Complimentary shipping across India, delivered within 7 days. As fragrances cannot be resold once dispatched, all sales are final; if your order arrives damaged, write to us within 48 hours for a replacement.'],
-    ['The 180-day promise', 'Every Feminista composition is rested for nearly 180 days before it is bottled, so its notes can soften, deepen and settle into balance.']];
-  const META = { locken: { family: 'Gourmand floral', t: 't1' }, vers: { family: 'Spiced floral', t: 't2' }, fresca: { family: 'Fruity floral', t: 't3' } }[k] || { family: 'Extrait', t: 't1' };
-  const stack = [...p.gallery.slice(1), `../site/img/show-${k}.webp`, `../site/img/${META.t}.webp`, `../assets/${k}.webp`];
-  const zoom = '<span class="th-zoom" aria-hidden="true"><svg viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><path d="M21 21l-4.5-4.5M11 8v6M8 11h6"/></svg></span>';
-  $('#pdp').classList.add('th');
-  $('#pdp').innerHTML = `
-  <section class="th-grid">
-    <figure class="th-main rv-img"><img src="${p.gallery[0]}" alt="${p.name} by Feminista">${zoom}</figure>
-    <div class="th-stack">${stack.map((s) => `<figure class="rv-img"><img src="${s}" alt="" loading="lazy">${zoom}</figure>`).join('')}</div>
-    <aside class="th-panel">
-      <p class="th-eye">✦ Feminista — ${META.family}<span class="th-stock">In stock</span></p>
-      <div class="th-head"><h1 class="th-h1">${p.name}</h1><button class="th-wish" type="button" aria-label="Save to wishlist"><svg viewBox="0 0 24 24"><path d="M6 3h12v18l-6-4-6 4z"/></svg></button></div>
-      <p class="th-price">${inr(p.price)}${p.was ? ` <s>${inr(p.was)}</s>` : ''}</p>
-      <p class="th-lab">Select size<a href="art-of-180.html">The 180-day method</a></p>
-      <div class="th-sizes">${k === 'discovery-set' ? `<button type="button" class="on">3 × 10 ml</button><a href="product.html?p=locken">100 ml</a>` : `<button type="button" class="on">${p.size}</button><a href="discovery-set.html">10 ml · set</a>`}</div>
-      <div class="th-cta"><button class="th-btn ghost" type="button" id="add">Add to bag</button><button class="th-btn" type="button" id="buy">Buy now</button></div>
-      <div class="th-tabs" role="tablist"><button type="button" class="on" data-t="0">Details &amp; description</button><button type="button" data-t="1">Notes</button><button type="button" data-t="2">Shipping</button></div>
-      <div class="th-tab on"><p><b>${p.short}</b></p><p>${p.story[0][1]}</p><p>${p.story[2][1]}</p><p><b>Rested 180 days.</b> Composed by hand in small batches.</p></div>
-      <div class="th-tab"><dl class="th-notes">${tiers.map((t, i) => `<div><dt>${t[0]}</dt><dd>${p.notes[i].join(', ')}</dd></div>`).join('')}</dl><p>${p.wear}</p></div>
-      <div class="th-tab"><p><b>Complimentary shipping across India.</b> Delivered within 7 days, in a sealed Feminista box.</p><p>As fragrances cannot be resold once dispatched, all sales are final. If your order arrives damaged, write to us within 48 hours for a replacement.</p><p><b>Ingredients.</b> ${p.ingredients}</p></div>
-    </aside>
-  </section>
+  const META = { locken: { family: 'Gourmand floral', mood: 'Late evenings · Celebrations · Presence', t: 't1', ing: [['almond', 'coffee'], ['tuberose', 'jasmine'], ['vanilla', 'cacao']] },
+    vers: { family: 'Spiced floral', mood: 'Daytime · Close moments · Quiet confidence', t: 't2', ing: [['cinnamon', 'cardamom'], ['iris', 'rose'], ['vanilla', 'woodchips']] },
+    fresca: { family: 'Fruity floral', mood: 'Spontaneous days · Sunlight · Effortless', t: 't3', ing: [['apple', 'raspberry'], ['orangeblossom', 'jasmine'], ['sandalwood', 'amber']] } }[k];
+  const more = [`../site/img/show-${k}.webp`, `../site/img/${META.t}.webp`, `../assets/${k}.webp`];
+  const all = [...p.gallery, ...more];
+  const sizeRow = `<div class="d-sizes"><button type="button" class="on">${p.size}</button><a href="discovery-set.html">10 ml · set</a></div>`;
+  const ship = 'Complimentary shipping across India, delivered within 7 days. As fragrances cannot be resold once dispatched, all sales are final; if your order arrives damaged, write to us within 48 hours for a replacement.';
+  const acc = [['How to wear', p.wear], ['Ingredients', p.ingredients], ['Shipping & returns', ship], ['The 180-day promise', 'Every Feminista composition is rested for nearly 180 days before it is bottled, so its notes can soften, deepen and settle into balance.']];
+  const fold = (t, b, open) => `<details class="d-fold"${open ? ' open' : ''}><summary>${t}<i></i></summary><div class="d-fold-b">${b}</div></details>`;
 
-  <section class="th-also"><div class="wrap">
-    <h2 class="th-h2">You might also like</h2>
-    <div class="grid3">${ORDER.filter((x) => x !== k).slice(0, 3).map((x) => pcard(x)).join('')}</div>
-  </div></section>`;
+  // the parts every design is built from
+  const fig = (src, i, cls = '') => `<figure class="rv-img ${cls}"><img src="${src}" alt="${i ? '' : p.name + ' by Feminista'}"${i ? ' loading="lazy"' : ''}></figure>`;
+  const gal = (list, cls = '') => `<div class="d-gal ${cls}">${list.map((s, i) => fig(s, i)).join('')}</div>`;
+  const buy = (o = {}) => `<aside class="d-buy ${o.cls || ''}">
+    <p class="d-eye">${p.tag}</p>
+    <h1 class="d-h1">${p.name}<span>${p.size}</span></h1>
+    <p class="d-tagline">${p.tagline}</p>
+    <p class="d-short">${p.short}</p>
+    <p class="d-price">${inr(p.price)}<small>Incl. of all taxes</small></p>
+    ${o.sizes === false ? '' : sizeRow}
+    <div class="d-cta"><button class="d-btn" type="button" id="add">Add to bag</button><button class="d-btn alt" type="button" id="buy">Buy now</button></div>
+    <ul class="d-promise"><li>Complimentary shipping</li><li>Delivered within 7 days</li><li>Rested 180 days</li></ul>
+    ${o.acc === false ? '' : `<div class="d-acc">${acc.map(([t, b], i) => fold(t, `<p>${b}</p>`, !i && o.openFirst)).join('')}</div>`}
+  </aside>`;
+  const notes = () => `<div class="d-notes">${tiers.map((t, i) => `<figure class="rv d${i + 1}"><span class="tile"><img class="a" src="../assets/ing/${META.ing[i][0]}.webp" alt="" loading="lazy"><img class="b" src="../assets/ing/${META.ing[i][1]}.webp" alt="" loading="lazy"></span><figcaption><h3>${t[0]}</h3><p>${p.notes[i].join(', ')}</p></figcaption></figure>`).join('')}</div>`;
+  const desc = (open = true) => `<section class="d-desc"><div class="d-wrap">${fold('Product description', `<p>${p.story[0][1]}</p><p>${p.story[2][1]}</p>${notes()}`, open)}</div></section>`;
+  const story = () => `<section class="d-story"><div class="d-wrap"><p class="d-eye center">The story</p><h2 class="d-h2 center">${p.tagline}</h2><div class="d-cols">${p.story.map(([t, b], i) => `<div class="rv d${i + 1}"><p class="num">0${i + 1}</p><h3>${t}</h3><p>${b}</p></div>`).join('')}</div></div></section>`;
+  const facts = () => `<section class="d-facts"><img src="../site/img/show-${k}.webp" alt="" loading="lazy"><ul class="rv"><li><b>180 days</b><span>of maturation</span></li><li><b>Extrait</b><span>de parfum</span></li><li><b>Composed</b><span>by hand</span></li><li><b>6–8 hours</b><span>on skin</span></li><li><b>IFRA</b><span>compliant</span></li></ul></section>`;
+  const also = () => `<section class="d-also"><div class="d-wrap"><div class="d-also-h"><p class="d-eye">Complete the wardrobe</p><h2 class="d-h2">You may also <em>love</em></h2></div><div class="grid3">${ORDER.filter((x) => x !== k).slice(0, 3).map((x) => pcard(x)).join('')}</div></div></section>`;
+  const tabs = () => `<div class="d-tabs"><button type="button" class="on" data-t="0">Details</button><button type="button" data-t="1">Notes</button><button type="button" data-t="2">Shipping</button></div>
+    <div class="d-tab on"><p><b>${p.short}</b></p><p>${p.story[0][1]}</p><p><b>Rested 180 days.</b> Composed by hand in small batches.</p></div>
+    <div class="d-tab"><dl class="d-dl">${tiers.map((t, i) => `<div><dt>${t[0]}</dt><dd>${p.notes[i].join(', ')}</dd></div>`).join('')}</dl><p>${p.wear}</p></div>
+    <div class="d-tab"><p>${ship}</p><p><b>Ingredients.</b> ${p.ingredients}</p></div>`;
+  const chips = () => `<ul class="d-chips"><li>${META.family}</li><li>Extrait de parfum</li><li>Rested 180 days</li></ul><p class="d-mood">${META.mood}</p>`;
+  const variants = () => `<p class="d-lab">Choose your scent</p><div class="d-vars">${ORDER.map((x) => `<a class="${x === k ? 'on' : ''}" href="${x === 'discovery-set' ? 'discovery-set.html' : `product.html?p=${x}&d=${D}`}"><span class="ph"><img src="${x === 'discovery-set' ? '../site/img/p-set-1.webp' : `../assets/${x}.webp`}" alt=""></span><b>${PRODUCTS[x].name.replace('The ', '')}</b></a>`).join('')}</div>`;
+  const dl = () => `<dl class="d-dl spec"><div><dt>Family</dt><dd>${META.family}</dd></div><div><dt>Concentration</dt><dd>Extrait de parfum</dd></div><div><dt>Size</dt><dd>${p.size}</dd></div><div><dt>Maturation</dt><dd>Nearly 180 days</dd></div><div><dt>Wear</dt><dd>6–8 hours on skin</dd></div></dl>`;
+
+  // the ten designs
+  const R = {
+    // 1 · Two Hiigh: pinned first photo, stacked middle, white card right, tabs
+    1: () => `<section class="d-top">${fig(p.gallery[0], 0, 'd-main')}${gal(all.slice(1), 'stack')}<aside class="d-buy card"><p class="d-eye">✦ Feminista — ${META.family}<span class="d-stock">In stock</span></p><h1 class="d-h1">${p.name}</h1><p class="d-price">${inr(p.price)}</p><p class="d-lab">Select size<a href="art-of-180.html">The 180-day method</a></p>${sizeRow}<div class="d-cta"><button class="d-btn ghost" type="button" id="add">Add to bag</button><button class="d-btn" type="button" id="buy">Buy now</button></div>${tabs()}</aside></section>${desc()}${also()}`,
+    // 2 · Sarkar: close grid, chips, variants, offer; description with notes; facts; reviews
+    2: () => `<section class="d-top">${gal(all.slice(0, 5), 'grid')}<aside class="d-buy"><p class="d-eye">${p.tag}</p><h1 class="d-h1">${p.name}<span>${p.size}</span></h1>${chips()}<p class="d-short">${p.short}</p><p class="d-price">${inr(p.price)}<small>Incl. of all taxes</small></p>${variants()}<div class="d-cta"><button class="d-btn" type="button" id="add">Add to bag</button><button class="d-btn alt" type="button" id="buy">Buy now</button></div><p class="d-lab">Offers</p><div class="d-gift"><div><i>Gift included</i><h3>A mini surprise for you</h3><p>A 2 ml vial of another Feminista scent with every full bottle.</p></div><span class="pic"><img src="../site/img/p-set-2.webp" alt="" loading="lazy"></span></div></aside></section>${desc()}${facts()}<section class="d-wrap d-accs">${acc.map(([t, b]) => fold(t, `<p>${b}</p>`)).join('')}</section>${also()}`,
+    // 3 · Rayve: screen-tall photographs down the left, the panel beside them
+    3: () => `<section class="d-top">${gal(all.slice(0, 5), 'tall')}${buy({ openFirst: true })}</section>${desc()}${also()}`,
+    // 4 · Editorial: one pinned photograph, a reading column; then a band of three and the notes
+    4: () => `<section class="d-top">${fig(p.gallery[0], 0, 'd-main')}<div class="d-read"><p class="d-eye">${p.tag}</p><h1 class="d-h1">${p.name}</h1><p class="d-tagline">${p.tagline}</p><p class="d-lede">${p.story[0][1]}</p>${dl()}<div class="d-buy inline"><p class="d-price">${inr(p.price)}<small>${p.size} · Incl. of all taxes</small></p><div class="d-cta"><button class="d-btn" type="button" id="add">Add to bag</button><button class="d-btn alt" type="button" id="buy">Buy now</button></div></div></div></section>${gal(all.slice(1, 4), 'band')}${desc()}${story()}${also()}`,
+    // 5 · Noir: the house wall's black, gold rules, the bottle lit
+    5: () => `<section class="d-top">${gal(all.slice(0, 4), 'grid')}${buy({ cls: 'dark' })}</section>${desc()}${facts()}${also()}`,
+    // 6 · Gallery: the name as a headline, one photograph centred, a sticky bar to buy, a carousel
+    6: () => `<header class="d-hero"><p class="d-eye">${p.tag}</p><h1 class="d-h1 giant">${p.name}</h1><p class="d-tagline">${p.tagline}</p></header>${fig(p.gallery[0], 0, 'd-main')}<div class="d-bar"><span><b>${p.name}</b> · ${p.size} · ${inr(p.price)}</span><span class="d-cta"><button class="d-btn" type="button" id="add">Add to bag</button><button class="d-btn alt" type="button" id="buy">Buy now</button></span></div>${gal(all.slice(1), 'carousel')}${desc()}${story()}${also()}`,
+    // 7 · Minimal: a small fixed photograph, one narrow column of facts, nothing boxed
+    7: () => `<section class="d-top">${fig(p.gallery[0], 0, 'd-main')}<div class="d-read narrow"><p class="d-eye">${p.tag}</p><h1 class="d-h1">${p.name}</h1><p class="d-short">${p.short}</p>${dl()}<div class="d-buy inline"><p class="d-price">${inr(p.price)}</p>${sizeRow}<div class="d-cta"><button class="d-btn" type="button" id="add">Add to bag</button><button class="d-btn alt" type="button" id="buy">Buy now</button></div></div><div class="d-acc">${acc.map(([t, b]) => fold(t, `<p>${b}</p>`)).join('')}</div></div></section>${gal(all.slice(1, 5), 'quiet')}${desc()}${also()}`,
+    // 8 · Magazine: a collage, a pull quote, the notes numbered
+    8: () => `<section class="d-top"><div class="d-collage">${fig(p.gallery[0], 0, 'one')}${fig(all[4], 1, 'two')}${fig(p.gallery[2], 2, 'three')}</div><div class="d-read"><p class="d-eye">${p.tag} · ${META.family}</p><h1 class="d-h1">${p.name}</h1><blockquote class="d-quote">“${p.tagline}”</blockquote><p class="d-lede">${p.short}</p><ol class="d-num">${tiers.map((t, i) => `<li><span>0${i + 1}</span><b>${t[0]}</b><em>${p.notes[i].join(', ')}</em></li>`).join('')}</ol><div class="d-buy inline"><p class="d-price">${inr(p.price)}<small>${p.size}</small></p><div class="d-cta"><button class="d-btn" type="button" id="add">Add to bag</button><button class="d-btn alt" type="button" id="buy">Buy now</button></div></div></div></section>${desc()}${gal(all.slice(1, 4), 'band')}${story()}${also()}`,
+    // 9 · Atelier: a cream sheet, a boxed table of facts, the photographs below in a grid
+    9: () => `<section class="d-top sheet"><div class="d-read"><p class="d-eye">Feminista · Extrait de parfum · N° 0${ORDER.indexOf(k) + 1}</p><h1 class="d-h1">${p.name}</h1><p class="d-tagline">${p.tagline}</p><table class="d-table"><tr><th>Family</th><td>${META.family}</td><th>Size</th><td>${p.size}</td></tr><tr><th>Top</th><td colspan="3">${p.notes[0].join(', ')}</td></tr><tr><th>Heart</th><td colspan="3">${p.notes[1].join(', ')}</td></tr><tr><th>Base</th><td colspan="3">${p.notes[2].join(', ')}</td></tr><tr><th>Rested</th><td>180 days</td><th>Wear</th><td>6–8 hours</td></tr></table><div class="d-buy inline"><p class="d-price">${inr(p.price)}<small>Incl. of all taxes</small></p><div class="d-cta"><button class="d-btn" type="button" id="add">Add to bag</button><button class="d-btn alt" type="button" id="buy">Buy now</button></div></div></div>${fig(p.gallery[0], 0, 'd-main')}</section>${gal(all.slice(1), 'grid3')}${desc()}${also()}`,
+    // 10 · Cinematic: a full-width picture with the name on it, a sticky buy bar, then the story and the grid
+    10: () => `<header class="d-cover"><img src="../site/img/show-${k}.webp" alt=""><div class="d-wrap"><p class="d-eye">${p.tag}</p><h1 class="d-h1 giant">${p.name}</h1><p class="d-tagline">${p.tagline}</p></div></header><div class="d-bar"><span><b>${p.name}</b> · ${p.size} · ${inr(p.price)}</span><span class="d-cta"><button class="d-btn" type="button" id="add">Add to bag</button><button class="d-btn alt" type="button" id="buy">Buy now</button></span></div>${story()}${desc()}${gal(p.gallery, 'grid')}${facts()}${also()}`,
+  };
+  main.innerHTML = R[D]();
   watchReveals();
-  $$('.th-tabs button').forEach((b) => b.addEventListener('click', () => { $$('.th-tabs button').forEach((x) => x.classList.toggle('on', x === b)); $$('.th-tab').forEach((t, i) => t.classList.toggle('on', i === +b.dataset.t)); }));
+  $$('.d-tabs button').forEach((b) => b.addEventListener('click', () => { $$('.d-tabs button').forEach((x) => x.classList.toggle('on', x === b)); $$('.d-tab').forEach((t, i) => t.classList.toggle('on', i === +b.dataset.t)); }));
   $('#add').onclick = () => addToBag(k, 1);
   $('#buy').onclick = () => { addToBag(k, 1); $('#open-bag').click(); };
-  $('.th-wish').onclick = (e) => e.currentTarget.classList.toggle('on');
 })();
 </script>
 </body>
