@@ -234,7 +234,7 @@ footer { padding: clamp(50px, 6vw, 90px) var(--edge) 34px; }
 /* the wall */
 .fw { position: relative; background: #060505; overflow: hidden; }
 .fw .pwall { --hh: 0px; --ease-o: cubic-bezier(.19, 1, .22, 1); height: 100vh; height: 100svh; min-height: 560px; padding: 0; }   /* the wall fills the whole screen; the picture covers it, centred */
-.fw .pwall a { color: inherit; } .fw .pw-frame { position: absolute; left: 50%; top: 50%; width: max(100%, calc(max(100svh, 560px) * 1.7919)); transform: translate(-50%, -50%); } .fw .pw-hint { bottom: clamp(14px, 2.2vh, 28px); }
+.fw .pwall a { color: inherit; } .fw .pw-frame { position: absolute; left: 50%; top: 50%; width: min(max(100%, calc(max(100svh, 560px) * 1.7919)), 117%); transform: translate(-50%, -50%); -webkit-mask-image: linear-gradient(transparent, #000 7%, #000 93%, transparent); mask-image: linear-gradient(transparent, #000 7%, #000 93%, transparent); }   /* never wider than keeps all three niches on screen; on squarer screens the picture fades softly into the black above and below */ .fw .pw-hint { bottom: clamp(14px, 2.2vh, 28px); }
 @media (max-width: 760px) { .fw .pwall { height: auto; min-height: 0; aspect-ratio: 1679 / 937; } .fw .pw-frame { left: 0; top: 0; width: 100%; transform: none; } .fw .pw-hint { display: none; } }
 /* one niche, full page */
 body.nx-open { overflow: hidden; }
