@@ -12,7 +12,7 @@
 <link rel="stylesheet" href="luxe-fine.css?v=1">
 <link rel="stylesheet" href="luxe-motion.css?v=1">
 <link rel="stylesheet" href="luxe-calm.css?v=3">
-<link rel="stylesheet" href="luxe-pdp.css?v=10">
+<link rel="stylesheet" href="luxe-pdp.css?v=11">
 <noscript><style>body{opacity:1}</style></noscript>
 </head>
 <body data-page="product">
@@ -26,7 +26,7 @@
   if (qs.get('p') === 'discovery-set') { location.replace('discovery-set.html'); return; }
   const k = PRODUCTS[qs.get('p')] ? qs.get('p') : 'locken';
   const p = PRODUCTS[k];
-  const D = Math.min(10, Math.max(1, +qs.get('d') || 1));   // which of the ten designs
+  const D = Math.min(20, Math.max(1, +qs.get('d') || 1));   // which of the ten designs
   document.title = `${p.name} · ${p.tag} · Feminista`;
   const main = $('#pdp'); main.dataset.d = D;
   const tiers = [['Top notes', 'The opening'], ['Heart notes', 'The heart'], ['Base notes', 'The trail']];
@@ -68,6 +68,8 @@
   const dl = () => `<dl class="d-dl spec"><div><dt>Family</dt><dd>${META.family}</dd></div><div><dt>Concentration</dt><dd>Extrait de parfum</dd></div><div><dt>Size</dt><dd>${p.size}</dd></div><div><dt>Maturation</dt><dd>Nearly 180 days</dd></div><div><dt>Wear</dt><dd>6–8 hours on skin</dd></div></dl>`;
 
   // the ten designs
+  const TINT = { locken: '#E3B860', vers: '#F0915A', fresca: '#E58A92' }[k];
+  const SPRAY = { vers: 0, locken: 1, fresca: 2 }[k];
   const R = {
     // 1 · Two Hiigh: pinned first photo, stacked middle, white card right, tabs
     1: () => `<section class="d-top">${fig(p.gallery[0], 0, 'd-main')}${gal(all.slice(1), 'stack')}<aside class="d-buy card"><p class="d-eye">✦ Feminista — ${META.family}<span class="d-stock">In stock</span></p><h1 class="d-h1">${p.name}</h1><p class="d-price">${inr(p.price)}</p><p class="d-lab">Select size<a href="art-of-180.html">The 180-day method</a></p>${sizeRow}<div class="d-cta"><button class="d-btn ghost" type="button" id="add">Add to bag</button><button class="d-btn" type="button" id="buy">Buy now</button></div>${tabs()}</aside></section>${desc()}${also()}`,
@@ -89,10 +91,33 @@
     9: () => `<section class="d-top sheet"><div class="d-read"><p class="d-eye">Feminista · Extrait de parfum · N° 0${ORDER.indexOf(k) + 1}</p><h1 class="d-h1">${p.name}</h1><p class="d-tagline">${p.tagline}</p><table class="d-table"><tr><th>Family</th><td>${META.family}</td><th>Size</th><td>${p.size}</td></tr><tr><th>Top</th><td colspan="3">${p.notes[0].join(', ')}</td></tr><tr><th>Heart</th><td colspan="3">${p.notes[1].join(', ')}</td></tr><tr><th>Base</th><td colspan="3">${p.notes[2].join(', ')}</td></tr><tr><th>Rested</th><td>180 days</td><th>Wear</th><td>6–8 hours</td></tr></table><div class="d-buy inline"><p class="d-price">${inr(p.price)}<small>Incl. of all taxes</small></p><div class="d-cta"><button class="d-btn" type="button" id="add">Add to bag</button><button class="d-btn alt" type="button" id="buy">Buy now</button></div></div></div>${fig(p.gallery[0], 0, 'd-main')}</section>${gal(all.slice(1), 'grid3')}${desc()}${also()}`,
     // 10 · Cinematic: a full-width picture with the name on it, a sticky buy bar, then the story and the grid
     10: () => `<header class="d-cover"><img src="../site/img/show-${k}.webp" alt=""><div class="d-wrap"><p class="d-eye">${p.tag}</p><h1 class="d-h1 giant">${p.name}</h1><p class="d-tagline">${p.tagline}</p></div></header><div class="d-bar"><span><b>${p.name}</b> · ${p.size} · ${inr(p.price)}</span><span class="d-cta"><button class="d-btn" type="button" id="add">Add to bag</button><button class="d-btn alt" type="button" id="buy">Buy now</button></span></div>${story()}${desc()}${gal(p.gallery, 'grid')}${facts()}${also()}`,
+    // 11 · Split: the photographs scroll down the left half, the words stay centred on the right
+    11: () => `<section class="d-top">${gal(all.slice(0, 5), 'half')}<div class="d-centre"><p class="d-eye">${p.tag}</p><h1 class="d-h1 giant">${p.name}</h1><p class="d-tagline">${p.tagline}</p><p class="d-short">${p.short}</p><div class="d-buy inline"><p class="d-price">${inr(p.price)}<small>${p.size} · Incl. of all taxes</small></p><div class="d-cta"><button class="d-btn" type="button" id="add">Add to bag</button><button class="d-btn alt" type="button" id="buy">Buy now</button></div></div></div></section>${desc()}${also()}`,
+    // 12 · Live: the bottle itself, in three dimensions, that sprays when touched; the words beside it
+    12: () => `<section class="d-top"><div class="d-stage"><iframe src="fusion.html?embed&spray&p=${SPRAY}&v=70" title="${p.name}: touch to spray" loading="lazy"></iframe><p class="d-hint">Touch the bottle to spray</p></div>${buy({ openFirst: true })}</section>${gal(all.slice(0, 4), 'band4')}${desc()}${also()}`,
+    // 13 · Filmstrip: a wide strip of photographs you slide, the words beneath in two columns
+    13: () => `${gal(all, 'strip')}<section class="d-wrap d-two"><div><p class="d-eye">${p.tag}</p><h1 class="d-h1">${p.name}</h1><p class="d-tagline">${p.tagline}</p><p class="d-lede">${p.story[0][1]}</p></div><div class="d-buy inline"><p class="d-price">${inr(p.price)}<small>${p.size}</small></p>${sizeRow}<div class="d-cta"><button class="d-btn" type="button" id="add">Add to bag</button><button class="d-btn alt" type="button" id="buy">Buy now</button></div><ul class="d-promise"><li>Complimentary shipping</li><li>Delivered within 7 days</li><li>Rested 180 days</li></ul></div></section>${desc()}${also()}`,
+    // 14 · Mosaic: photographs of different sizes with the words as one of the tiles
+    14: () => `<section class="d-mosaic">${fig(p.gallery[0], 0, 'm1')}${fig(all[4], 1, 'm2')}<div class="d-tile m3"><p class="d-eye">${p.tag}</p><h1 class="d-h1">${p.name}</h1><p class="d-tagline">${p.tagline}</p><p class="d-price">${inr(p.price)}<small>${p.size}</small></p><div class="d-cta"><button class="d-btn" type="button" id="add">Add to bag</button><button class="d-btn alt" type="button" id="buy">Buy now</button></div></div>${fig(p.gallery[1], 2, 'm4')}${fig(p.gallery[2], 3, 'm5')}<div class="d-tile m6 quiet"><p class="d-eye">The notes</p>${tiers.map((t, i) => `<p class="d-nline"><b>${t[0]}</b>${p.notes[i].slice(0, 4).join(', ')}</p>`).join('')}</div>${fig(all[5], 4, 'm7')}</section>${desc()}${also()}`,
+    // 15 · Typographic: the name as large as the page, one photograph beside it, the notes set big
+    15: () => `<header class="d-type"><h1 class="d-h1 huge">${p.name}</h1><p class="d-eye">${p.tag} · ${META.family} · Extrait de parfum</p></header><section class="d-top">${fig(p.gallery[0], 0, 'd-main')}<div class="d-read"><p class="d-tagline big">${p.tagline}</p><p class="d-lede">${p.short}</p><ol class="d-bignotes">${tiers.map((t, i) => `<li><span>${t[0]}</span>${p.notes[i].join(', ')}</li>`).join('')}</ol><div class="d-buy inline"><p class="d-price">${inr(p.price)}<small>${p.size}</small></p><div class="d-cta"><button class="d-btn" type="button" id="add">Add to bag</button><button class="d-btn alt" type="button" id="buy">Buy now</button></div></div></div></section>${gal(all.slice(1, 5), 'band4')}${desc()}${also()}`,
+    // 16 · Boxed: one framed card in the middle of a grey page; the photograph on its left, the facts on its right
+    16: () => `<section class="d-box"><div class="d-boxin">${fig(p.gallery[0], 0, 'd-main')}<div class="d-read"><p class="d-eye">${p.tag}</p><h1 class="d-h1">${p.name}</h1><p class="d-tagline">${p.tagline}</p><p class="d-short">${p.short}</p>${dl()}<div class="d-buy inline"><p class="d-price">${inr(p.price)}<small>Incl. of all taxes</small></p><div class="d-cta"><button class="d-btn" type="button" id="add">Add to bag</button><button class="d-btn alt" type="button" id="buy">Buy now</button></div></div></div></div><div class="d-boxin thumbs">${all.slice(1, 5).map((x, i) => fig(x, i + 1)).join('')}</div></section>${desc()}${also()}`,
+    // 17 · Chapters: the picture on the left changes as the story scrolls past on the right
+    17: () => `<section class="d-top"><div class="d-swap">${[p.gallery[0], p.gallery[1], all[4], p.gallery[3]].map((x, i) => `<img src="${x}" alt="" class="${i ? '' : 'on'}"${i ? ' loading="lazy"' : ''}>`).join('')}</div><div class="d-chapters"><div class="d-ch" data-i="0"><p class="d-eye">${p.tag}</p><h1 class="d-h1">${p.name}</h1><p class="d-tagline">${p.tagline}</p><div class="d-buy inline"><p class="d-price">${inr(p.price)}<small>${p.size}</small></p><div class="d-cta"><button class="d-btn" type="button" id="add">Add to bag</button><button class="d-btn alt" type="button" id="buy">Buy now</button></div></div></div>${p.story.map(([t, b], i) => `<div class="d-ch" data-i="${i + 1}"><p class="d-eye">0${i + 1}</p><h2 class="d-h2">${t}</h2><p class="d-lede">${b}</p></div>`).join('')}</div></section>${desc()}${also()}`,
+    // 18 · Classic: small thumbnails, one large photograph you choose, the facts beside it
+    18: () => `<section class="d-top"><div class="d-thumbs">${all.map((x, i) => `<button type="button" class="${i ? '' : 'on'}" data-i="${i}"><img src="${x}" alt="" loading="lazy"></button>`).join('')}</div><figure class="d-main d-view"><img src="${p.gallery[0]}" alt="${p.name} by Feminista"></figure>${buy({ openFirst: true })}</section>${desc()}${also()}`,
+    // 19 · Cover card: a full-screen photograph with the buy card floating on it; the story in alternating rows
+    19: () => `<header class="d-cover tall"><img src="${p.gallery[0]}" alt=""><aside class="d-buy float"><p class="d-eye">${p.tag}</p><h1 class="d-h1">${p.name}</h1><p class="d-tagline">${p.tagline}</p><p class="d-price">${inr(p.price)}<small>${p.size}</small></p><div class="d-cta"><button class="d-btn" type="button" id="add">Add to bag</button><button class="d-btn alt" type="button" id="buy">Buy now</button></div></aside></header><section class="d-rows">${p.story.map(([t, b], i) => `<div class="d-row">${fig([p.gallery[1], all[4], p.gallery[3]][i], i + 1)}<div><p class="d-eye">0${i + 1}</p><h2 class="d-h2">${t}</h2><p class="d-lede">${b}</p></div></div>`).join('')}</section>${desc()}${also()}`,
+    // 20 · Tinted: the page washed in the scent's own colour, the bottle alone on it, white type
+    20: () => `<header class="d-tint" style="--tint:${TINT}"><div class="d-tintin"><div><p class="d-eye">${p.tag} · ${META.family}</p><h1 class="d-h1 giant">${p.name}</h1><p class="d-tagline">${p.tagline}</p><p class="d-short">${p.short}</p><div class="d-buy inline"><p class="d-price">${inr(p.price)}<small>${p.size}</small></p><div class="d-cta"><button class="d-btn" type="button" id="add">Add to bag</button><button class="d-btn alt" type="button" id="buy">Buy now</button></div></div></div><img class="d-cut" src="../assets/${k}-cut.webp" alt=""></div></header>${gal(all.slice(0, 6), 'carousel')}${desc()}${also()}`,
   };
   main.innerHTML = R[D]();
   watchReveals();
   $$('.d-tabs button').forEach((b) => b.addEventListener('click', () => { $$('.d-tabs button').forEach((x) => x.classList.toggle('on', x === b)); $$('.d-tab').forEach((t, i) => t.classList.toggle('on', i === +b.dataset.t)); }));
+  // 17: the left picture follows the chapter in view; 18: a thumbnail chooses the large photograph
+  if (D === 17) { const imgs = $$('.d-swap img'); const io = new IntersectionObserver((es) => es.forEach((e) => { if (e.isIntersecting) imgs.forEach((im, n) => im.classList.toggle('on', n === +e.target.dataset.i)); }), { rootMargin: '-45% 0px -45% 0px' }); $$('.d-ch').forEach((c) => io.observe(c)); }
+  if (D === 18) $$('.d-thumbs button').forEach((b) => b.onclick = () => { $$('.d-thumbs button').forEach((x) => x.classList.toggle('on', x === b)); $('.d-view img').src = all[+b.dataset.i]; });
   $('#add').onclick = () => addToBag(k, 1);
   $('#buy').onclick = () => { addToBag(k, 1); $('#open-bag').click(); };
 })();
