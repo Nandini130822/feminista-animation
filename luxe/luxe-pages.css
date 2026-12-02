@@ -10,7 +10,7 @@
 .pdp-gal { display: grid; background: #fff; }
 .pdp-gal figure { position: relative; height: calc(100svh - var(--hh)); min-height: 520px; overflow: hidden; background: #fff; }
 .pdp-gal img { width: 100%; height: 100%; object-fit: cover; }
-.pdp-no { position: absolute; left: 24px; bottom: 22px; z-index: 1; font: 500 10px/1 var(--sans); letter-spacing: .3em; color: var(--noir-60); pointer-events: none; }
+.pdp-no { position: absolute; left: 24px; bottom: 22px; z-index: 1; font: 500 10px/1 var(--sans); letter-spacing: .3em; color: #fff; mix-blend-mode: difference; opacity: .7; pointer-events: none; }   /* readable on a pale or a dark photograph alike */
 .pdp-buy { position: sticky; top: var(--hh); padding: clamp(26px, 3.5vw, 48px) var(--edge) clamp(60px, 6vw, 90px) clamp(36px, 5vw, 80px); }
 .pdp-buy .crumbs { padding: 0 0 24px; }
 .pdp-buy .h1 { margin: 14px 0 6px; }
