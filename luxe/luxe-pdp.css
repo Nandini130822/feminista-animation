@@ -1,6 +1,6 @@
 /* the product page, built like Sarkar's: white ground, a bold grotesk in capitals, a close-set photo grid beside a sticky buy panel, then a campaign picture, the description with its notes, five facts over a dark picture, three stills, accordions and customer reviews */
 .sk { --sk: 'Archivo', 'Helvetica Neue', Arial, sans-serif; font-family: var(--sk); color: #111; background: #fff; }
-.sk h1, .sk h2, .sk h3, .sk p, .sk ul, .sk figure { margin: 0; } .sk ul { padding: 0; list-style: none; } .sk img { display: block; }
+:where(.sk) :where(h1, h2, h3, p, ul, figure) { margin: 0; } :where(.sk) ul { padding: 0; list-style: none; } .sk img { display: block; }   /* a reset with no weight, so each part's own spacing wins */
 .sk-top { display: grid; grid-template-columns: 55fr 45fr; gap: 0 clamp(40px, 5.5vw, 80px); padding: 10px 10px 40px; align-items: start; }
 .sk-gal { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; } .sk-gal figure { aspect-ratio: 1; overflow: hidden; background: #f2f2f2; } .sk-gal .big { grid-column: 1 / -1; aspect-ratio: 781 / 730; }
 .sk-gal img { width: 100%; height: 100%; object-fit: cover; }
@@ -8,8 +8,8 @@
 .sk-top { gap: 0 clamp(56px, 7vw, 120px); }
 .sk-buy { position: sticky; top: calc(var(--hh) + 20px); max-width: 500px; padding: 14px 16px 0 0; }
 .sk-h1 { font: 700 34px/1 var(--sk); letter-spacing: .02em; text-transform: uppercase; } .sk-h1 span { display: inline-block; margin-left: 10px; font: 500 11px/1 var(--sk); letter-spacing: .16em; color: #9a9a9a; vertical-align: middle; }
-.sk-chips { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 22px; } .sk-chips li { padding: 7px 12px; border: 1px solid #e2e2e2; border-radius: 999px; font: 500 9px/1 var(--sk); letter-spacing: .16em; text-transform: uppercase; color: #444; }
-.sk-mood { margin-top: 30px; font: 500 9px/1.6 var(--sk); letter-spacing: .2em; text-transform: uppercase; color: #a0a0a0; } .sk-line { margin-top: 10px; font-size: 15.5px; line-height: 1.6; color: #1c1c1c; max-width: 36ch; }
+.sk-chips { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 24px; } .sk-chips li { padding: 7px 12px; border: 1px solid #e2e2e2; border-radius: 999px; font: 500 9px/1 var(--sk); letter-spacing: .16em; text-transform: uppercase; color: #444; }
+.sk-mood { margin-top: 34px; font: 500 9px/1.6 var(--sk); letter-spacing: .2em; text-transform: uppercase; color: #a0a0a0; } .sk-line { margin-top: 10px; font-size: 15.5px; line-height: 1.6; color: #1c1c1c; max-width: 36ch; }
 .sk-price { display: flex; align-items: baseline; gap: 14px; margin-top: 34px; padding-top: 28px; border-top: 1px solid #ebebeb; font: 400 28px/1 var(--sk); } .sk-price s { font-size: 16px; color: #aaa; } .sk-price small { font-size: 11px; color: #9a9a9a; }
 .sk-emi { display: flex; align-items: center; gap: 10px; margin-top: 16px; padding: 0; border: 0; font-size: 12px; line-height: 1.4; color: #666; } .sk-emi b { padding: 3px 6px; background: #111; color: #fff; font-size: 7.5px; letter-spacing: .14em; border-radius: 2px; } .sk-emi i { margin-left: 6px; font-style: normal; color: #111; }
 .sk-lab { margin: 40px 0 14px; font: 500 9px/1 var(--sk); letter-spacing: .2em; text-transform: uppercase; color: #a0a0a0; }
