@@ -8,7 +8,7 @@
 <meta name="theme-color" content="#FBF8F6">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,500;1,400&family=Raleway:wght@400;500;600&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="luxe.css?v=4"><link rel="stylesheet" href="luxe-pages.css?v=4"><link rel="stylesheet" href="luxe-edit.css?v=6">
+<link rel="stylesheet" href="luxe.css?v=4"><link rel="stylesheet" href="luxe-pages.css?v=5"><link rel="stylesheet" href="luxe-edit.css?v=7">
 <link rel="stylesheet" href="luxe-fine.css?v=1">
 <link rel="stylesheet" href="luxe-motion.css?v=1">
 <link rel="stylesheet" href="luxe-calm.css?v=3">
@@ -33,10 +33,10 @@
     ['Shipping & returns', 'Complimentary shipping across India, delivered within 7 days. As fragrances cannot be resold once dispatched, all sales are final; if your order arrives damaged, write to us within 48 hours for a replacement.'],
     ['The 180-day promise', 'Every Feminista composition is rested for nearly 180 days before it is bottled, so its notes can soften, deepen and settle into balance.']];
   $('#pdp').innerHTML = `
-  <div class="wrap crumbs"><a href="../house.html">Home</a><span>/</span><a href="fragrances.html">Fragrances</a><span>/</span>${p.name}</div>
-  <section class="wrap pdp">
-    <div class="pdp-gal">${shots.map((s, i) => `<figure class="rv-img ${i === 1 ? 'wide' : ''}"><img src="${s}" alt="${p.name} by Feminista" ${i ? 'loading="lazy"' : ''}></figure>`).join('')}</div>
+  <section class="pdp">
+    <div class="pdp-gal">${shots.map((s, i) => `<figure class="rv-img"><img src="${s}" alt="${p.name} by Feminista" ${i ? 'loading="lazy"' : ''}><span class="pdp-no">0${i + 1} / 0${shots.length}</span></figure>`).join('')}</div>
     <aside class="pdp-buy">
+      <div class="crumbs"><a href="../house.html">Home</a><span>/</span><a href="fragrances.html">Fragrances</a><span>/</span>${p.name}</div>
       <p class="eyebrow">${p.tag}</p>
       <h1 class="h1">${p.name}</h1>
       <p class="pdp-line">${p.tagline}</p>

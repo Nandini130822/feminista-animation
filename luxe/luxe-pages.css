@@ -5,14 +5,14 @@
 .sec-head .h2 { margin-top: 14px; }
 .grid3 { display: grid; grid-template-columns: repeat(3, 1fr); gap: clamp(18px, 2.4vw, 36px); }
 
-/* product: a stacked gallery, the buy panel stays beside it */
-.pdp { display: grid; grid-template-columns: 1.25fr 1fr; gap: clamp(36px, 5vw, 90px); padding: 26px 0 clamp(80px, 9vw, 130px); align-items: start; }
-.pdp-gal { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
-.pdp-gal figure { aspect-ratio: 4 / 5; background: var(--sand-20); }
-.pdp-gal figure:first-child, .pdp-gal .wide { grid-column: 1 / -1; }
-.pdp-gal .wide { aspect-ratio: 16 / 9; }
+/* product: photographs stacked down the left, each a screen tall and full bleed; the buy panel keeps beside them */
+.pdp { display: grid; grid-template-columns: 3fr 2fr; align-items: start; }
+.pdp-gal { display: grid; background: #fff; }
+.pdp-gal figure { position: relative; height: calc(100svh - var(--hh)); min-height: 520px; overflow: hidden; background: #fff; }
 .pdp-gal img { width: 100%; height: 100%; object-fit: cover; }
-.pdp-buy { position: sticky; top: calc(var(--hh) + 30px); }
+.pdp-no { position: absolute; left: 24px; bottom: 22px; z-index: 1; font: 500 10px/1 var(--sans); letter-spacing: .3em; color: var(--noir-60); pointer-events: none; }
+.pdp-buy { position: sticky; top: var(--hh); padding: clamp(26px, 3.5vw, 48px) var(--edge) clamp(60px, 6vw, 90px) clamp(36px, 5vw, 80px); }
+.pdp-buy .crumbs { padding: 0 0 24px; }
 .pdp-buy .h1 { margin: 14px 0 6px; }
 .pdp-line { font: italic 400 21px/1.4 var(--serif); color: var(--wine); }
 .pdp-rate { margin-top: 12px; font-size: 13px; color: var(--noir-60); } .pdp-rate span { color: var(--gold); letter-spacing: .1em; }
@@ -55,13 +55,16 @@
 .also { background: var(--paper); border-top: 1px solid var(--line); }
 
 @media (max-width: 900px) {
-  .pdp { grid-template-columns: 1fr; padding-top: 18px; }
-  .pdp-gal { grid-template-columns: 1fr 1fr; } .pdp-buy { position: static; }
+  .pdp { grid-template-columns: 1fr; }
+  .pdp-gal { grid-auto-flow: column; grid-auto-columns: 100%; overflow-x: auto; scroll-snap-type: x mandatory; overscroll-behavior-x: contain; scrollbar-width: none; }
+  .pdp-gal::-webkit-scrollbar { display: none; }
+  .pdp-gal figure { height: auto; min-height: 0; aspect-ratio: 4 / 5; scroll-snap-align: center; }
+  .pdp-no { left: 18px; bottom: 16px; }
+  .pdp-buy { position: static; padding: 24px var(--edge) 50px; }
   .story-cols, .pyr, .grid3 { grid-template-columns: 1fr; }
   .tiers li { grid-template-columns: 40px 1fr; } .tiers .t-v { grid-column: 2; }
 }
 
-.pdp-gal figure:last-child:nth-child(even) { grid-column: 1 / -1; aspect-ratio: 16 / 10; }
 
 /* the shop: an editorial header, a filter line, a scent guide */
 .shop-hero { position: relative; height: min(62vh, 620px); min-height: 380px; overflow: hidden; color: var(--ivory); display: flex; align-items: flex-end; }
