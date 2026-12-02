@@ -12,8 +12,7 @@
 <link rel="stylesheet" href="luxe-fine.css?v=1">
 <link rel="stylesheet" href="luxe-motion.css?v=1">
 <link rel="stylesheet" href="luxe-calm.css?v=3">
-<link href="https://fonts.googleapis.com/css2?family=Archivo:wght@400;500;600;700;800&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="luxe-pdp.css?v=5">
+<link rel="stylesheet" href="luxe-pdp.css?v=6">
 <noscript><style>body{opacity:1}</style></noscript>
 </head>
 <body data-page="product">
@@ -61,8 +60,9 @@
       ${squares.map((s) => `<figure><img src="${s}" alt="" loading="lazy"></figure>`).join('')}
     </div>
     <aside class="sk-buy">
-      <h1 class="sk-h1">${p.name} <span>(${p.size})</span></h1>
-      <ul class="sk-chips"><li>${p.tag.replace('The ', '')}</li><li>${META.family}</li><li>${k === 'discovery-set' ? 'Set' : 'Extrait'}</li></ul>
+      <p class="sk-eye">${p.tag}</p>
+      <h1 class="sk-h1">${p.name} <span>${p.size}</span></h1>
+      <ul class="sk-chips"><li>${META.family} ${META.accord.toLowerCase()}</li><li>${k === 'discovery-set' ? 'Three scents' : 'Extrait de parfum'}</li><li>Rested 180 days</li></ul>
       <p class="sk-mood">${META.mood}</p>
       <p class="sk-line">${p.short}</p>
       <p class="sk-price">${p.was ? `<s>${inr(p.was)}</s>` : ''}${inr(p.price).replace('₹', '₹ ')} <small>Incl. of all taxes</small></p>
