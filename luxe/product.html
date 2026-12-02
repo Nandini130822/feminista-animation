@@ -13,7 +13,7 @@
 <link rel="stylesheet" href="luxe-motion.css?v=1">
 <link rel="stylesheet" href="luxe-calm.css?v=3">
 <link href="https://fonts.googleapis.com/css2?family=Archivo:wght@400;500;600;700;800&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="luxe-pdp.css?v=2">
+<link rel="stylesheet" href="luxe-pdp.css?v=3">
 <noscript><style>body{opacity:1}</style></noscript>
 </head>
 <body data-page="product">
@@ -68,11 +68,11 @@
       <p class="sk-price">${p.was ? `<s>${inr(p.was)}</s>` : ''}${inr(p.price).replace('₹', '₹ ')} <small>Incl. of all taxes</small></p>
       <p class="sk-emi"><b>EMI</b> Pay in 3 no-cost EMIs of ${inr(Math.round(p.price / 3))} · No extra charge <i>›</i></p>
       <p class="sk-lab">Choose variants</p>
-      <div class="sk-vars">${ORDER.map((x) => `<a class="${x === k ? 'on' : ''}" href="${pl(x)}">${x === 'discovery-set' ? '<span class="new">New</span>' : ''}<span class="ph"><img src="${thumb(x)}" alt=""></span><h3>${PRODUCTS[x].name.replace('The ', '')}</h3><small>(${PRODUCTS[x].size})</small></a>`).join('')}</div>
+      <div class="sk-vars">${ORDER.map((x) => `<a class="${x === k ? 'on' : ''}" href="${pl(x)}">${x === 'discovery-set' ? '<span class="new">New</span>' : ''}<span class="ph"><img src="${thumb(x)}" alt=""></span><h3>${PRODUCTS[x].name.replace('The ', '')}</h3><small>${PRODUCTS[x].size}</small></a>`).join('')}</div>
       <div class="sk-cta"><div class="sk-qty" id="q"><button type="button" data-d="-1" aria-label="One less">−</button><span>1</span><button type="button" data-d="1" aria-label="One more">+</button></div>
         <button class="sk-btn" type="button" id="add">Add to cart</button></div>
       <h2 class="sk-h2s">Offers</h2>
-      <div class="sk-gift"><i>Gift · included</i><div><h3>A mini surprise for you</h3><p>Get a 2 ml vial of another Feminista scent with your order</p><small>✓ Applied at checkout</small></div><img src="../site/img/p-set-2.webp" alt="" loading="lazy"></div>
+      <div class="sk-gift"><i>Gift · included</i><div><h3>A mini surprise for you</h3><p>Get a 2 ml vial of another Feminista scent with your order</p><small>✓ Applied at checkout</small></div><span class="pic"><img src="../site/img/p-set-2.webp" alt="" loading="lazy"></span></div>
     </aside>
   </section>
 
@@ -85,7 +85,7 @@
     </div></details>
   </section>
 
-  <section class="sk-feat"><img src="../assets/niche-${k === 'discovery-set' ? 'locken' : k}.webp" alt="" loading="lazy">
+  <section class="sk-feat"><img src="../site/img/show-${k === 'discovery-set' ? 'locken' : k}.webp" alt="" loading="lazy">
     <ul>${FEAT.map(([ic, b, t]) => `<li>${ICON[ic]}<div><b>${b}</b><span>${t}</span></div></li>`).join('')}</ul>
   </section>
 
