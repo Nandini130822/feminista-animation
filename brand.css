@@ -316,3 +316,5 @@ h1 em, h2 em { font-style: italic; color: var(--wine); }
 /* more scroll for each composition */
 .orbit { height: 1150vh; }
 @media (max-width: 760px) { .orbit { height: 960vh; } }
+/* the wall runs edge to edge: no white mount, no side margins */
+.wall { padding-bottom: 0; } .wall .frame { max-width: none; margin: 0 calc(-1 * var(--edge)); padding: 0; background: none; box-shadow: none; }
