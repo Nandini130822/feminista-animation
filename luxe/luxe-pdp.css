@@ -67,19 +67,8 @@
 [data-d="1"] .pcard .ph { border-radius: 16px; overflow: hidden; }
 /* 2 · Sarkar */
 [data-d="2"] { background: var(--paper); } [data-d="2"] .d-top { display: grid; grid-template-columns: 1.25fr 1fr; gap: 0 clamp(40px, 4.5vw, 72px); padding: 12px clamp(16px, 2.6vw, 52px) 56px 12px; align-items: start; } [data-d="2"] .d-gal.grid { gap: 8px; } [data-d="2"] .d-buy { position: sticky; top: calc(var(--hh) + 20px); padding-top: 18px; } [data-d="2"] .d-vars { margin-top: 0; }
-/* 3 · Rayve: the photographs screen-tall on the left; on the right one narrow column set like a page of a maison's catalogue: gold rules, small capitals, the composition in three lines, an ornament */
-[data-d="3"] .d-top { display: grid; grid-template-columns: 3fr 2fr; align-items: start; } [data-d="3"] .d-gal.tall { background: #fff; }
-[data-d="3"] .d-buy { position: sticky; top: var(--hh); padding: clamp(36px, 5vw, 72px) var(--edge) clamp(60px, 6vw, 90px) clamp(40px, 5.5vw, 96px); } [data-d="3"] .d-buy > * { max-width: 520px; }
-[data-d="3"] .d-eye { font-size: 9px; letter-spacing: .36em; color: var(--noir-60); } [data-d="3"] .d-h1 { margin-top: 18px; font-size: clamp(44px, 4vw, 64px); font-weight: 400; } [data-d="3"] .d-h1 span { display: block; margin: 14px 0 0; color: var(--gold); letter-spacing: .3em; }
-[data-d="3"] .d-tagline { margin-top: 18px; font-size: 22px; } .d-stars { margin-top: 16px; font-size: 11.5px; color: var(--noir-60); letter-spacing: .04em; } .d-stars span { margin-right: 10px; color: var(--gold); letter-spacing: .18em; font-size: 10px; }
-[data-d="3"] .d-short { margin-top: 26px; font-size: 15.5px; line-height: 1.8; }
-.d-comp { display: grid; gap: 0; margin-top: 30px; border-top: 1px solid rgba(226, 183, 149, .55); } .d-comp div { display: grid; grid-template-columns: 76px 1fr; gap: 16px; align-items: baseline; padding: 13px 0; border-bottom: 1px solid rgba(226, 183, 149, .3); } .d-comp dt { font: 600 8px/1.6 var(--sans); letter-spacing: .3em; text-transform: uppercase; color: var(--gold); } .d-comp dd { font: 400 14.5px/1.5 var(--serif); color: var(--noir-80); }
-[data-d="3"] .d-price { margin-top: 32px; font-size: 34px; letter-spacing: .01em; } [data-d="3"] .d-price small { font: 600 8.5px/1 var(--sans); letter-spacing: .24em; text-transform: uppercase; }
-[data-d="3"] .d-sizes { margin-top: 22px; gap: 10px; } [data-d="3"] .d-sizes button, [data-d="3"] .d-sizes a { height: 42px; padding: 0 20px; font-size: 8.5px; letter-spacing: .24em; border-color: var(--line-2); } [data-d="3"] .d-sizes .on { background: transparent; color: var(--noir); border-color: var(--noir); box-shadow: inset 0 0 0 1px var(--noir); }
-[data-d="3"] .d-cta { margin-top: 26px; gap: 12px; } [data-d="3"] .d-btn { height: 56px; font-size: 9.5px; letter-spacing: .3em; } [data-d="3"] .d-btn.alt { border-color: var(--line-2); } [data-d="3"] .d-btn.alt:hover { border-color: var(--noir); }
-[data-d="3"] .d-promise { margin-top: 22px; gap: 8px 22px; font-size: 11.5px; letter-spacing: .02em; }
-.d-orn { margin: 34px 0 0; text-align: center; font-size: 10px; color: var(--gold); letter-spacing: .5em; } .d-orn::before, .d-orn::after { content: ''; display: inline-block; width: 60px; height: 1px; margin: 0 14px; vertical-align: middle; background: rgba(226, 183, 149, .6); }
-[data-d="3"] .d-acc { margin-top: 26px; border-top: 0; } [data-d="3"] .d-acc .d-fold { border-bottom: 1px solid rgba(9, 9, 9, .1); } [data-d="3"] .d-fold summary { padding: 18px 0; font-size: 9px; letter-spacing: .3em; color: var(--noir-80); } [data-d="3"] .d-fold-b p { font-size: 14px; }
+/* 3 · Rayve */
+[data-d="3"] .d-top { display: grid; grid-template-columns: 3fr 2fr; align-items: start; } [data-d="3"] .d-gal.tall { background: #fff; } [data-d="3"] .d-buy { position: sticky; top: var(--hh); padding: clamp(28px, 4vw, 56px) var(--edge) clamp(60px, 6vw, 90px) clamp(36px, 5vw, 80px); }
 /* 4 · Editorial */
 [data-d="4"] .d-top { display: grid; grid-template-columns: 1fr 1fr; align-items: start; } [data-d="4"] .d-main { position: sticky; top: var(--hh); height: calc(100svh - var(--hh)); } [data-d="4"] .d-read { padding: clamp(40px, 6vw, 90px) var(--edge) clamp(60px, 7vw, 100px) clamp(40px, 6vw, 90px); max-width: 620px; }
 /* 5 · Noir */
@@ -147,7 +136,7 @@
   [data-d="1"] .d-top { grid-template-columns: 1fr 1fr; } [data-d="1"] .d-buy.card { grid-column: 1 / -1; position: static; }
   [data-d] .d-top:not(.sheet) { grid-template-columns: 1fr !important; gap: 24px; } [data-d="9"] .d-top.sheet { grid-template-columns: 1fr; }
   .d-main, .d-buy, .d-collage { position: static !important; } [data-d="4"] .d-main { height: auto; aspect-ratio: 4 / 5; } [data-d="7"] .d-main { margin: 0; }
-  [data-d="3"] .d-gal.tall { grid-auto-flow: column; grid-auto-columns: 100%; overflow-x: auto; scroll-snap-type: x mandatory; } [data-d="3"] .d-gal.tall figure { height: auto; min-height: 0; aspect-ratio: 4 / 5; scroll-snap-align: center; } [data-d="3"] .d-buy { padding: 28px var(--edge) 50px; } [data-d="3"] .d-buy > * { max-width: none; } [data-d="3"] .d-h1 { font-size: 40px; }
+  [data-d="3"] .d-gal.tall { grid-auto-flow: column; grid-auto-columns: 100%; overflow-x: auto; scroll-snap-type: x mandatory; } [data-d="3"] .d-gal.tall figure { height: auto; min-height: 0; aspect-ratio: 4 / 5; scroll-snap-align: center; } [data-d="3"] .d-buy { padding: 24px var(--edge) 50px; }
   [data-d="1"] .d-gal.stack { grid-auto-flow: column; grid-auto-columns: 78%; overflow-x: auto; scroll-snap-type: x mandatory; } [data-d="1"] .d-main { aspect-ratio: 4 / 5; }
   [data-d="4"] .d-read, [data-d="8"] .d-read { padding: 24px var(--edge) 40px; }
   .d-notes, .d-cols, .d-gal.band, .d-gal.grid3 { grid-template-columns: 1fr; } .d-gal.quiet { grid-template-columns: 1fr 1fr; } .d-gal.carousel { grid-auto-columns: 70%; }

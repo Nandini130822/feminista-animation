@@ -12,7 +12,7 @@
 <link rel="stylesheet" href="luxe-fine.css?v=1">
 <link rel="stylesheet" href="luxe-motion.css?v=1">
 <link rel="stylesheet" href="luxe-calm.css?v=3">
-<link rel="stylesheet" href="luxe-pdp.css?v=12">
+<link rel="stylesheet" href="luxe-pdp.css?v=11">
 <noscript><style>body{opacity:1}</style></noscript>
 </head>
 <body data-page="product">
@@ -43,18 +43,15 @@
   // the parts every design is built from
   const fig = (src, i, cls = '') => `<figure class="rv-img ${cls}"><img src="${src}" alt="${i ? '' : p.name + ' by Feminista'}"${i ? ' loading="lazy"' : ''}></figure>`;
   const gal = (list, cls = '') => `<div class="d-gal ${cls}">${list.map((s, i) => fig(s, i)).join('')}</div>`;
-  const buy = (o = {}) => `<aside class="d-buy ${o.cls || ''}${o.lux ? ' lux' : ''}">
-    <p class="d-eye">${o.lux ? `N° 0${ORDER.indexOf(k) + 1} · ` : ''}${p.tag}${o.lux ? ' · Extrait de parfum' : ''}</p>
+  const buy = (o = {}) => `<aside class="d-buy ${o.cls || ''}">
+    <p class="d-eye">${p.tag}</p>
     <h1 class="d-h1">${p.name}<span>${p.size}</span></h1>
     <p class="d-tagline">${p.tagline}</p>
-    ${o.lux ? `<p class="d-stars"><span>★★★★★</span>${p.rating} · ${p.reviews} reviews</p>` : ''}
     <p class="d-short">${p.short}</p>
-    ${o.lux ? `<dl class="d-comp">${tiers.map((t, i) => `<div><dt>${t[0].replace(' notes', '')}</dt><dd>${p.notes[i].slice(0, 4).join(', ')}</dd></div>`).join('')}</dl>` : ''}
     <p class="d-price">${inr(p.price)}<small>Incl. of all taxes</small></p>
     ${o.sizes === false ? '' : sizeRow}
     <div class="d-cta"><button class="d-btn" type="button" id="add">Add to bag</button><button class="d-btn alt" type="button" id="buy">Buy now</button></div>
-    <ul class="d-promise"><li>Complimentary shipping</li><li>Delivered within 7 days</li>${o.lux ? '<li>Gift wrapping, on request</li>' : '<li>Rested 180 days</li>'}</ul>
-    ${o.lux ? '<p class="d-orn">✦</p>' : ''}
+    <ul class="d-promise"><li>Complimentary shipping</li><li>Delivered within 7 days</li><li>Rested 180 days</li></ul>
     ${o.acc === false ? '' : `<div class="d-acc">${acc.map(([t, b], i) => fold(t, `<p>${b}</p>`, !i && o.openFirst)).join('')}</div>`}
   </aside>`;
   const notes = () => `<div class="d-notes">${tiers.map((t, i) => `<figure class="rv d${i + 1}"><span class="tile"><img class="a" src="../assets/ing/${META.ing[i][0]}.webp" alt="" loading="lazy"><img class="b" src="../assets/ing/${META.ing[i][1]}.webp" alt="" loading="lazy"></span><figcaption><h3>${t[0]}</h3><p>${p.notes[i].join(', ')}</p></figcaption></figure>`).join('')}</div>`;
@@ -79,7 +76,7 @@
     // 2 · Sarkar: close grid, chips, variants, offer; description with notes; facts; reviews
     2: () => `<section class="d-top">${gal(all.slice(0, 5), 'grid')}<aside class="d-buy"><p class="d-eye">${p.tag}</p><h1 class="d-h1">${p.name}<span>${p.size}</span></h1>${chips()}<p class="d-short">${p.short}</p><p class="d-price">${inr(p.price)}<small>Incl. of all taxes</small></p>${variants()}<div class="d-cta"><button class="d-btn" type="button" id="add">Add to bag</button><button class="d-btn alt" type="button" id="buy">Buy now</button></div><p class="d-lab">Offers</p><div class="d-gift"><div><i>Gift included</i><h3>A mini surprise for you</h3><p>A 2 ml vial of another Feminista scent with every full bottle.</p></div><span class="pic"><img src="../site/img/p-set-2.webp" alt="" loading="lazy"></span></div></aside></section>${desc()}${facts()}<section class="d-wrap d-accs">${acc.map(([t, b]) => fold(t, `<p>${b}</p>`)).join('')}</section>${also()}`,
     // 3 · Rayve: screen-tall photographs down the left, the panel beside them
-    3: () => `<section class="d-top">${gal(all.slice(0, 5), 'tall')}${buy({ lux: true })}</section>${desc()}${also()}`,
+    3: () => `<section class="d-top">${gal(all.slice(0, 5), 'tall')}${buy({ openFirst: true })}</section>${desc()}${also()}`,
     // 4 · Editorial: one pinned photograph, a reading column; then a band of three and the notes
     4: () => `<section class="d-top">${fig(p.gallery[0], 0, 'd-main')}<div class="d-read"><p class="d-eye">${p.tag}</p><h1 class="d-h1">${p.name}</h1><p class="d-tagline">${p.tagline}</p><p class="d-lede">${p.story[0][1]}</p>${dl()}<div class="d-buy inline"><p class="d-price">${inr(p.price)}<small>${p.size} · Incl. of all taxes</small></p><div class="d-cta"><button class="d-btn" type="button" id="add">Add to bag</button><button class="d-btn alt" type="button" id="buy">Buy now</button></div></div></div></section>${gal(all.slice(1, 4), 'band')}${desc()}${story()}${also()}`,
     // 5 · Noir: the house wall's black, gold rules, the bottle lit
