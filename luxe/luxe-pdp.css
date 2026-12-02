@@ -4,16 +4,16 @@
 .sk-cap { font: 600 9px/1 var(--sans); letter-spacing: .24em; text-transform: uppercase; }
 
 /* the grid of photographs */
-.sk-top { display: grid; grid-template-columns: 55fr 45fr; gap: 0 clamp(56px, 7vw, 120px); padding: 12px 12px 56px; align-items: start; }
+.sk-top { display: grid; grid-template-columns: 1.25fr 1fr; gap: 0 clamp(40px, 4.5vw, 72px); padding: 12px clamp(16px, 2.6vw, 52px) 56px 12px; align-items: start; }
 .sk-gal { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; } .sk-gal figure { aspect-ratio: 1; overflow: hidden; background: var(--sand-20); } .sk-gal .big { grid-column: 1 / -1; aspect-ratio: 16 / 15; }
 .sk-gal img { width: 100%; height: 100%; object-fit: cover; transition: transform 1.6s var(--slow); } .sk-gal figure:hover img { transform: scale(1.03); }
 
 /* the buy panel: one quiet column */
-.sk-buy { position: sticky; top: calc(var(--hh) + 24px); max-width: 500px; padding: 18px 16px 0 0; }
+.sk-buy { position: sticky; top: calc(var(--hh) + 24px); padding: 18px 0 0; }   /* fills its column; the gap and the page edge are its only margins */
 .sk-eye { font: 600 9.5px/1 var(--sans); letter-spacing: .3em; text-transform: uppercase; color: var(--wine); }
 .sk-h1 { margin-top: 14px; font: 400 clamp(40px, 3.6vw, 54px)/1 var(--serif); letter-spacing: -.01em; } .sk-h1 span { display: inline-block; margin-left: 12px; font: 600 9.5px/1 var(--sans); letter-spacing: .22em; text-transform: uppercase; color: var(--noir-60); vertical-align: middle; }
 .sk-chips { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 24px; } .sk-chips li { padding: 8px 13px; border: 1px solid var(--line-2); border-radius: 999px; font: 600 8.5px/1 var(--sans); letter-spacing: .18em; text-transform: uppercase; color: var(--noir-80); }
-.sk-mood { margin-top: 34px; font: 600 9px/1.7 var(--sans); letter-spacing: .22em; text-transform: uppercase; color: var(--noir-60); } .sk-line { margin-top: 10px; font: 400 16px/1.65 var(--sans); color: var(--noir); max-width: 36ch; }
+.sk-mood { margin-top: 34px; font: 600 9px/1.7 var(--sans); letter-spacing: .22em; text-transform: uppercase; color: var(--noir-60); } .sk-line { margin-top: 10px; font: 400 16px/1.65 var(--sans); color: var(--noir); max-width: 44ch; }
 .sk-price { display: flex; align-items: baseline; gap: 14px; margin-top: 34px; padding-top: 28px; border-top: 1px solid var(--line); font: 400 32px/1 var(--serif); } .sk-price s { font-size: 18px; color: var(--noir-60); } .sk-price small { font: 400 11.5px var(--sans); color: var(--noir-60); }
 .sk-emi { display: flex; align-items: center; gap: 10px; margin-top: 16px; font-size: 12.5px; line-height: 1.4; color: var(--noir-60); } .sk-emi b { padding: 3px 6px; background: var(--noir); color: var(--ivory); font: 600 7.5px/1 var(--sans); letter-spacing: .14em; } .sk-emi i { margin-left: 6px; font-style: normal; color: var(--noir); }
 .sk-lab { margin: 42px 0 14px; font: 600 9px/1 var(--sans); letter-spacing: .24em; text-transform: uppercase; color: var(--noir-60); }
@@ -25,9 +25,9 @@
 .sk-qty { display: flex; align-items: center; height: 54px; border: 1px solid var(--line-2); } .sk-qty button { width: 44px; height: 100%; border: 0; background: none; font: 300 18px/1 var(--sans); color: var(--noir-80); cursor: pointer; } .sk-qty span { min-width: 26px; text-align: center; font-size: 13px; }
 .sk-btn { flex: 1; height: 54px; padding: 0 20px; border: 0; background: var(--noir); color: var(--ivory); font: 600 10.5px/1 var(--sans); letter-spacing: .26em; text-transform: uppercase; cursor: pointer; transition: background .4s; } .sk-btn:hover { background: var(--wine); }
 .sk-h2s { margin: 48px 0 16px; padding-top: 30px; border-top: 1px solid var(--line); font: 600 9px/1 var(--sans); letter-spacing: .24em; text-transform: uppercase; color: var(--noir-60); }
-.sk-gift { display: grid; grid-template-columns: 1fr 100px; gap: 18px; align-items: center; border: 1px solid var(--line); background: #fff; }
+.sk-gift { display: grid; grid-template-columns: 1fr 120px; gap: 18px; align-items: center; border: 1px solid var(--line); background: #fff; }
 .sk-gift > div { padding: 22px 0 22px 24px; } .sk-gift i { display: inline-block; margin-bottom: 12px; font: 600 7.5px/1 var(--sans); letter-spacing: .26em; text-transform: uppercase; color: var(--wine); }
-.sk-gift h3 { font: 400 20px/1.25 var(--serif); } .sk-gift p { margin-top: 8px; font-size: 12.5px; line-height: 1.55; color: var(--noir-60); max-width: 34ch; } .sk-gift small { display: block; margin-top: 12px; font: 600 8px/1 var(--sans); letter-spacing: .18em; text-transform: uppercase; color: var(--noir-80); }
+.sk-gift h3 { font: 400 20px/1.25 var(--serif); } .sk-gift p { margin-top: 8px; font-size: 12.5px; line-height: 1.55; color: var(--noir-60); max-width: 40ch; } .sk-gift small { display: block; margin-top: 12px; font: 600 8px/1 var(--sans); letter-spacing: .18em; text-transform: uppercase; color: var(--noir-80); }
 .sk-gift .pic { position: relative; display: block; align-self: stretch; overflow: hidden; min-height: 130px; } .sk-gift img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
 
 /* the description, with its notes */
@@ -67,7 +67,7 @@
 .sk .also { font-family: var(--sans); }
 
 @media (max-width: 900px) {
-  .sk-top { grid-template-columns: 1fr; gap: 28px; padding: 6px 6px 40px; } .sk-gal { gap: 6px; } .sk-buy { position: static; max-width: none; padding: 0 12px; }
+  .sk-top { grid-template-columns: 1fr; gap: 28px; padding: 6px 6px 40px; } .sk-gal { gap: 6px; } .sk-buy { position: static; padding: 0 12px; }
   .sk-h1 { font-size: 38px; } .sk-vars { gap: 8px; } .sk-vars h3 { font-size: 7.5px; letter-spacing: .12em; } .sk-lab { margin-top: 34px; } .sk-cta { margin-top: 32px; } .sk-h2s { margin-top: 38px; }
   .sk-gift { grid-template-columns: 1fr 88px; gap: 12px; } .sk-gift > div { padding-left: 18px; } .sk-wrap { padding: 0 16px; }
   .sk-notes { grid-template-columns: 1fr; gap: 16px; } .sk-notes figure { display: grid; grid-template-columns: 104px 1fr; gap: 18px; align-items: center; } .sk-notes h3 { margin-top: 0; } .sk-notes figcaption p { font-size: 15px; }
