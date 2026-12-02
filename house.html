@@ -233,9 +233,9 @@ footer { padding: clamp(50px, 6vw, 90px) var(--edge) 34px; }
 }
 /* the wall */
 .fw { position: relative; background: #060505; overflow: hidden; }
-.fw .pwall { --hh: 0px; --ease-o: cubic-bezier(.19, 1, .22, 1); height: auto; min-height: 0; padding: 0; aspect-ratio: 1679 / 775; }
-.fw .pwall a { color: inherit; } .fw .pw-frame { position: absolute; left: 0; top: 0; width: 100%; transform: none; } .fw .pw-hint { bottom: clamp(10px, 1.4vw, 22px); }
-@media (max-width: 760px) { .fw .pwall { aspect-ratio: 1679 / 937; } .fw .pw-hint { display: none; } }
+.fw .pwall { --hh: 0px; --ease-o: cubic-bezier(.19, 1, .22, 1); height: 100vh; height: 100svh; min-height: 560px; padding: 0; }   /* the wall fills the whole screen; the picture covers it, centred */
+.fw .pwall a { color: inherit; } .fw .pw-frame { position: absolute; left: 50%; top: 50%; width: max(100%, calc(max(100svh, 560px) * 1.7919)); transform: translate(-50%, -50%); } .fw .pw-hint { bottom: clamp(14px, 2.2vh, 28px); }
+@media (max-width: 760px) { .fw .pwall { height: auto; min-height: 0; aspect-ratio: 1679 / 937; } .fw .pw-frame { left: 0; top: 0; width: 100%; transform: none; } .fw .pw-hint { display: none; } }
 /* one niche, full page */
 body.nx-open { overflow: hidden; }
 .nx { position: fixed; inset: 0; z-index: 80; color: #f4ece1; overflow: hidden; } .nx:focus { outline: none; } .nx[hidden] { display: block; visibility: hidden; pointer-events: none; }
