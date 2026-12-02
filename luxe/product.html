@@ -8,10 +8,12 @@
 <meta name="theme-color" content="#FBF8F6">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,500;1,400&family=Raleway:wght@400;500;600&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="luxe.css?v=4"><link rel="stylesheet" href="luxe-pages.css?v=6"><link rel="stylesheet" href="luxe-edit.css?v=7">
+<link rel="stylesheet" href="luxe.css?v=4"><link rel="stylesheet" href="luxe-pages.css?v=7"><link rel="stylesheet" href="luxe-edit.css?v=7">
 <link rel="stylesheet" href="luxe-fine.css?v=1">
 <link rel="stylesheet" href="luxe-motion.css?v=1">
 <link rel="stylesheet" href="luxe-calm.css?v=3">
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="luxe-pdp.css?v=2">
 <noscript><style>body{opacity:1}</style></noscript>
 </head>
 <body data-page="product">
@@ -26,49 +28,81 @@
   const p = PRODUCTS[k];
   document.title = `${p.name} · ${p.tag} · Feminista`;
   if (k === 'discovery-set') document.body.dataset.page = 'set';
-  const shots = [...p.gallery.slice(0, 1), BANNER[k], ...p.gallery.slice(1)];
+  const shots = p.gallery;   // four photographs: one large, two squares, one wide
   const tiers = [['Top notes', 'The opening'], ['Heart notes', 'The heart'], ['Base notes', 'The trail']];
   const KEY = { locken: [['almond','Almond'],['coffee','Coffee'],['tuberose','Tuberose'],['vanilla','Vanilla']], vers: [['cinnamon','Cinnamon'],['cardamom','Cardamom'],['iris','Iris'],['vanilla','Vanilla']], fresca: [['apple','Apple'],['orangeblossom','Orange blossom'],['jasmine','Jasmine'],['sandalwood','Sandalwood']] }[k] || [];
   const acc = [['How to wear', p.wear], ['Ingredients', p.ingredients],
     ['Shipping & returns', 'Complimentary shipping across India, delivered within 7 days. As fragrances cannot be resold once dispatched, all sales are final; if your order arrives damaged, write to us within 48 hours for a replacement.'],
     ['The 180-day promise', 'Every Feminista composition is rested for nearly 180 days before it is bottled, so its notes can soften, deepen and settle into balance.']];
+  const META = { locken: { family: 'Gourmand', accord: 'Floral', mood: 'Late evenings · Celebrations · Presence', daily: 'Yes, though it is at its best after dark. One spray is enough for a working day; two for an evening.', t: 't1' },
+    vers: { family: 'Spiced', accord: 'Floral', mood: 'Daytime · Close moments · Quiet confidence', daily: 'Vers was composed for every day. It stays close to the skin, so it suits the office, a lunch and a long afternoon alike.', t: 't2' },
+    fresca: { family: 'Fruity', accord: 'Floral', mood: 'Spontaneous days · Sunlight · Effortless', daily: 'Fresca is the one to reach for without thinking. Light enough for the morning, with a trail that lasts into the evening.', t: 't3' } }[k] || { family: 'Extrait', accord: 'Set', mood: '', daily: '', t: 't1' };
+  const NOTE_IMG = { locken: ['almond', 'tuberose', 'vanilla'], vers: ['cinnamon', 'iris', 'vanilla'], fresca: ['apple', 'orangeblossom', 'sandalwood'] }[k] || ['bergamot', 'rose', 'amber'];
+  const REV = { locken: [['Aanya Mehra', 5, '28/11/2026', 'Warm, rich and it lasts the whole evening. I get asked about it every time I wear it.'], ['Meher Kapoor', 5, '19/11/2026', 'The almond and coffee opening is unlike anything I own. Settles into something soft and sweet. Packaging is beautiful.'], ['Ritika S.', 4, '17/11/2026', 'Bought it for a wedding week and wore it every night. Lasts well; a touch sweet for daytime.']],
+    vers: [['Sanya Verma', 5, '27/11/2026', 'Soft and close to the skin. It feels like mine rather than a perfume on me.'], ['Diya Arora', 5, '20/11/2026', 'The cinnamon is gentle, not loud. Perfect for the office and still there at dinner.'], ['Nitya R.', 4, '15/11/2026', 'My everyday scent now. The iris in the heart is lovely. Wish the bottle were a little bigger.']],
+    fresca: [['Zoya Khan', 5, '26/11/2026', 'Fresh, bright and then creamy. It changes on the skin through the day in the nicest way.'], ['Ira Malhotra', 5, '21/11/2026', 'Light enough for a Delhi summer, and it stays. The spray is fine and even.'], ['Kiara B.', 4, '14/11/2026', 'The apple is crisp, not sugary. I keep one in my bag.']] }[k] || [];
+  const FAQ = [[`How long does ${p.name} last?`, `As an extrait de parfum, ${p.name} stays on skin for six to eight hours. A single spray on clothing lingers well into the next day.`],
+    [`What does ${p.name} smell like?`, `${p.short} It opens with ${p.notes[0].slice(0, 3).join(', ').toLowerCase()} and settles into ${p.notes[2].slice(0, 3).join(', ').toLowerCase()}.`],
+    [`Can I wear ${p.name} every day?`, META.daily],
+    [`Summer or winter?`, `Both. Spray less in the heat and a little more on cold evenings; the composition was matured for 180 days so it keeps its balance in either.`],
+    [`Who is ${p.name} for?`, p.story[2][1].split('. ').slice(-2).join('. ')]];
+  const pl = (x) => x === 'discovery-set' ? 'discovery-set.html' : `product.html?p=${x}`;
+  const thumb = (x) => x === 'discovery-set' ? '../site/img/p-set-1.webp' : `../assets/${x}.webp`;
+  const squares = [...p.gallery.slice(1), `../site/img/show-${k}.webp`, `../site/img/${META.t}.webp`, `../assets/${k}.webp`];
+  const revph = [...p.gallery, `../assets/${k}.webp`, `../site/img/${META.t}.webp`, '../site/img/story-dropper.webp', '../site/img/story-flatlay.webp', '../site/img/lab.webp', '../site/img/maturation.webp', '../site/img/evaluation.webp', '../site/img/amber-vanilla.webp'];
+  const ICON = { clock: '<svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg>', drop: '<svg viewBox="0 0 24 24"><path d="M12 3s6 7 6 11a6 6 0 0 1-12 0c0-4 6-11 6-11z"/></svg>', hand: '<svg viewBox="0 0 24 24"><path d="M7 11V5a1.5 1.5 0 0 1 3 0v6M10 10V4a1.5 1.5 0 0 1 3 0v7M13 11V5a1.5 1.5 0 0 1 3 0v8M16 12V9a1.5 1.5 0 0 1 3 0v6a6 6 0 0 1-6 6h-2a6 6 0 0 1-5-3l-3-5a1.5 1.5 0 0 1 2.5-1.5L7 13"/></svg>', shield: '<svg viewBox="0 0 24 24"><path d="M12 3l7 3v6c0 4-3 7-7 9-4-2-7-5-7-9V6l7-3z"/><path d="M9 12l2 2 4-4"/></svg>', spark: '<svg viewBox="0 0 24 24"><path d="M12 3l1.8 5.2L19 10l-5.2 1.8L12 17l-1.8-5.2L5 10l5.2-1.8L12 3z"/><path d="M19 16l.8 2.2L22 19l-2.2.8L19 22l-.8-2.2L16 19l2.2-.8L19 16z"/></svg>' };
+  const FEAT = [['clock', '180 days', 'of maturation'], ['drop', 'Extrait', 'de parfum'], ['hand', 'Composed', 'by hand'], ['spark', 'Long', 'lasting · 6–8 hrs'], ['shield', 'IFRA', 'compliant']];
+  const star = (n) => '★'.repeat(n) + '<i>' + '★'.repeat(5 - n) + '</i>';
+  $('#pdp').classList.add('sk');
   $('#pdp').innerHTML = `
-  <section class="pdp">
-    <div class="pdp-gal">${shots.map((s, i) => `<figure class="rv-img"><img src="${s}" alt="${p.name} by Feminista" ${i ? 'loading="lazy"' : ''}><span class="pdp-no">0${i + 1} / 0${shots.length}</span></figure>`).join('')}</div>
-    <aside class="pdp-buy">
-      <div class="crumbs"><a href="../house.html">Home</a><span>/</span><a href="fragrances.html">Fragrances</a><span>/</span>${p.name}</div>
-      <p class="eyebrow">${p.tag}</p>
-      <h1 class="h1">${p.name}</h1>
-      <p class="pdp-line">${p.tagline}</p>
-      <p class="pdp-rate"><span>★★★★★</span> ${p.rating} · ${p.reviews} reviews</p>
-      <p class="pdp-short">${p.short}</p>
-      <p class="pdp-price">${p.was ? `<s>${inr(p.was)}</s>` : ''}${inr(p.price)} <span>· ${p.size}${k === 'discovery-set' ? '' : ' extrait de parfum'}</span></p>
-      <p class="small">Inclusive of all taxes</p>
-      <div class="pdp-cta"><div class="qty" id="q"><button type="button" data-d="-1" aria-label="One less">−</button><span>1</span><button type="button" data-d="1" aria-label="One more">+</button></div>
-        <button class="btn wine" type="button" id="add">Add to bag · ${inr(p.price)}</button></div>
-      <ul class="pdp-promise"><li>Complimentary shipping</li><li>Delivered within 7 days</li><li>100% authentic, always</li></ul>
-      <div class="acc">${acc.map(([t, b], i) => `<details${i ? '' : ' open'}><summary>${t}<i></i></summary><p>${b}</p></details>`).join('')}</div>
+  <section class="sk-top">
+    <div class="sk-gal">
+      <figure class="big"><img src="${p.gallery[0]}" alt="${p.name} by Feminista"></figure>
+      ${squares.map((s) => `<figure><img src="${s}" alt="" loading="lazy"></figure>`).join('')}
+    </div>
+    <aside class="sk-buy">
+      <h1 class="sk-h1">${p.name} <span>(${p.size})</span></h1>
+      <ul class="sk-chips"><li>${p.tag.replace('The ', '')}</li><li>${META.family}</li><li>${k === 'discovery-set' ? 'Set' : 'Extrait'}</li></ul>
+      <p class="sk-mood">${META.mood}</p>
+      <p class="sk-line">${p.short}</p>
+      <p class="sk-price">${p.was ? `<s>${inr(p.was)}</s>` : ''}${inr(p.price).replace('₹', '₹ ')} <small>Incl. of all taxes</small></p>
+      <p class="sk-emi"><b>EMI</b> Pay in 3 no-cost EMIs of ${inr(Math.round(p.price / 3))} · No extra charge <i>›</i></p>
+      <p class="sk-lab">Choose variants</p>
+      <div class="sk-vars">${ORDER.map((x) => `<a class="${x === k ? 'on' : ''}" href="${pl(x)}">${x === 'discovery-set' ? '<span class="new">New</span>' : ''}<span class="ph"><img src="${thumb(x)}" alt=""></span><h3>${PRODUCTS[x].name.replace('The ', '')}</h3><small>(${PRODUCTS[x].size})</small></a>`).join('')}</div>
+      <div class="sk-cta"><div class="sk-qty" id="q"><button type="button" data-d="-1" aria-label="One less">−</button><span>1</span><button type="button" data-d="1" aria-label="One more">+</button></div>
+        <button class="sk-btn" type="button" id="add">Add to cart</button></div>
+      <h2 class="sk-h2s">Offers</h2>
+      <div class="sk-gift"><i>Gift · included</i><div><h3>A mini surprise for you</h3><p>Get a 2 ml vial of another Feminista scent with your order</p><small>✓ Applied at checkout</small></div><img src="../site/img/p-set-2.webp" alt="" loading="lazy"></div>
     </aside>
   </section>
 
-  <section class="pdp-story">
-    <div class="wrap">
-      <p class="eyebrow rv center">The story</p>
-      <h2 class="h2 rv center">${p.tagline}</h2>
-      <div class="story-cols">${p.story.map(([t, b], i) => `<div class="rv d${i + 1}"><p class="num">0${i + 1}</p><h3 class="h3">${t}</h3><p>${b}</p></div>`).join('')}</div>
-    </div>
+  <section class="sk-hero"><img src="${BANNER[k]}" alt="" loading="lazy"></section>
+
+  <section class="sk-wrap sk-desc">
+    <details class="sk-acc" open><summary>Product description<i></i></summary><div class="sk-body">
+      <p>${p.story[0][1]}</p><p>${p.story[2][1]}</p>
+      <div class="sk-notes">${tiers.map((t, i) => `<figure><span><img src="../assets/ing/${NOTE_IMG[i]}.webp" alt="" loading="lazy"></span><figcaption><h3>${t[0]}</h3><p>${p.notes[i].join(', ')}</p></figcaption></figure>`).join('')}</div>
+    </div></details>
   </section>
 
-  <section class="sec pyramid">
-    <div class="wrap pyr">
-      <figure class="pyr-img rv-img"><img src="${BANNER_P[k]}" alt="" loading="lazy"></figure>
-      <div>
-        <p class="eyebrow rv">The composition</p>
-        <h2 class="h2 rv">${p.name}, <em>note by note</em></h2>
-        <ol class="tiers">${p.notes.map((n, i) => `<li class="rv d${i + 1}"><span class="t-n">0${i + 1}</span><div><p class="t-k">${tiers[i][0]}</p><p class="t-h">${tiers[i][1]}</p></div><p class="t-v">${n.join(' · ')}</p></li>`).join('')}</ol>
-      </div>
-    </div>
-    ${KEY.length ? `<div class="wrap keys">${KEY.map(([f, n], i) => `<figure class="rv d${i + 1}"><div><img src="../assets/ing/${f}.webp" alt="" loading="lazy"></div><figcaption>${n}</figcaption></figure>`).join('')}</div>` : ''}
+  <section class="sk-feat"><img src="../assets/niche-${k === 'discovery-set' ? 'locken' : k}.webp" alt="" loading="lazy">
+    <ul>${FEAT.map(([ic, b, t]) => `<li>${ICON[ic]}<div><b>${b}</b><span>${t}</span></div></li>`).join('')}</ul>
+  </section>
+
+  <div class="sk-strip"><figure><img src="../site/img/lab.webp" alt="" loading="lazy"></figure><figure><img src="../site/img/maturation.webp" alt="" loading="lazy"></figure><figure><img src="../site/img/evaluation.webp" alt="" loading="lazy"></figure></div>
+
+  <section class="sk-wrap sk-accs">
+    <details class="sk-acc"><summary>How to apply<i></i></summary><div class="sk-body"><p>${p.wear}</p></div></details>
+    <details class="sk-acc"><summary>FAQs<i></i></summary><div class="sk-body sk-faq">${FAQ.map(([q, a], i) => `<h3>${i + 1}. ${q}</h3><p>${a}</p>`).join('')}</div></details>
+    <details class="sk-acc"><summary>Legal information<i></i></summary><div class="sk-body"><p><b>Ingredients.</b> ${p.ingredients}</p><p><b>Shipping & returns.</b> Complimentary shipping across India, delivered within 7 days. As fragrances cannot be resold once dispatched, all sales are final; if your order arrives damaged, write to us within 48 hours for a replacement.</p><p><b>Country of origin.</b> India. Marketed by Feminista, Maison de parfum.</p></div></details>
+  </section>
+
+  <section class="sk-rev">
+    <h2 class="sk-h2">Customer reviews</h2>
+    <p class="sk-rate"><b>${p.rating}</b> ${p.reviews} reviews <span class="ver">✓ Verified</span></p>
+    <div class="sk-revbar"><button class="sk-btn sm" type="button">Write a review</button><span><i>⇅</i><i>☰</i></span></div>
+    <div class="sk-revph">${revph.slice(0, 12).map((s, i) => `<figure class="${i === 11 ? 'more' : ''}"><img src="${s}" alt="" loading="lazy"></figure>`).join('')}</div>
+    <div class="sk-revl">${REV.map(([n, st, d, t]) => `<article><p class="st">${star(st)}</p><span class="av">${n[0]}</span><h3>${n} <em>Verified</em></h3><time>${d}</time><p>${t}</p></article>`).join('')}</div>
   </section>
 
   <section class="sec also">
@@ -79,7 +113,7 @@
   </section>`;
   watchReveals();
   let n = 1; const q = $('#q span');
-  $('#q').addEventListener('click', (e) => { const b = e.target.closest('[data-d]'); if (!b) return; n = Math.max(1, n + +b.dataset.d); q.textContent = n; $('#add').textContent = `Add to bag · ${inr(p.price * n)}`; });
+  $('#q').addEventListener('click', (e) => { const b = e.target.closest('[data-d]'); if (!b) return; n = Math.max(1, n + +b.dataset.d); q.textContent = n; $('#add').textContent = n > 1 ? `Add to cart · ${inr(p.price * n)}` : 'Add to cart'; });
   $('#add').onclick = () => addToBag(k, n);
 })();
 </script>
