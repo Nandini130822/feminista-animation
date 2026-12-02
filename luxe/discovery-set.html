@@ -12,6 +12,7 @@
 <link rel="stylesheet" href="luxe-fine.css?v=1">
 <link rel="stylesheet" href="luxe-motion.css?v=1">
 <link rel="stylesheet" href="luxe-calm.css?v=3">
+<link rel="stylesheet" href="luxe-pdp.css?v=12">
 <style>
 /* The Discovery Set: its own page. The case and the three sprays, on wine; then a product block; then what is inside. */
 .ds-hero { height: min(92vh, 900px); min-height: 520px; }
@@ -50,49 +51,36 @@
 </style>
 <noscript><style>body{opacity:1}</style></noscript>
 </head>
-<body data-page="set" class="on-hero">
+<body data-page="set">
 <main>
-  <!-- 1 · the case and the three sprays, on wine -->
-  <section class="e-hero ds-hero">
-    <img src="img/discovery-set-banner.webp" alt="The Feminista Discovery Set: a round ivory case beside three 10 ml sprays, on wine">
-    <div class="wrap">
-      <div><p class="eyebrow">The Discovery Set</p><h1 class="display">All three, <em>first</em></h1></div>
-      <div class="side rv d2">
-        <p>Locken, Vers and Fresca in 10 ml, to wear on different days before you choose your signature. The complete House, in miniature.</p>
-        <p class="price"><s>₹3,600</s>₹2,500 <span>· 3 × 10 ml</span></p>
-        <p class="row"><button class="btn light" type="button" data-add="discovery-set">Add to bag</button><a class="link" href="#inside">What's inside <i>→</i></a></p>
-      </div>
+  <!-- the product, as on every perfume's page: photographs screen-tall down the left, the panel pinned beside them -->
+  <div id="pdp" data-d="3">
+  <section class="d-top">
+    <div class="d-gal tall">
+      <figure class="rv-img"><img src="../site/img/p-set-3.webp" alt="The Discovery Set case, open, with three travel sprays"></figure>
+      <figure class="rv-img"><img src="../site/img/p-set-2.webp" alt="Three 10 ml sprays held in a hand" loading="lazy"></figure>
+      <figure class="rv-img"><img src="../site/img/p-set-1.webp" alt="Fresca, Locken and Vers sprays beside the case" loading="lazy"></figure>
+      <figure class="rv-img"><img src="../site/img/p-set-4.webp" alt="The closed case beside the three sprays" loading="lazy"></figure>
+      <figure class="rv-img"><img src="img/discovery-set-portrait.webp" alt="" loading="lazy"></figure>
     </div>
-  </section>
-
-  <!-- 2 · the product: gallery beside a buy panel -->
-  <section class="pdp ds">
-    <div class="pdp-gal">
-      <figure class="rv-img"><img src="../site/img/p-set-3.webp" alt="The Discovery Set case, open, with three travel sprays"><span class="pdp-no">01 / 04</span></figure>
-      <figure class="rv-img"><img src="../site/img/p-set-2.webp" alt="Three 10 ml sprays held in a hand" loading="lazy"><span class="pdp-no">02 / 04</span></figure>
-      <figure class="rv-img"><img src="../site/img/p-set-1.webp" alt="Fresca, Locken and Vers sprays beside the case" loading="lazy"><span class="pdp-no">03 / 04</span></figure>
-      <figure class="rv-img"><img src="../site/img/p-set-4.webp" alt="The closed case beside the three sprays" loading="lazy"><span class="pdp-no">04 / 04</span></figure>
-    </div>
-    <aside class="pdp-buy">
-      <div class="crumbs"><a href="../house.html">Home</a><span>/</span><a href="fragrances.html">Fragrances</a><span>/</span>The Discovery Set</div>
-      <p class="eyebrow">Meet all three</p>
-      <h1 class="h1">The Discovery Set</h1>
-      <p class="pdp-line">Three scents. One unforgettable you.</p>
-      <p class="pdp-rate">5 · 51 reviews</p>
-      <p class="pdp-short">A curated set of Locken, Vers and Fresca in 10 ml travel formats, in a round ivory case. Wear each on a different day, then choose the one that feels like you.</p>
-      <p class="pdp-price"><s>₹3,600</s>₹2,500 <span>· 3 × 10 ml</span></p>
-      <p class="small">Inclusive of all taxes</p>
-      <div class="pdp-cta"><div class="qty" id="q"><button type="button" data-d="-1" aria-label="One less">−</button><span>1</span><button type="button" data-d="1" aria-label="One more">+</button></div>
-        <button class="btn wine" type="button" id="add">Add to bag · ₹2,500</button></div>
-      <ul class="pdp-promise"><li>Complimentary shipping</li><li>Delivered within 7 days</li><li>100% authentic, always</li></ul>
-      <div class="acc">
-        <details open><summary>What's inside<i></i></summary><p>Locken, The Magnetic · Vers, The Intimate · Fresca, The Luminous. Three 10 ml extraits de parfum, each the same composition as its 100 ml bottle, in a round ivory case that closes with a gold clasp.</p></details>
-        <details><summary>How to use it<i></i></summary><p>Wear each scent on a different day to let it develop fully on your skin before deciding on your signature. One 10 ml spray gives around 120 wears.</p></details>
-        <details><summary>Shipping &amp; returns<i></i></summary><p>Complimentary shipping across India, delivered within 7 days. As fragrances cannot be resold once dispatched, all sales are final; if your order arrives damaged, write to us within 48 hours for a replacement.</p></details>
-        <details><summary>The 180-day promise<i></i></summary><p>Every Feminista composition is rested for nearly 180 days before it is bottled, so its notes can soften, deepen and settle into balance. The sprays in this set are no exception.</p></details>
+    <aside class="d-buy">
+      <p class="d-eye">Meet all three</p>
+      <h1 class="d-h1">The Discovery Set<span>3 × 10 ml</span></h1>
+      <p class="d-tagline">Three scents. One unforgettable you.</p>
+      <p class="d-short">A curated set of Locken, Vers and Fresca in 10 ml travel formats, in a round ivory case. Wear each on a different day, then choose the one that feels like you.</p>
+      <p class="d-price"><s>₹3,600</s>₹2,500<small>Incl. of all taxes</small></p>
+      <div class="d-sizes"><button type="button" class="on">3 × 10 ml</button><a href="product.html?p=locken">100 ml</a></div>
+      <div class="d-cta"><button class="d-btn" type="button" id="add">Add to bag</button><button class="d-btn alt" type="button" id="buy">Buy now</button></div>
+      <ul class="d-promise"><li>Complimentary shipping</li><li>Delivered within 7 days</li><li>Rested 180 days</li></ul>
+      <div class="d-acc">
+        <details class="d-fold"><summary>What's inside<i></i></summary><div class="d-fold-b"><p>Locken, The Magnetic · Vers, The Intimate · Fresca, The Luminous. Three 10 ml extraits de parfum, each the same composition as its 100 ml bottle, in a round ivory case.</p></div></details>
+        <details class="d-fold"><summary>How to use it<i></i></summary><div class="d-fold-b"><p>Wear each scent on a different day to let it develop fully on your skin before deciding on your signature. One 10 ml spray gives around 120 wears.</p></div></details>
+        <details class="d-fold"><summary>Shipping &amp; returns<i></i></summary><div class="d-fold-b"><p>Complimentary shipping across India, delivered within 7 days. As fragrances cannot be resold once dispatched, all sales are final; if your order arrives damaged, write to us within 48 hours for a replacement.</p></div></details>
+        <details class="d-fold"><summary>The 180-day promise<i></i></summary><div class="d-fold-b"><p>Every Feminista composition is rested for nearly 180 days before it is bottled, so its notes can soften, deepen and settle into balance. The sprays in this set are drawn from the same batches as the full bottles.</p></div></details>
       </div>
     </aside>
   </section>
+  </div>
 
   <!-- 3 · what is inside: the three, each a tenth of its bottle -->
   <section class="sec ds-inside" id="inside">
@@ -148,9 +136,8 @@
 <script>
   $('#full').innerHTML = ['locken', 'vers', 'fresca'].map((k) => pcard(k)).join('');
   watchReveals();
-  let n = 1; const q = $('#q span'), p = PRODUCTS['discovery-set'];
-  $('#q').addEventListener('click', (e) => { const b = e.target.closest('[data-d]'); if (!b) return; n = Math.max(1, n + +b.dataset.d); q.textContent = n; $('#add').textContent = `Add to bag · ${inr(p.price * n)}`; });
-  $('#add').onclick = () => addToBag('discovery-set', n);
+  $('#add').onclick = () => addToBag('discovery-set', 1);
+  $('#buy').onclick = () => { addToBag('discovery-set', 1); $('#open-bag').click(); };
 </script>
 </body>
 </html>
