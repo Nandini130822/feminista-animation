@@ -11,7 +11,7 @@
     if (f === 'art-of-180.html') return luxe + 'sig-180.html';
     if (/^(contact|shipping|returns|privacy)\.html$/.test(f)) return site + 'sig-' + f;
     if (f === 'account.html') return site + 'sig-contact.html';
-    if (f === 'fragrances.html') return up + 'signature.html#shop';
+    if (f === 'fragrances.html') return up + 'signature.html#films';
     if (f === 'discovery-set.html' || (f === 'product.html' && p === 'discovery-set')) return luxe + 'sig-discovery.html';
     if (f === 'product.html' && p) return up + 'sig-' + p + '.html';
     if (/^house-(locken|vers|fresca)\.html$/.test(f)) return up + f.replace('house-', 'sig-');
