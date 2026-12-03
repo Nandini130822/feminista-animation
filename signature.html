@@ -1,0 +1,505 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Feminista — The Signature</title>
+<meta name="description" content="Feminista: three signatures, composed by hand and rested 180 days. A scroll-told house of perfume.">
+<meta name="theme-color" content="#050505">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;1,400&family=Raleway:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
+<link rel="preload" as="image" href="assets/locken-cut.webp">
+<style>
+/* FEMINISTA — The Signature. A dark, scroll-told house: a bottle drawn in light that gathers as the page loads,
+   dissolves, and comes back solid; the notes on a pale page; a wall of words; the case lifted off; the films;
+   choose your signature. Brand kit: noir, ivory, sand, gold and wine; Raleway and Playfair. */
+:root { --ink: #070606; --ink2: #121010; --paper: #ECEAE5; --ivory: #F1E9E6; --sand: #E2B795; --gold: #E89D1B; --wine: #6D1F3A; --line: rgba(255, 255, 255, .12); --mute: rgba(255, 255, 255, .58);
+  --sans: Raleway, 'Helvetica Neue', Arial, sans-serif; --serif: 'Playfair Display', Georgia, serif; --edge: clamp(18px, 3vw, 46px); --ease: cubic-bezier(.19, 1, .22, 1); }
+* { box-sizing: border-box; }
+html { -webkit-text-size-adjust: 100%; background: var(--ink); }
+body { margin: 0; background: var(--ink); color: #f4f1ec; font: 400 14px/1.6 var(--sans); -webkit-font-smoothing: antialiased; overflow-x: clip; }
+body.loading { overflow: hidden; }
+img { display: block; max-width: 100%; } a { color: inherit; text-decoration: none; } button, input { font: inherit; color: inherit; } button { background: none; border: 0; padding: 0; cursor: pointer; }
+h1, h2, h3, p { margin: 0; }
+.eyebrow { display: inline-flex; align-items: center; gap: 8px; font: 600 11px/1 var(--sans); letter-spacing: .02em; color: var(--mute); } .eyebrow::before { content: '+'; font-weight: 400; }
+.pill { display: inline-flex; align-items: center; gap: 8px; padding: 6px 12px; border: 1px solid rgba(255, 255, 255, .28); border-radius: 99px; font: 700 9px/1 var(--sans); letter-spacing: .16em; text-transform: uppercase; }
+.btn { display: inline-flex; align-items: center; gap: 10px; padding: 13px 22px; border-radius: 99px; background: #f4f1ec; color: #0b0a0a; font: 700 12px/1 var(--sans); transition: transform .5s var(--ease), background .4s; } .btn:hover { transform: translateY(-2px); background: #fff; }
+.btn.dark { background: #0b0a0a; color: #fff; }
+.pin { position: relative; } .stick { position: sticky; top: 0; height: 100vh; height: 100svh; overflow: hidden; }
+
+/* ── the bar: links either side, the name in a notch hanging from the top ── */
+.bar { position: fixed; z-index: 50; left: 0; right: 0; top: 0; height: 64px; display: flex; align-items: center; justify-content: space-between; padding: 0 var(--edge); font: 600 12px/1 var(--sans); color: #f4f1ec; transition: color .5s, opacity .6s; pointer-events: none; }
+.bar > * { pointer-events: auto; } .bar nav { display: flex; gap: 26px; } .bar nav a { opacity: .86; transition: opacity .3s; } .bar nav a:hover { opacity: 1; }
+.bar .r { display: flex; align-items: center; gap: 26px; }
+.bag { display: inline-flex; align-items: center; gap: 8px; height: 34px; padding: 0 14px; border-radius: 99px; background: rgba(244, 241, 236, .92); color: #0b0a0a; transition: background .5s, color .5s; } .bag svg { width: 13px; }
+.go { display: grid; place-items: center; width: 34px; height: 34px; border-radius: 50%; background: rgba(244, 241, 236, .92); color: #0b0a0a; transition: background .5s, color .5s; }
+.notch { position: absolute; left: 50%; top: 0; width: 300px; height: 52px; transform: translateX(-50%); color: #ECEAE5; transition: color .5s; }
+.notch svg { position: absolute; inset: 0; width: 100%; height: 100%; } .notch a { position: absolute; left: 0; right: 0; top: 5px; display: grid; place-items: center; }
+.notch img { height: 34px; width: auto; transition: opacity .5s; } .notch .lw { position: absolute; opacity: 0; }
+body.light .bar { color: #0b0a0a; } body.light .notch { color: #0b0a0a; } body.light .notch .lb { opacity: 0; } body.light .notch .lw { opacity: 1; } body.light .bag, body.light .go { background: #0b0a0a; color: #fff; }
+body.loading .bar { opacity: 0; }
+
+/* ── the loader: the bottle gathers out of light while the count runs ── */
+.loader { position: fixed; inset: 0; z-index: 60; pointer-events: none; }
+.loader .ln { position: absolute; left: var(--edge); bottom: clamp(26px, 6vh, 60px); font: 500 clamp(28px, 3vw, 44px)/1 var(--sans); letter-spacing: .14em; transition: opacity .8s var(--ease), transform 1s var(--ease); }
+.loader .ln small { display: block; margin-top: 8px; font: 500 11px/1 var(--sans); letter-spacing: .04em; color: var(--mute); }
+.loader .ct { position: absolute; right: var(--edge); bottom: clamp(20px, 5vh, 50px); font: 300 clamp(64px, 9vw, 130px)/1 var(--sans); letter-spacing: -.03em; font-variant-numeric: tabular-nums; transition: opacity .8s var(--ease), transform 1s var(--ease); }
+.loader .ct sup { font-size: .32em; vertical-align: top; margin-left: 4px; position: relative; top: .25em; }
+body:not(.loading) .loader .ln, body:not(.loading) .loader .ct { opacity: 0; transform: translateY(14px); }
+
+/* ── 1 · the hero: the bottle in light, the house either side ── */
+#hero { height: 300vh; }
+#hero .stick { background: radial-gradient(60% 55% at 50% 58%, #15110e 0%, #070606 70%); }
+#dots { position: absolute; inset: 0; width: 100%; height: 100%; }
+.solid { position: absolute; left: 50%; bottom: 9vh; height: 70vh; width: auto; max-width: none; transform-origin: 50% 85%; opacity: 0; filter: drop-shadow(0 40px 60px rgba(232, 157, 27, .16)); will-change: transform, opacity; }
+.solid-floor { position: absolute; left: 50%; bottom: 7vh; width: 46vh; height: 8vh; transform: translateX(-50%); background: radial-gradient(50% 50% at 50% 50%, rgba(232, 157, 27, .24), transparent 70%); opacity: 0; filter: blur(6px); }
+.hl, .hr, .hpill, .hmore { position: absolute; z-index: 2; transition: opacity .9s var(--ease), transform 1.1s var(--ease); }
+body.loading .hl, body.loading .hr, body.loading .hpill, body.loading .hmore { opacity: 0; transform: translateY(16px); }
+.hl { left: var(--edge); top: 132px; width: 230px; display: grid; gap: 14px; }
+.hl h1 { display: flex; align-items: center; gap: 10px; flex-wrap: wrap; font: 700 11px/1.3 var(--sans); } .hl > p { color: var(--mute); font-size: 12px; line-height: 1.55; }
+.house { margin-top: 18px; padding: 20px 16px 16px; border: 1px solid var(--line); border-radius: 16px; background: linear-gradient(180deg, rgba(255, 255, 255, .05), rgba(255, 255, 255, .01)); text-align: center; }
+.house i { font-style: normal; display: block; font: 700 8.5px/1 var(--sans); letter-spacing: .18em; text-transform: uppercase; color: var(--mute); } .house b { display: block; margin: 8px 0 2px; font: 400 40px/1 var(--sans); letter-spacing: -.02em; } .house em { font-style: normal; font: 600 12px/1.4 var(--sans); } .house small { display: block; margin: 6px 0 10px; font-size: 9.5px; color: var(--mute); }
+.muse { position: relative; height: 150px; border-radius: 14px; overflow: hidden; } .muse img { width: 100%; height: 100%; object-fit: cover; object-position: 50% 22%; filter: grayscale(1) contrast(1.05); }
+.muse span { position: absolute; left: 12px; bottom: 10px; font: 700 8.5px/1.3 var(--sans); letter-spacing: .16em; text-transform: uppercase; } .muse span b { display: block; font: 600 12px/1.2 var(--sans); letter-spacing: 0; text-transform: none; }
+.hr { left: 60%; top: 44%; transform: translateY(-50%); width: min(420px, 32vw); }
+.hr h2 { font: 500 clamp(44px, 5.2vw, 84px)/1 var(--sans); letter-spacing: .02em; } .hr p { margin: 18px 0 22px; max-width: 34ch; font-size: 13px; color: rgba(244, 241, 236, .78); }
+.hr .row { display: flex; align-items: center; gap: 26px; font: 700 10.5px/1 var(--sans); letter-spacing: .16em; text-transform: uppercase; } .hr .row span { font-weight: 500; letter-spacing: .02em; text-transform: none; color: var(--mute); }
+.hpill { right: var(--edge); top: 112px; display: inline-flex; align-items: center; gap: 10px; padding: 7px 8px 7px 7px; border: 1px solid var(--line); border-radius: 99px; font: 600 11px/1 var(--sans); background: rgba(255, 255, 255, .03); }
+.hpill b { padding: 5px 9px; border-radius: 99px; background: #f4f1ec; color: #0b0a0a; font: 700 9px/1 var(--sans); }
+.hmore { left: 50%; bottom: 22px; transform: translateX(-50%); font: 700 9.5px/1 var(--sans); letter-spacing: .22em; text-transform: uppercase; color: var(--mute); }
+.cap2 { position: absolute; left: var(--edge); top: 50%; transform: translateY(-50%); z-index: 2; opacity: 0; }
+.cap2 p { font: 400 clamp(30px, 3.4vw, 54px)/1.05 var(--sans); color: rgba(244, 241, 236, .55); } .cap2 small { display: block; margin-top: 10px; font: 700 10px/1 var(--sans); letter-spacing: .2em; text-transform: uppercase; color: var(--gold); }
+
+/* ── 2 · the notes, on a pale page ── */
+#inside { height: 320vh; } #inside .stick { background: var(--paper); color: #0b0a0a; }
+.in-h { position: absolute; left: var(--edge); top: 150px; z-index: 3; }
+.in-h .eyebrow { color: rgba(11, 10, 10, .6); } .in-h h2 { margin-top: 14px; font: 700 clamp(40px, 4.6vw, 74px)/1.02 var(--sans); letter-spacing: -.02em; } .in-h h2 span { display: block; color: rgba(11, 10, 10, .45); }
+.in-b { position: absolute; left: 50%; top: 18vh; height: 64vh; width: auto; max-width: none; transform: translateX(-50%); opacity: 0; filter: drop-shadow(0 30px 30px rgba(40, 25, 10, .18)); }
+.note { position: absolute; z-index: 2; display: grid; justify-items: center; gap: 6px; opacity: 0; transform: translate(-50%, -50%) scale(.6); }
+.note img { width: var(--w, 110px); height: auto; filter: drop-shadow(0 14px 14px rgba(40, 25, 10, .2)); } .note span { display: inline-flex; gap: 6px; align-items: center; font: 600 10px/1 var(--sans); white-space: nowrap; } .note span b { padding: 4px 7px; border-radius: 99px; background: #0b0a0a; color: #fff; font: 700 8.5px/1 var(--sans); }
+.quote { position: absolute; left: 50%; bottom: 7vh; width: min(560px, 86vw); transform: translateX(-50%); text-align: center; opacity: 0; }
+.quote p { font: 500 clamp(18px, 1.7vw, 24px)/1.35 var(--sans); } .quote small { display: block; margin-top: 12px; font-size: 11px; color: rgba(11, 10, 10, .45); }
+
+/* ── 3 · who she is ── */
+.who { padding: 120px var(--edge) 0; display: grid; grid-template-columns: minmax(0, .9fr) minmax(0, 1fr); gap: clamp(30px, 6vw, 100px); align-items: center; max-width: 1400px; margin: 0 auto; }
+.who figure { margin: 0; position: relative; aspect-ratio: 1.25; border-radius: 18px; overflow: hidden; background: #1a1716; }
+.who figure img { width: 100%; height: 100%; object-fit: cover; object-position: 50% 25%; filter: grayscale(1) contrast(1.08); transform: scale(1.12); will-change: transform; }
+.who .eyebrow + .eyebrow { margin-top: 6px; } .who h2 { margin: 18px 0 20px; font: 800 clamp(56px, 7vw, 120px)/.92 var(--sans); letter-spacing: -.03em; }
+.who h2 span { display: block; background: linear-gradient(180deg, #fff, rgba(255, 255, 255, .35)); -webkit-background-clip: text; background-clip: text; color: transparent; }
+.who p { max-width: 42ch; color: var(--mute); font-size: 15px; line-height: 1.7; }
+.credits { display: grid; grid-template-columns: repeat(3, 1fr); gap: 20px; max-width: 1400px; margin: 70px auto 0; padding: 0 var(--edge); }
+.credits div { border-top: 1px solid var(--line); padding-top: 14px; } .credits i { font-style: normal; display: block; font: 700 9px/1 var(--sans); letter-spacing: .18em; text-transform: uppercase; color: var(--mute); } .credits b { display: block; margin-top: 10px; font: 600 15px/1.3 var(--sans); }
+
+/* ── 4 · the film, words on it ── */
+.film { position: relative; height: 100vh; height: 100svh; margin-top: 120px; overflow: hidden; display: grid; place-items: center; }
+.film video { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; filter: grayscale(.85) brightness(.5) contrast(1.1); transform: scale(1.06); }
+.film::after { content: ''; position: absolute; inset: 0; background: radial-gradient(70% 70% at 50% 50%, transparent, rgba(0, 0, 0, .6)); }
+.film h2 { position: relative; z-index: 1; max-width: 16ch; text-align: center; font: 600 clamp(34px, 4.4vw, 70px)/1.08 var(--sans); letter-spacing: -.015em; }
+.film h2 .w { display: inline-block; opacity: .12; transition: opacity .5s; } .film h2 .w.on { opacity: 1; }
+
+/* ── 5 · a wall of words, the collection in one card ── */
+#wall { height: 360vh; } #wall .stick { background: var(--paper); color: #0b0a0a; display: grid; place-items: center; }
+.mq { position: absolute; left: 0; white-space: nowrap; font: 800 clamp(90px, 13vw, 220px)/1 var(--sans); letter-spacing: .02em; color: transparent; -webkit-text-stroke: 1.5px rgba(11, 10, 10, .16); will-change: transform; } .mq.a { top: 14vh; } .mq.b { bottom: 10vh; }
+.ccard { position: relative; z-index: 2; width: min(340px, 62vw); aspect-ratio: .74; border-radius: 20px; overflow: hidden; background: linear-gradient(180deg, #050505 0%, #0b0a0a 52%, #ECEAE5 100%); box-shadow: 0 50px 80px -40px rgba(0, 0, 0, .5); color: #fff; text-align: center; }
+.ccard .pill { margin-top: 22px; background: #fff; color: #0b0a0a; border-color: #fff; } .ccard h3 { margin-top: 12px; font: 800 clamp(22px, 2.2vw, 30px)/1.02 var(--sans); letter-spacing: -.01em; }
+.ccard h3 span { display: block; font-weight: 500; }
+.ccard img { position: absolute; left: 50%; bottom: 4%; height: 62%; width: auto; max-width: none; transform: translateX(-50%); opacity: 0; transition: opacity .7s var(--ease), transform 1s var(--ease); } .ccard img.on { opacity: 1; }
+.ccard img:not(.on) { transform: translate(-50%, 18px) scale(.96); }
+.cside { position: absolute; z-index: 2; left: calc(50% + min(170px, 31vw) + 60px); top: 50%; transform: translateY(-50%); width: 260px; }
+.cside small { font: 600 10px/1 var(--sans); letter-spacing: .12em; color: rgba(11, 10, 10, .5); } .cside h3 { margin: 10px 0 8px; font: 700 34px/1 var(--sans); } .cside p { font-size: 12.5px; color: rgba(11, 10, 10, .62); } .cside .pr { margin-top: 10px; font-size: 11.5px; color: rgba(11, 10, 10, .5); }
+.cside > div { position: absolute; inset: 0 auto auto 0; width: 100%; opacity: 0; transform: translateY(10px); transition: opacity .6s var(--ease), transform .8s var(--ease); } .cside > div.on { opacity: 1; transform: none; }
+
+/* ── 6 · the case, lifted ── */
+#case { height: 260vh; } #case .stick { background: radial-gradient(60% 70% at 66% 55%, #17120f, #050505 70%); }
+.cs-t { position: absolute; left: var(--edge); top: 50%; transform: translateY(-50%); z-index: 3; width: min(440px, 38vw); }
+.cs-t h2 { margin: 14px 0 16px; font: 700 clamp(44px, 5vw, 80px)/.98 var(--sans); letter-spacing: -.02em; } .cs-t p { color: rgba(244, 241, 236, .72); max-width: 36ch; }
+.chips { display: flex; flex-wrap: wrap; gap: 8px; margin: 22px 0 26px; } .chips button { display: inline-flex; align-items: center; gap: 8px; padding: 8px 14px; border: 1px solid var(--line); border-radius: 99px; font: 600 11px/1 var(--sans); transition: background .4s, color .4s; }
+.chips button i { width: 9px; height: 9px; border-radius: 50%; background: var(--c); } .chips button.on { background: #f4f1ec; color: #0b0a0a; }
+.buy { display: flex; align-items: center; gap: 22px; } .buy b { font: 600 22px/1 var(--sans); } .buy b small { margin-left: 6px; font-size: 10px; font-weight: 500; color: var(--mute); }
+.scene3d { position: absolute; left: 64%; top: 54%; width: 0; height: 0; perspective: 1500px; perspective-origin: 0 -260px; }
+.rig { position: absolute; left: 0; top: 0; transform-style: preserve-3d; transform: rotateX(-14deg) rotateY(-32deg); }
+.face { position: absolute; left: 50%; top: 50%; backface-visibility: hidden; }
+.boxp { position: absolute; left: 0; top: 0; transform-style: preserve-3d; will-change: transform; }
+.boxp .face { width: 210px; height: 360px; margin: -180px 0 0 -105px; background: linear-gradient(180deg, #1d1a19, #0c0b0b 60%, #050505); border: 1px solid rgba(255, 255, 255, .06); }
+.boxp .f { transform: translateZ(105px); display: grid; place-items: center; align-content: center; gap: 8px; text-align: center; } .boxp .bk { transform: rotateY(180deg) translateZ(105px); } .boxp .l { transform: rotateY(-90deg) translateZ(105px); background: linear-gradient(180deg, #121010, #070606); } .boxp .r { transform: rotateY(90deg) translateZ(105px); }
+.boxp .tp { width: 210px; height: 210px; margin: -105px 0 0 -105px; transform: rotateX(90deg) translateZ(180px); background: #191615; }
+.boxp .f b { font: 600 18px/1 var(--sans); letter-spacing: .34em; padding-left: .34em; color: #f1e3c9; } .boxp .f small { font: 600 8px/1 var(--sans); letter-spacing: .3em; color: var(--sand); text-transform: uppercase; }
+.boxp .f::after { content: ''; position: absolute; left: 14px; right: 14px; bottom: 18px; height: 1px; background: linear-gradient(90deg, transparent, rgba(232, 157, 27, .45), transparent); }
+.plinth { position: absolute; left: 0; top: 0; transform-style: preserve-3d; transform: translateY(186px); }
+.plinth .face { width: 270px; height: 14px; margin: -7px 0 0 -135px; background: #1b1918; } .plinth .f { transform: translateZ(135px); } .plinth .r { transform: rotateY(90deg) translateZ(135px); } .plinth .l { transform: rotateY(-90deg) translateZ(135px); }
+.plinth .tp { width: 270px; height: 270px; margin: -135px 0 0 -135px; transform: rotateX(90deg) translateZ(7px); background: radial-gradient(60% 60% at 50% 50%, #2a2624, #151312); }
+.inbottle { position: absolute; left: 0; top: 0; height: 300px; width: auto; max-width: none; transform: translate(-50%, -116px); transition: opacity .5s; }
+.drag { position: absolute; left: 64%; bottom: 7vh; transform: translateX(-50%); font: 600 10px/1 var(--sans); color: var(--mute); }
+
+/* ── 7 · the films ── */
+#films { height: 360vh; } #films .stick { background: #000; }
+.fm { position: absolute; inset: 0; opacity: 0; } .fm img { width: 100%; height: 100%; object-fit: cover; transform: scale(1.12); will-change: transform; }
+.fm::after { content: ''; position: absolute; inset: 0; background: linear-gradient(0deg, rgba(0, 0, 0, .55), transparent 45%); }
+.fm .tx { position: absolute; z-index: 1; left: var(--edge); bottom: 7vh; } .fm .tx small { font: 600 12px/1 var(--sans); color: rgba(255, 255, 255, .85); } .fm .tx h2 { margin-top: 6px; font: 700 clamp(64px, 9vw, 150px)/.9 var(--sans); letter-spacing: -.03em; }
+.fbars { position: absolute; z-index: 2; right: var(--edge); bottom: 8vh; display: flex; gap: 8px; } .fbars i { width: 40px; height: 2px; background: rgba(255, 255, 255, .25); overflow: hidden; } .fbars i::after { content: ''; display: block; height: 100%; width: calc(var(--f, 0) * 100%); background: #fff; }
+
+/* ── 8 · selected scenes ── */
+.sel { position: relative; padding: 110px var(--edge) 80px; }
+.sel h2 { font: 700 clamp(40px, 4.6vw, 74px)/1 var(--sans); letter-spacing: -.02em; } .sel > p { margin-top: 10px; color: var(--mute); }
+.sgrid { position: relative; height: 1500px; max-width: 1400px; margin: 40px auto 0; }
+.sc { position: absolute; left: var(--x); top: var(--y); width: var(--w); perspective: 1100px; }
+.sc a { display: block; }
+.sc figure { position: relative; margin: 0; aspect-ratio: var(--r, 1.6); border-radius: 10px; overflow: hidden; transform-origin: 50% 0; transform: rotateX(calc(var(--k, 0) * 44deg)) scaleY(calc(1 - var(--k, 0) * .1)); will-change: transform; transition: filter .6s; }
+.sc figure img { width: 100%; height: 100%; object-fit: cover; transition: transform 1.2s var(--ease); }
+.sc figure::after { content: ''; position: absolute; inset: 0; background: linear-gradient(180deg, rgba(0, 0, 0, calc(var(--k, 0) * .7)), transparent 70%); }
+.sc:hover figure img { transform: scale(1.05); }
+.sc .v { position: absolute; left: 12px; bottom: 12px; z-index: 1; padding: 6px 10px; border-radius: 99px; background: rgba(255, 255, 255, .92); color: #0b0a0a; font: 700 10px/1 var(--sans); opacity: 0; transform: translateY(6px); transition: opacity .4s, transform .5s var(--ease); } .sc:hover .v { opacity: 1; transform: none; }
+.sc p { margin-top: 10px; font: 500 11px/1.4 var(--sans); color: var(--mute); } .sc p b { color: #fff; font-weight: 700; margin-right: 8px; }
+
+/* ── 9 · choose your signature ── */
+#shop { height: 400vh; } #shop .stick { background: #050505; }
+.glow { position: absolute; left: 56%; top: 56%; width: 70vw; height: 70vh; transform: translate(-50%, -50%); border-radius: 50%; background: radial-gradient(50% 50% at 50% 50%, var(--g, rgba(232, 157, 27, .32)), transparent 70%); filter: blur(10px); transition: background 1s; }
+.ghost { position: absolute; left: 56%; top: 54%; transform: translate(-50%, -50%); font: 800 clamp(140px, 22vw, 380px)/1 var(--sans); color: transparent; -webkit-text-stroke: 1px rgba(255, 255, 255, .07); white-space: nowrap; transition: opacity .6s; }
+.sh-l { position: absolute; left: var(--edge); top: 120px; z-index: 3; width: min(460px, 40vw); }
+.sh-l h2 { margin-top: 12px; font: 600 clamp(26px, 2.6vw, 40px)/1.1 var(--sans); }
+.sh-p { position: absolute; left: 0; right: 0; top: 74px; opacity: 0; transform: translateY(14px); transition: opacity .6s var(--ease), transform .8s var(--ease); pointer-events: none; } .sh-p.on { opacity: 1; transform: none; pointer-events: auto; }
+.sh-p small { font: 600 9.5px/1 var(--sans); letter-spacing: .16em; color: var(--mute); } .sh-p h3 { margin: 6px 0 8px; font: 900 clamp(54px, 6vw, 96px)/.92 var(--sans); letter-spacing: .005em; text-transform: uppercase; }
+.sh-p .tag { font: 800 10px/1.3 var(--sans); letter-spacing: .16em; text-transform: uppercase; } .sh-p .sm { margin: 12px 0 18px; font: 600 15px/1.45 var(--sans); max-width: 30ch; }
+.sh-p dl { margin: 0 0 22px; display: grid; gap: 8px; } .sh-p dl div { display: grid; grid-template-columns: 84px 1fr; gap: 10px; font-size: 12px; } .sh-p dt { font: 700 8.5px/1.8 var(--sans); letter-spacing: .2em; text-transform: uppercase; color: var(--mute); } .sh-p dd { margin: 0; font-weight: 600; }
+.sh-p .buy b { font-size: 24px; }
+.sh-b { position: absolute; left: 60%; bottom: 9vh; height: 62vh; width: auto; max-width: none; transform: translateX(-50%); opacity: 0; transition: opacity .7s var(--ease), transform 1s var(--ease), filter .7s; filter: blur(8px); } .sh-b.on { opacity: 1; filter: none; }
+.sh-b:not(.on) { transform: translate(-50%, 24px) scale(.96); }
+.idx { position: absolute; right: var(--edge); top: 50%; transform: translateY(-50%); z-index: 3; display: grid; gap: 10px; justify-items: end; }
+.idx button { display: flex; align-items: center; gap: 10px; font: 700 9.5px/1 var(--sans); letter-spacing: .2em; text-transform: uppercase; color: rgba(255, 255, 255, .4); transition: color .4s; } .idx button::before { content: ''; width: 14px; height: 1px; background: currentColor; transition: width .5s var(--ease); }
+.idx button.on { color: #fff; } .idx button.on::before { width: 34px; }
+
+/* ── 10 · the set, the pair ── */
+.set { padding: 110px var(--edge) 0; }
+.set .card { position: relative; max-width: 1400px; margin: 0 auto; aspect-ratio: 2.2; border-radius: 22px; overflow: hidden; background: #ECEAE5; }
+.set .card img { width: 100%; height: 100%; object-fit: cover; transform: scale(1.1); will-change: transform; }
+.set .gl { position: absolute; right: 22px; bottom: 22px; padding: 18px 22px; border-radius: 14px; background: rgba(255, 255, 255, .18); backdrop-filter: blur(14px); color: #fff; min-width: 240px; }
+.set .gl small { font: 700 9px/1 var(--sans); letter-spacing: .18em; text-transform: uppercase; opacity: .85; } .set .gl h3 { margin: 8px 0 12px; font: 600 26px/1 var(--sans); }
+.pair { display: grid; grid-template-columns: 1fr 1fr; align-items: center; max-width: 1400px; margin: 0 auto; padding: 120px var(--edge) 40px; gap: 40px; }
+.duo { position: relative; height: 72vh; min-height: 420px; } .duo::before { content: ''; position: absolute; left: 50%; top: 50%; width: 120%; height: 90%; transform: translate(-50%, -50%); background: radial-gradient(45% 45% at 40% 50%, rgba(232, 157, 27, .22), transparent 70%), radial-gradient(40% 40% at 62% 50%, rgba(229, 138, 146, .2), transparent 70%); }
+.duo img { position: absolute; bottom: 0; height: 88%; width: auto; max-width: none; filter: drop-shadow(0 30px 30px rgba(0, 0, 0, .5)); } .duo img:first-child { left: 18%; } .duo img:last-child { left: 46%; height: 84%; }
+.pair .t .eyebrow { color: var(--mute); } .pair h2 { margin: 14px 0 10px; font: 700 clamp(34px, 3.6vw, 56px)/1 var(--sans); } .pair p { color: var(--mute); max-width: 36ch; }
+.pair .buy { margin-top: 24px; } .pair .buy b { color: var(--sand); }
+
+/* ── 11 · your signature (letters) ── */
+.join { position: relative; height: 100vh; height: 100svh; display: grid; place-items: center; overflow: hidden; text-align: center; }
+.join > img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; filter: grayscale(1) brightness(.32) contrast(1.1); }
+.join .in { position: relative; z-index: 1; display: grid; justify-items: center; gap: 16px; padding: 0 var(--edge); }
+.join h2 { font: 700 clamp(56px, 8vw, 132px)/.95 var(--sans); letter-spacing: -.03em; } .join .in > p { max-width: 40ch; color: rgba(244, 241, 236, .78); }
+.join form { display: flex; align-items: center; gap: 8px; width: min(460px, 100%); padding: 6px 6px 6px 18px; border-radius: 99px; background: rgba(255, 255, 255, .1); border: 1px solid var(--line); backdrop-filter: blur(10px); }
+.join input { flex: 1; min-width: 0; border: 0; outline: 0; background: none; font-size: 15px; } .join input::placeholder { color: rgba(244, 241, 236, .5); }
+.join .fine { font-size: 10.5px; color: rgba(244, 241, 236, .45); }
+
+/* ── 12 · the foot ── */
+footer { padding: 40px var(--edge) 30px; background: #050505; overflow: hidden; }
+.feats { display: grid; grid-template-columns: repeat(4, 1fr); gap: 12px; }
+.feats div { display: flex; align-items: center; gap: 14px; padding: 16px; border: 1px solid var(--line); border-radius: 14px; } .feats i { display: grid; place-items: center; flex: none; width: 38px; height: 38px; border-radius: 50%; background: #f4f1ec; color: #0b0a0a; font: 700 12px/1 var(--serif); font-style: normal; }
+.feats b { display: block; font: 700 13px/1.2 var(--sans); } .feats small { font-size: 11px; color: var(--mute); }
+.fcols { display: grid; grid-template-columns: 1.4fr 1fr 1fr 1fr; gap: 30px; margin-top: 60px; }
+.fcols h4 { margin: 0 0 14px; font: 700 9.5px/1 var(--sans); letter-spacing: .2em; text-transform: uppercase; color: var(--mute); } .fcols a { display: block; padding: 4px 0; font-size: 13px; } .fcols a::before { content: '+ '; color: var(--mute); }
+.fcols .brand img { height: 40px; width: auto; margin-bottom: 14px; } .fcols .brand p { max-width: 30ch; color: var(--mute); font-size: 13px; }
+.big { position: relative; display: flex; justify-content: space-between; align-items: flex-end; gap: 20px; margin-top: 50px; }
+.big b { font: 900 clamp(70px, 15vw, 260px)/.8 var(--sans); letter-spacing: -.02em; color: transparent; background: linear-gradient(180deg, rgba(255, 255, 255, .22), rgba(255, 255, 255, .02)); -webkit-background-clip: text; background-clip: text; }
+.big span { padding-bottom: 10px; font: 600 clamp(14px, 1.4vw, 20px)/1 var(--sans); white-space: nowrap; }
+.legal { display: flex; justify-content: space-between; gap: 20px; margin-top: 30px; font-size: 11px; color: var(--mute); }
+.toast { position: fixed; left: 50%; bottom: 26px; z-index: 70; transform: translate(-50%, 20px); padding: 12px 20px; border-radius: 99px; background: #f4f1ec; color: #0b0a0a; font: 700 11px/1 var(--sans); opacity: 0; pointer-events: none; transition: opacity .5s, transform .6s var(--ease); } .toast.on { opacity: 1; transform: translate(-50%, 0); }
+
+/* ── phones and narrow windows ── */
+@media (max-width: 900px) {
+  .bar nav { display: none; } .bar .r { gap: 10px; margin-left: auto; } .notch { width: 220px; height: 44px; } .notch img { height: 27px; }
+  .hl { top: 84px; width: auto; right: var(--edge); } .hl > p, .house, .muse { display: none; }
+  .hpill { top: auto; bottom: 64px; right: auto; left: var(--edge); }
+  .hr { left: var(--edge); right: var(--edge); top: auto; bottom: 110px; transform: none; width: auto; } .hr h2 { font-size: 42px; } .hr p { margin: 10px 0 14px; font-size: 12.5px; }
+  .solid { height: 40vh; bottom: 47vh; } .solid-floor { bottom: 45vh; width: 30vh; }
+  .in-h { top: 84px; } .in-h h2 { font-size: 34px; } .in-b { top: 34vh; height: 40vh; } .note img { width: calc(var(--w, 110px) * .62); } .note span { font-size: 9px; }
+  .who { grid-template-columns: 1fr; padding-top: 90px; } .credits { grid-template-columns: 1fr; gap: 0; } .credits div { padding: 14px 0; }
+  .mq { font-size: 26vw; } .ccard { width: 64vw; margin-top: -12vh; } .cside { left: var(--edge); right: var(--edge); top: auto; bottom: 7vh; transform: none; width: auto; height: 110px; text-align: center; } .cside h3 { font-size: 26px; }
+  .cs-t { top: 96px; transform: none; width: auto; right: var(--edge); } .cs-t h2 { font-size: 36px; } .buy .btn { white-space: nowrap; } .cs-t p { font-size: 12.5px; } .chips { margin: 14px 0 16px; } .buy { gap: 14px; }
+  .scene3d { left: 50%; top: 77%; transform: scale(.62); } .drag { display: none; }
+  .sgrid { height: auto; display: grid; gap: 34px; } .sc { position: relative; left: 0; top: 0; width: 100%; }
+  .sh-l { top: 84px; width: auto; right: var(--edge); } .sh-p h3 { font-size: 46px; } .sh-p .sm { margin: 8px 0 10px; font-size: 13px; } .sh-p dl { display: none; }
+  .sh-b { left: 50%; height: 34vh; bottom: 3vh; } .sh-p .sm { display: none; } .glow { left: 50%; top: 74%; } .ghost { left: 50%; top: 74%; } .idx { top: auto; bottom: 22px; right: var(--edge); }
+  .set .card { aspect-ratio: .9; } .pair { grid-template-columns: 1fr; padding-top: 80px; } .duo { height: 56vh; min-height: 0; }
+  .feats { grid-template-columns: 1fr 1fr; } .fcols { grid-template-columns: 1fr 1fr; } .big { flex-direction: column; align-items: flex-start; } .legal { flex-direction: column; }
+}
+@media (prefers-reduced-motion: reduce) { * { transition-duration: .01ms !important; } }
+</style>
+</head>
+<body class="loading">
+
+<header class="bar">
+  <nav><a href="#who">Who is she</a><a href="#inside">Inside Locken</a><a href="#shop">The Three</a></nav>
+  <div class="notch"><svg viewBox="0 0 300 52" preserveAspectRatio="none" aria-hidden="true"><path fill="currentColor" d="M0 0H300C282 0 274 3 265 16L252 38C246 48 240 52 226 52H74C60 52 54 48 48 38L35 16C26 3 18 0 0 0Z"/></svg>
+    <a href="#top" aria-label="Feminista"><img class="lb" src="site/img/logo-black.webp" alt="Feminista"><img class="lw" src="site/img/logo.webp" alt=""></a></div>
+  <div class="r"><nav><a href="#case">The Case</a><a href="#films">Films</a><a href="#shop">Shop</a></nav>
+    <a class="bag" href="#shop"><svg viewBox="0 0 14 16" fill="none" stroke="currentColor" stroke-width="1.4"><path d="M2 5h10l-1 10H3L2 5Z"/><path d="M4.5 5V3.5a2.5 2.5 0 0 1 5 0V5"/></svg>Bag <span id="bagN">0</span></a><a class="go" href="index.html" aria-label="All studies">↗</a></div>
+</header>
+
+<div class="loader" aria-hidden="true"><p class="ln">FEMINISTA<small>by the House of Feminista</small></p><p class="ct"><span id="pct">0</span><sup>%</sup></p></div>
+
+<main id="top">
+  <!-- 1 · the bottle, drawn in light -->
+  <section class="pin" id="hero">
+    <div class="stick">
+      <canvas id="dots"></canvas>
+      <div class="solid-floor" id="floor"></div>
+      <img class="solid" id="solid" src="assets/locken-cut.webp" alt="Locken by Feminista">
+      <div class="hl">
+        <h1>Discover the world of FEMINISTA <span class="pill">Extrait de parfum</span></h1>
+        <p>Perfume for her slower nights and sharper mornings.</p>
+        <div class="house"><i>+ The House</i><b>3 signatures</b><em>Composed by hand</em><small>Extrait de parfum · Rested 180 days · 100 ml</small>→</div>
+        <a class="muse" href="#who"><img src="site/img/t2.webp" alt="A woman holding Locken"><span>The muse<b>Who is she</b></span></a>
+      </div>
+      <div class="hr">
+        <h2>FEMINISTA</h2>
+        <p>More than a perfume. Three signatures composed by hand and rested for 180 days: created for her, never adapted to her.</p>
+        <p class="row"><a href="#shop">Shop the signatures →</a><span>From ₹7,000</span></p>
+      </div>
+      <a class="hpill" href="#set"><b>New</b>The Discovery Set · ₹2,500 ↗</a>
+      <p class="hmore">Explore more</p>
+      <div class="cap2" id="cap2"><p>The Magnetic</p><small>Locken · N°02</small></div>
+    </div>
+  </section>
+
+  <!-- 2 · the notes -->
+  <section class="pin" id="inside" data-light>
+    <div class="stick">
+      <div class="in-h"><p class="eyebrow">Inside Locken</p><h2>Seven notes.<span>One signature.</span></h2></div>
+      <img class="in-b" id="inB" src="assets/locken-cut.webp" alt="">
+      <div id="notes"></div>
+      <div class="quote" id="quote"><p>“It smells like almond, coffee and a slow vanilla close.”</p><small>Top · almond, coffee, bergamot, lemon &nbsp;·&nbsp; Heart · tuberose, jasmine, rose, orris &nbsp;·&nbsp; Base · tonka, cacao, vanilla, sandalwood</small></div>
+    </div>
+  </section>
+
+  <!-- 3 · who she is -->
+  <section id="who">
+    <div class="who">
+      <figure><img id="whoImg" src="site/img/stairs.webp" alt="A woman on a staircase, Locken in her hand" loading="lazy"></figure>
+      <div><p class="eyebrow">The woman behind it</p><h2><span>Who is</span><span>she.</span></h2>
+        <p>She is never just one thing. Neither is Feminista. A House created for her, never adapted to her: three signatures, each given nearly 180 days to become itself.</p></div>
+    </div>
+    <div class="credits"><div><i>N°01</i><b>Vers · The Intimate</b></div><div><i>N°02</i><b>Locken · The Magnetic</b></div><div><i>N°03</i><b>Fresca · The Luminous</b></div></div>
+  </section>
+
+  <!-- 4 · the film -->
+  <section class="film" id="film"><video src="site/video/home-hero.mp4" muted loop playsinline preload="none"></video>
+    <h2 id="filmT">Delicate at first. Indulgent with time. Never quite what it seems.</h2></section>
+
+  <!-- 5 · the wall of words -->
+  <section class="pin" id="wall" data-light>
+    <div class="stick">
+      <p class="mq a" id="mqA">MODERN FEMININITY · COMPOSED · MODERN FEMININITY · COMPOSED ·</p>
+      <p class="mq b" id="mqB">CREATED FOR HER · NEVER ADAPTED · CREATED FOR HER · NEVER ADAPTED ·</p>
+      <div class="ccard"><span class="pill">The collection</span><h3>EVERY BOTTLE IS<span>A SIGNATURE</span></h3>
+        <img class="on" src="assets/vers-cut.webp" alt="Vers"><img src="assets/locken-cut.webp" alt="Locken"><img src="assets/fresca-cut.webp" alt="Fresca"></div>
+      <div class="cside">
+        <div class="on"><small>01 / 03</small><h3>Vers</h3><p>It smells like cinnamon, praline and a soft vanilla close.</p><p class="pr">₹8,000 · 100 ml</p></div>
+        <div><small>02 / 03</small><h3>Locken</h3><p>It smells like almond, coffee and vanilla.</p><p class="pr">₹8,000 · 100 ml</p></div>
+        <div><small>03 / 03</small><h3>Fresca</h3><p>It smells like fruits, apple and whipped cream.</p><p class="pr">₹7,000 · 100 ml</p></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 6 · the case -->
+  <section class="pin" id="case">
+    <div class="stick">
+      <div class="cs-t"><p class="eyebrow">The case</p><h2>Unbox a<br>signature.</h2>
+        <p>Every Feminista arrives in its own case. Scroll to lift it away, then choose the one that is yours.</p>
+        <div class="chips" id="chips"><button type="button" data-i="0" style="--c:#F0915A">Vers</button><button type="button" data-i="1" class="on" style="--c:#E3B860">Locken</button><button type="button" data-i="2" style="--c:#E58A92">Fresca</button></div>
+        <p class="buy"><b id="csPr">₹8,000<small>100 ml</small></b><button class="btn" type="button" id="csAdd" data-add="Locken">⌂ Add Locken to bag</button></p></div>
+      <div class="scene3d"><div class="rig" id="rig">
+        <div class="plinth"><div class="face tp"></div><div class="face f"></div><div class="face r"></div><div class="face l"></div></div>
+        <img class="inbottle" id="inbottle" src="assets/locken-cut.webp" alt="">
+        <div class="boxp" id="boxp"><div class="face f"><small id="boxK">Extrait de parfum</small><b>FEMINISTA</b><small id="boxN">Locken</small></div><div class="face bk"></div><div class="face l"></div><div class="face r"></div><div class="face tp"></div></div>
+      </div></div>
+      <p class="drag">Scroll to lift the case</p>
+    </div>
+  </section>
+
+  <!-- 7 · the films -->
+  <section class="pin" id="films">
+    <div class="stick">
+      <div class="fm"><img src="site/img/show-vers.webp" alt="Vers on stone among white flowers"><div class="tx"><small>Warm. Close. Unexpected.</small><h2>Vers</h2></div></div>
+      <div class="fm"><img src="site/img/show-locken.webp" alt="Locken on driftwood in low gold light"><div class="tx"><small>Deep. Slow. Magnetic.</small><h2>Locken</h2></div></div>
+      <div class="fm"><img src="site/img/show-fresca.webp" alt="Fresca among rose light and vanilla"><div class="tx"><small>Soft. Bright. Luminous.</small><h2>Fresca</h2></div></div>
+      <div class="fbars"><i></i><i></i><i></i></div>
+    </div>
+  </section>
+
+  <!-- 8 · selected scenes -->
+  <section class="sel">
+    <p class="eyebrow">Our scenes</p><h2>Selected scenes</h2><p>Hover a scene to step into its world.</p>
+    <div class="sgrid">
+      <div class="sc" style="--x:0%;--y:40px;--w:38%;--r:1.7"><a href="house-locken.html"><figure><img src="luxe/img/locken-driftwood-bg.webp" alt="" loading="lazy"><span class="v">View Locken</span></figure></a><p><b>01</b>Locken · Deep. Slow. Magnetic.</p></div>
+      <div class="sc" style="--x:62%;--y:0px;--w:30%;--r:1.4"><a href="house-vers.html"><figure><img src="site/img/p-vers-2.webp" alt="" loading="lazy"><span class="v">View Vers</span></figure></a><p><b>02</b>Vers · Warm. Close. Unexpected.</p></div>
+      <div class="sc" style="--x:30%;--y:430px;--w:36%;--r:1.55"><a href="house-fresca.html"><figure><img src="luxe/img/fresca-true-bg.webp" alt="" loading="lazy"><span class="v">View Fresca</span></figure></a><p><b>03</b>Fresca · Soft. Bright. Luminous.</p></div>
+      <div class="sc" style="--x:4%;--y:820px;--w:32%;--r:1.3"><a href="luxe/our-story.html"><figure><img src="site/img/story-legs.webp" alt="" loading="lazy"><span class="v">View the story</span></figure></a><p><b>04</b>Who is she · Never just one thing.</p></div>
+      <div class="sc" style="--x:58%;--y:760px;--w:34%;--r:.9"><a href="luxe/art-of-180.html"><figure><img src="site/img/maturation.webp" alt="" loading="lazy" style="object-position:30% center"><span class="v">View the Art of 180</span></figure></a><p><b>05</b>The Art of 180 · Rested before it is bottled.</p></div>
+      <div class="sc" style="--x:22%;--y:1200px;--w:30%;--r:1.7"><a href="#set"><figure><img src="site/img/p-set-4.webp" alt="" loading="lazy"><span class="v">View the Discovery Set</span></figure></a><p><b>06</b>The Discovery Set · All three, first.</p></div>
+    </div>
+  </section>
+
+  <!-- 9 · choose your signature -->
+  <section class="pin" id="shop">
+    <div class="stick">
+      <div class="glow" id="glow"></div><p class="ghost" id="ghost">VERS</p>
+      <img class="sh-b on" src="assets/vers-cut.webp" alt="Vers"><img class="sh-b" src="assets/locken-cut.webp" alt="Locken"><img class="sh-b" src="assets/fresca-cut.webp" alt="Fresca">
+      <div class="sh-l"><p class="eyebrow">Shop</p><h2>Choose your signature.</h2>
+        <div class="sh-p on"><small>01 / 03</small><h3>Vers</h3><p class="tag">The Intimate · Warm · Spiced</p><p class="sm">A little unexpected. A little irresistible. Never quite what it seems.</p>
+          <dl><div><dt>Top</dt><dd>Cinnamon, Cardamom, Ginger</dd></div><div><dt>Heart</dt><dd>Praline, Candied fruits, White flowers</dd></div><div><dt>Base</dt><dd>Vanilla, Coffee, Tonka bean, Benzoin, Musk</dd></div></dl>
+          <p class="buy"><b>₹8,000<small>100 ml</small></b><button class="btn" type="button" data-add="Vers">⌂ Add to bag</button></p></div>
+        <div class="sh-p"><small>02 / 03</small><h3>Locken</h3><p class="tag">The Magnetic · Deep · Gourmand</p><p class="sm">Beneath the familiar lies something unexpected. A depth that reveals itself slowly.</p>
+          <dl><div><dt>Top</dt><dd>Almond, Coffee, Bergamot, Lemon</dd></div><div><dt>Heart</dt><dd>Tuberose, Jasmine sambac, Orange blossom, Rose, Orris</dd></div><div><dt>Base</dt><dd>Tonka bean, Cacao, Vanilla, Sandalwood, Amber</dd></div></dl>
+          <p class="buy"><b>₹8,000<small>100 ml</small></b><button class="btn" type="button" data-add="Locken">⌂ Add to bag</button></p></div>
+        <div class="sh-p"><small>03 / 03</small><h3>Fresca</h3><p class="tag">The Luminous · Fruity · Creamy</p><p class="sm">Delicate at first. A little more indulgent with time. Effortlessly intriguing.</p>
+          <dl><div><dt>Top</dt><dd>Fruits</dd></div><div><dt>Heart</dt><dd>Apple</dd></div><div><dt>Base</dt><dd>Whipped cream, Vanilla</dd></div></dl>
+          <p class="buy"><b>₹7,000<small>100 ml</small></b><button class="btn" type="button" data-add="Fresca">⌂ Add to bag</button></p></div>
+      </div>
+      <div class="idx" id="idx"><button type="button" class="on">Vers</button><button type="button">Locken</button><button type="button">Fresca</button></div>
+    </div>
+  </section>
+
+  <!-- 10 · the set, the pair -->
+  <section class="set" id="set"><div class="card"><img id="setImg" src="site/img/p-set-4.webp" alt="The Discovery Set: a round case and three travel sprays" loading="lazy">
+    <div class="gl"><small>Gift set</small><h3>The Discovery Set</h3><a class="btn" href="luxe/product.html?p=discovery-set">3 × 10 ml · ₹2,500 →</a></div></div></section>
+  <section class="pair">
+    <div class="duo"><img src="assets/locken-cut.webp" alt="Locken" loading="lazy"><img src="assets/fresca-cut.webp" alt="Fresca" loading="lazy"></div>
+    <div class="t"><p class="eyebrow">The pair</p><h2>Locken + Fresca</h2><p>Gold, then rose. A slow depth and a bright finish: two signatures, worn together.</p>
+      <p class="buy"><b>₹15,000</b><button class="btn" type="button" data-add="Locken + Fresca">⌂ Add the pair</button></p></div>
+  </section>
+
+  <!-- 11 · letters -->
+  <section class="join"><img src="site/img/who-locken.webp" alt="" loading="lazy">
+    <div class="in"><p class="eyebrow">The inner circle</p><h2>Your signature.</h2><p>First access to new signatures, private drops and the House's launch notes.</p>
+      <form onsubmit="event.preventDefault();say('Thank you, you are on the list');this.reset()"><input type="email" required placeholder="you@email.com" aria-label="Email"><button class="btn" type="submit">Join →</button></form>
+      <p class="fine">Concept demo: no email is sent or stored.</p></div></section>
+</main>
+
+<footer>
+  <div class="feats"><div><i>E</i><span><b>Extrait de parfum</b><small>The highest concentration</small></span></div><div><i>180</i><span><b>Rested 180 days</b><small>Before it is bottled</small></span></div><div><i>H</i><span><b>Composed by hand</b><small>Blended and evaluated</small></span></div><div><i>7</i><span><b>Across India</b><small>Delivered within 7 days</small></span></div></div>
+  <div class="fcols">
+    <div class="brand"><img src="site/img/logo.webp" alt="Feminista"><p>The House of Feminista. Three signatures, composed by hand and rested for 180 days. Created for her, never adapted to her.</p></div>
+    <div><h4>Shop</h4><a href="house-vers.html">Vers</a><a href="house-locken.html">Locken</a><a href="house-fresca.html">Fresca</a><a href="luxe/product.html?p=discovery-set">Discovery Set</a></div>
+    <div><h4>The House</h4><a href="luxe/our-story.html">Our Story</a><a href="luxe/art-of-180.html">The Art of 180</a><a href="#films">Films</a></div>
+    <div><h4>Help</h4><a href="luxe/shipping.html">Shipping &amp; delivery</a><a href="luxe/returns.html">Returns &amp; refunds</a><a href="luxe/contact.html">Contact us</a></div>
+  </div>
+  <div class="big"><b>FEMINISTA</b><span>by the House of Feminista</span></div>
+  <p class="legal"><span>© 2026 Feminista · Demo site</span><a href="index.html">All studies ↗</a></p>
+</footer>
+<div class="toast" id="toast"></div>
+
+<script>
+(() => {
+  const $ = (s) => document.querySelector(s), $$ = (s) => [...document.querySelectorAll(s)];
+  const clamp = (v, a = 0, b = 1) => Math.min(b, Math.max(a, v)), lerp = (a, b, t) => a + (b - a) * t, ease = (t) => t * t * (3 - 2 * t), seg = (p, a, b) => clamp((p - a) / (b - a));
+  const still = matchMedia('(prefers-reduced-motion: reduce)').matches, small = () => innerWidth <= 900;
+  let bag = 0, tt; window.say = (t) => { const el = $('#toast'); el.textContent = t; el.classList.add('on'); clearTimeout(tt); tt = setTimeout(() => el.classList.remove('on'), 2200); };
+  document.addEventListener('click', (e) => { const b = e.target.closest('[data-add]'); if (!b) return; bag++; $('#bagN').textContent = bag; say(`${b.dataset.add} added to bag`); });
+
+  /* ── the bottle in light: points sampled from the photograph, gathered by the loader, turned a little, then let go ── */
+  const cv = $('#dots'), g = cv.getContext('2d'); let W = 0, H = 0, dpr = 1, P = [], ready = false, shown = 0, gathered = 0, t0 = performance.now();
+  const src = new Image(); src.src = 'assets/locken-cut.webp';
+  src.decode().then(() => {
+    const sw = 120, sh = Math.round(sw * src.height / src.width), c = document.createElement('canvas'); c.width = sw; c.height = sh; const x = c.getContext('2d'); x.drawImage(src, 0, 0, sw, sh);
+    const d = x.getImageData(0, 0, sw, sh).data, rows = [];
+    for (let j = 0; j < sh; j++) { let a = -1, b = -1; for (let i = 0; i < sw; i++) if (d[(j * sw + i) * 4 + 3] > 120) { if (a < 0) a = i; b = i; } rows.push([a, b]); }
+    const N = small() ? 4200 : 7600; let tries = 0;
+    while (P.length < N && tries++ < N * 30) {
+      const i = Math.random() * sw | 0, j = Math.random() * sh | 0, k = (j * sw + i) * 4; if (d[k + 3] < 120) continue;
+      const L = (d[k] * .3 + d[k + 1] * .55 + d[k + 2] * .15) / 255; if (Math.random() > .25 + L * .9) continue;
+      const [a, b] = rows[j], half = Math.max(1, (b - a) / 2), cx = (a + b) / 2;
+      const x0 = (i - sw / 2) / sh, y0 = j / sh, z0 = (Math.random() * 2 - 1) * Math.sqrt(Math.max(0, 1 - ((i - cx) / half) ** 2)) * half / sh;
+      const th = Math.random() * 6.283, r = .6 + Math.random() * 1.4;
+      P.push({ x: x0, y: y0, z: z0, L: .35 + L * .65, sx: Math.cos(th) * r, sy: Math.sin(th) * r * .7 - .2, sz: (Math.random() - .5), dl: Math.random() * .35, tw: Math.random() * 6.28, dx: (Math.random() - .5) * .6, dy: -(.2 + Math.random() * .8) });
+    }
+    ready = true;
+  }).catch(() => { ready = true; });
+  const size = () => { dpr = Math.min(devicePixelRatio || 1, 1.5); W = cv.clientWidth; H = cv.clientHeight; cv.width = W * dpr; cv.height = H * dpr; }; size(); addEventListener('resize', size);
+  function drawDots(now, dissolve) {
+    g.setTransform(dpr, 0, 0, dpr, 0, 0); g.clearRect(0, 0, W, H); if (!P.length) return;
+    const bh = small() ? H * .4 : H * .7, cx = small() ? W * .5 : W * .47, top = small() ? H * .13 : H * .2, t = (now - t0) / 1000;
+    const a = Math.sin(t * .45) * .55, ca = Math.cos(a), sa = Math.sin(a), floorY = top + bh;
+    for (let n = 0; n < P.length; n++) {
+      const p = P[n], gt = ease(clamp((gathered - p.dl) / .65)); if (gt <= 0) continue;
+      let x = p.x * ca + p.z * sa, y = p.y, z = -p.x * sa + p.z * ca;
+      x = lerp(p.sx, x, gt); y = lerp(p.sy + .5, y, gt);
+      if (dissolve > 0) { const k = ease(clamp(dissolve * 1.3 - p.dl * .6)); x += p.dx * k; y += p.dy * k * 1.2; }
+      const px = cx + x * bh, py = top + y * bh, tw = .65 + .35 * Math.sin(t * 2.4 + p.tw), al = p.L * tw * gt * (1 - clamp(dissolve * 1.15 - p.dl * .3)) * (.75 + z * 1.2);
+      if (al <= .02) continue;
+      g.globalAlpha = Math.min(1, al); g.fillStyle = p.L > .82 ? '#fff7e6' : '#d9c9ae'; const s = p.L > .9 ? 1.6 : 1.1; g.fillRect(px, py, s, s);
+      if (n % 3 === 0 && dissolve < .5 && gt > .9) { const ry = floorY + (floorY - py) * .55; if (ry < H) { g.globalAlpha = al * .12 * (1 - (ry - floorY) / (bh * .4)); if (g.globalAlpha > 0) g.fillRect(px, ry, s, s); } }
+    }
+    g.globalAlpha = 1;
+  }
+
+  /* ── the loader: a real count of what the first screen needs, never less than two seconds ── */
+  const need = ['site/img/t2.webp', 'site/img/logo.webp', 'site/img/logo-black.webp', 'assets/locken-cut.webp'];
+  let got = 0; need.forEach((u) => { const i = new Image(); i.onload = i.onerror = () => got++; i.src = u; });
+  const fontP = document.fonts ? document.fonts.ready : Promise.resolve(); let fontsIn = false; fontP.then(() => { fontsIn = true; });
+  let loaded = false; const minT = still ? 300 : 2200;
+  function loader(now) { const real = (got / need.length) * .8 + (fontsIn ? .2 : 0), time = clamp((now - t0) / minT); shown = Math.min(real, time); $('#pct').textContent = Math.round(shown * 100);
+    gathered = still ? 1 : shown * 1.05; if (shown >= 1 && ready && !loaded) { loaded = true; gathered = 1.4; document.body.classList.remove('loading'); } }
+
+  /* ── one loop: every pinned part reads how far through it the page is ── */
+  const prog = (el) => { const r = el.getBoundingClientRect(); return clamp(-r.top / (r.height - innerHeight)); }, inView = (el) => { const r = el.getBoundingClientRect(); return r.bottom > 0 && r.top < innerHeight; };
+  const hero = $('#hero'), solid = $('#solid'), floor = $('#floor'), cap2 = $('#cap2'), heroUI = $$('.hl, .hr, .hpill, .hmore');
+  const inside = $('#inside'), inB = $('#inB'), quote = $('#quote'), inH = $('.in-h');
+  // the notes: where each sits, its size, its tier
+  const NOTES = [['bergamot', 'Top', 'Bergamot', 36, 33, 96], ['tuberose', 'Heart', 'Tuberose', 27, 66, 118], ['rose', 'Heart', 'Rose', 38, 86, 96], ['almond', 'Top', 'Almond', 67, 24, 92], ['sandalwood', 'Base', 'Sandalwood', 84, 44, 130], ['coffee', 'Top', 'Coffee', 76, 64, 104], ['cacao', 'Base', 'Cacao', 64, 85, 100]];
+  $('#notes').innerHTML = NOTES.map(([f, t, n, x, y, w]) => `<div class="note" style="left:${x}%;top:${small() ? 30 + y * .66 : y}%;--w:${w}px"><img src="assets/ing2/${f}.webp" alt="" loading="lazy"><span><b>${t}</b>${n}</span></div>`).join('');
+  const notes = $$('.note');
+  const who = $('#whoImg'), film = $('#film'), fv = film.querySelector('video'), words = (() => { const h = $('#filmT'); h.innerHTML = h.textContent.split(' ').map((w) => `<span class="w">${w}</span>`).join(' '); return $$('#filmT .w'); })();
+  const wall = $('#wall'), mqA = $('#mqA'), mqB = $('#mqB'), cimgs = $$('.ccard img'), csides = $$('.cside > div');
+  const cse = $('#case'), boxp = $('#boxp'), rig = $('#rig');
+  const films = $('#films'), fms = $$('.fm'), bars = $$('.fbars i');
+  const scs = $$('.sc figure');
+  const shop = $('#shop'), shps = $$('.sh-p'), shbs = $$('.sh-b'), idx = $$('#idx button'), glow = $('#glow'), ghost = $('#ghost');
+  const GLOW = ['rgba(240, 145, 90, .34)', 'rgba(232, 157, 27, .32)', 'rgba(229, 138, 146, .34)'], NAMES = ['VERS', 'LOCKEN', 'FRESCA'];
+  const setImg = $('#setImg'), lights = $$('[data-light]');
+  let picked = -1, wallK = -1, shopK = -1;
+  const swap = (els, k) => els.forEach((e, i) => e.classList.toggle('on', i === k));
+  idx.forEach((b, i) => b.addEventListener('click', () => { const r = shop.getBoundingClientRect(), span = shop.offsetHeight - innerHeight; scrollTo({ top: scrollY + r.top + span * (i + .5) / 3, behavior: still ? 'auto' : 'smooth' }); }));
+  // the case: choose which bottle is inside
+  const CS = [['Vers', 'assets/vers-cut.webp', '₹8,000'], ['Locken', 'assets/locken-cut.webp', '₹8,000'], ['Fresca', 'assets/fresca-cut.webp', '₹7,000']];
+  $$('#chips button').forEach((b) => b.addEventListener('click', () => { const i = +b.dataset.i, [n, im, pr] = CS[i]; $$('#chips button').forEach((x) => x.classList.toggle('on', x === b));
+    $('#inbottle').src = im; $('#boxN').textContent = n; $('#csPr').innerHTML = `${pr}<small>100 ml</small>`; $('#csAdd').dataset.add = n; $('#csAdd').textContent = `⌂ Add ${n} to bag`; }));
+
+  function frame(now) {
+    requestAnimationFrame(frame);
+    if (!loaded) loader(now);
+    // hero: the points, then they let go and the bottle comes back solid, closer
+    if (inView(hero)) { const p = prog(hero), d = still ? 0 : seg(p, .08, .42);
+      drawDots(now, d); heroUI.forEach((e) => { e.style.opacity = loaded ? 1 - seg(p, .02, .14) : ''; });
+      const s = ease(seg(p, .3, .62)), z = ease(seg(p, .45, 1)); solid.style.opacity = s; floor.style.opacity = s * .9;
+      solid.style.transform = `translateX(-50%) translateY(${(1 - s) * 30 - z * (small() ? 6 : 10)}vh) scale(${.86 + s * .14 + z * (small() ? .22 : .42)}) rotate(${(1 - s) * -4}deg)`;
+      cap2.style.opacity = ease(seg(p, .62, .78)) * (1 - seg(p, .93, 1)); cap2.style.transform = `translateY(calc(-50% + ${(1 - seg(p, .62, .8)) * 20}px))`; }
+    // the notes: the bottle comes up pale, the notes arrive one by one, then the words and the quote
+    if (inView(inside)) { const p = prog(inside);
+      const b = ease(seg(p, .02, .2)); inB.style.opacity = .25 + b * .75; inB.style.filter = `drop-shadow(0 30px 30px rgba(40, 25, 10, ${.18 * b})) saturate(${.2 + b * .8}) brightness(${1.25 - b * .25})`;
+      notes.forEach((n, i) => { const k = ease(seg(p, .16 + i * .055, .26 + i * .055)), out = ease(seg(p, .72, .86)); n.style.opacity = k * (1 - out); n.style.transform = `translate(-50%, -50%) scale(${.6 + k * .4}) translateY(${(1 - k) * 30 - out * 20}px)`; });
+      const q = ease(seg(p, .74, .9)); quote.style.opacity = q; quote.style.transform = `translate(-50%, ${(1 - q) * 16}px)`; inH.style.opacity = 1 - ease(seg(p, .7, .82));
+      inB.style.transform = `translateX(-50%) translateY(${-q * 8}vh) scale(${1 - q * .1})`; }
+    // the portrait settles as it rises
+    if (inView(who)) { const r = who.getBoundingClientRect(), k = clamp(1 - (r.top + r.height / 2) / innerHeight); who.style.transform = `scale(${1.14 - k * .14}) translateY(${(1 - k) * 4}%)`; }
+    // the film plays only while it is seen; its words light one by one
+    if (inView(film)) { if (fv.paused) { if (fv.preload === 'none') fv.preload = 'auto'; fv.play().catch(() => {}); } const r = film.getBoundingClientRect(), k = clamp((innerHeight - r.top) / (innerHeight * 1.4)); words.forEach((w, i) => w.classList.toggle('on', i / words.length < k * 1.15)); } else if (!fv.paused) fv.pause();
+    // the wall of words drifts both ways; the card shows each bottle in turn
+    if (inView(wall)) { const p = prog(wall); mqA.style.transform = `translateX(${-p * 40}%)`; mqB.style.transform = `translateX(${-40 + p * 40}%)`;
+      const k = Math.min(2, Math.floor(p * 3 * .999)); if (k !== wallK) { wallK = k; swap(cimgs, k); swap(csides, k); } }
+    // the case lifts away and turns a little
+    if (inView(cse)) { const p = prog(cse), l = ease(seg(p, .12, .7)); boxp.style.transform = `translateY(${-l * 560}px) rotateY(${l * 18}deg)`; rig.style.transform = `rotateX(-14deg) rotateY(${-32 + p * 26}deg)`; }
+    // the films: each scene holds, eases out of its zoom, gives way to the next
+    if (inView(films)) { const p = prog(films) * 3; fms.forEach((f, i) => { const v = clamp(p - i), o = i === 0 ? 1 - seg(p, .85, 1) : seg(p, i - .15, i) * (1 - (i === 2 ? 0 : seg(p, i + .85, i + 1)));
+      f.style.opacity = o; f.firstElementChild.style.transform = `scale(${1.12 - v * .12})`; bars[i].style.setProperty('--f', v.toFixed(3)); }); }
+    // the scenes curl back as they come up, and lie flat at the middle of the screen
+    scs.forEach((f) => { const r = f.getBoundingClientRect(); if (r.bottom < -50 || r.top > innerHeight + 50) return; const k = clamp((r.top + r.height * .3 - innerHeight * .45) / (innerHeight * .55)); f.style.setProperty('--k', k.toFixed(3)); });
+    // choose your signature
+    if (inView(shop)) { const p = prog(shop), k = Math.min(2, Math.floor(p * 3 * .999)); if (k !== shopK) { shopK = k; swap(shps, k); swap(shbs, k); swap(idx, k); glow.style.setProperty('--g', GLOW[k]); ghost.textContent = NAMES[k]; } }
+    if (inView(setImg)) { const r = setImg.getBoundingClientRect(), k = clamp(1 - (r.top + r.height / 2) / innerHeight); setImg.style.transform = `scale(${1.1 - k * .1})`; }
+    // the bar turns dark over the pale parts
+    const mid = 30; document.body.classList.toggle('light', lights.some((s) => { const r = s.getBoundingClientRect(); return r.top <= mid && r.bottom > mid; }));
+  }
+  requestAnimationFrame(frame);
+})();
+</script>
+</body>
+</html>
