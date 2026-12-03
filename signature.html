@@ -791,12 +791,15 @@ body.light .bag, body.light .go { background: transparent; color: var(--wine); b
   GAL.init = () => { const cv = document.createElement('canvas'); cv.className = 'selc'; GAL.host.insertBefore(cv, GAL.host.firstChild);
     const gl = cv.getContext('webgl', { alpha: true, premultipliedAlpha: true, antialias: true });
     const pr = gl && mkProg(gl, `attribute vec2 g; uniform vec4 R; uniform vec2 S; varying vec2 v; varying float sh, vis;
-      void main() { vec2 p = R.xy + g * R.zw; float top = S.y * .17, bot = S.y * .85, rad = S.y * .085, a = 0., y = p.y;
-        float cx = R.x + R.z * .5, xx = (p.x - cx) / (R.z * .5), lead = 1. + .55 * xx * xx;
-        if (y < top) { a = (top - y) / rad * lead; y = top - rad * sin(min(a, 3.1)) / lead; } else if (y > bot) { a = (y - bot) / rad * lead; y = bot + rad * sin(min(a, 3.1)) / lead; }
-        float z = rad * (1. - cos(min(a, 3.1))), P = S.y * 1.35, f = P / (P + z);
-        v = g; sh = .5 + .5 * cos(min(a, 3.1)); vis = 1. - smoothstep(1.9, 2.5, a);
-        gl_Position = vec4((S.x * .5 + (p.x - S.x * .5) * f) / S.x * 2. - 1., 1. - (S.y * .5 + (y - S.y * .5) * f) / S.y * 2., 0., 1.); }`,
+      void main() { vec2 p = R.xy + g * R.zw; float top = S.y * .2, bot = S.y * .76, rad = S.y * .11, a = 0., y = p.y, z = 0., d = 0., sg = 0.;
+        float cx = R.x + R.z * .5, xx = (p.x - cx) / (R.z * .5), lead = 1. + .7 * xx * xx + .18 * xx * sign(cx - S.x * .5);
+        if (y > bot) { d = (y - bot) * lead; sg = 1.; } else if (y < top) { d = (top - y) * lead; sg = -1.; }
+        if (d > 0.) { a = min(d / rad, 1.38); float r = max(d - rad * 1.38, 0.);
+          float yo = rad * sin(a) + r * cos(1.38), zo = rad * (1. - cos(a)) + r * sin(1.38);
+          y = (sg > 0. ? bot : top) + sg * yo / lead; z = zo / lead; }
+        float P = S.y * 1.5; z = min(z, P * .6); float f = P / (P - z), oy = S.y * .5;
+        v = g; sh = 1. - .78 * sin(a) - .2 * smoothstep(0., P * .2, z); vis = 1. - smoothstep(P * .1, P * .3, z);
+        gl_Position = vec4((cx + (p.x - cx) * f) / S.x * 2. - 1., 1. - (oy + (y - oy) * f) / S.y * 2., 0., 1.); }`,
       `precision mediump float; uniform sampler2D T; uniform vec2 cs; uniform float zm; varying vec2 v; varying float sh, vis;
       void main() { vec4 c = texture2D(T, (v - .5) * cs * zm + .5); gl_FragColor = vec4(c.rgb * (.3 + .7 * sh), 1.) * vis; }`);
     if (!pr) { cv.remove(); GAL.dead = true; return; }
