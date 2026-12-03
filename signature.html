@@ -315,7 +315,8 @@ body.light .bag, body.light .go { background: transparent; color: var(--wine); b
 /* ── the reel pass: the notes fall into the glass, the films shown whole, the shop changes word by word ── */
 .in-glow { position: absolute; z-index: 2; width: 34vh; height: 34vh; transform: translate(-50%, -50%); border-radius: 50%; background: radial-gradient(closest-side, rgba(255, 216, 150, .75), rgba(240, 180, 80, .22) 55%, transparent); mix-blend-mode: screen; opacity: 0; pointer-events: none; }
 .note { will-change: transform, opacity; } .note span { transition: none; }
-.fm .tx { transition: none; }
+.fm { transition: opacity 1s ease, visibility 0s linear 1s; } .fm.on { opacity: 1; visibility: visible; transition: opacity 1s ease; }
+.fm .tx { opacity: 0; transform: translateY(34px); transition: opacity .5s ease, transform .6s ease; } .fm.on .tx { opacity: 1; transform: none; transition: opacity .8s ease .35s, transform 1s cubic-bezier(.2, .7, .2, 1) .35s; }
 #shop .stick { background: radial-gradient(80% 80% at 58% 62%, #3D0F22, #1A0610 72%); }
 .glow { left: 58%; top: 60%; width: 66vw; height: 92vh; background: radial-gradient(closest-side, var(--g, rgba(232, 157, 27, .4)), transparent); }
 .ghost { left: 58%; top: 52%; color: rgba(255, 255, 255, .022); -webkit-text-stroke: 1px rgba(226, 183, 149, .14); transition: opacity .3s; } .ghost.sw { opacity: 0; }
@@ -664,8 +665,8 @@ body.light .bag, body.light .go { background: transparent; color: var(--wine); b
     // the case lifts away and turns a little
     if (inView(cse)) { const p = prog(cse), l = ease(seg(p, .12, .7)); boxp.style.transform = `translateY(${-l * 560}px) rotateY(${l * 18}deg)`; boxp.style.opacity = 1 - seg(l, .45, .85); rig.style.transform = `rotateX(-14deg) rotateY(${-32 + p * 26 + yaw}deg)`; }
     // the films: each scene holds, eases out of its zoom, gives way to the next
-    if (inView(films)) { const p = prog(films) * 3; fms.forEach((f, i) => { const v = clamp(p - i), o = i === 0 ? 1 - seg(p, .85, 1) : seg(p, i - .15, i) * (1 - (i === 2 ? 0 : seg(p, i + .85, i + 1)));
-      f.style.opacity = o; f.style.visibility = o > 0 ? 'visible' : 'hidden'; const ts = ease(seg(p - i, -.05, .22)), tx = f.lastElementChild; tx.style.opacity = ts; tx.style.transform = `translateY(${(1 - ts) * 34}px)`; bars[i].style.setProperty('--f', v.toFixed(3)); }); }
+    if (inView(films)) { const p = prog(films) * 3, idx = Math.max(0, Math.min(2, Math.floor(p + .07))); fms.forEach((f, i) => { const v = clamp(p - i);
+      if (f.dataset.on !== String(i === idx)) { f.dataset.on = i === idx; f.classList.toggle('on', i === idx); } bars[i].style.setProperty('--f', v.toFixed(3)); }); }
     // the scenes curl back as they come up, and lie flat at the middle of the screen
     // choose your signature
     if (inView(shop)) { const k = Math.min(2, Math.floor(prog(shop) * 3 * .999)); if (k !== shopK) { shopK = k; swap(shps, k); swap(shbs, k); swap(idx, k); glow.style.setProperty('--g', GLOW[k]); ghost.classList.add('sw'); clearTimeout(ghost.tm); ghost.tm = setTimeout(() => { ghost.textContent = NAMES[shopK]; ghost.classList.remove('sw'); }, 300); } }
