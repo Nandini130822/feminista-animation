@@ -71,10 +71,10 @@ body.loading .hl, body.loading .hr, body.loading .hpill, body.loading .hmore { o
 .cap2 p { font: 400 clamp(30px, 3.4vw, 54px)/1.05 var(--sans); color: rgba(244, 241, 236, .55); } .cap2 small { display: block; margin-top: 10px; font: 500 10px/1 var(--sans); letter-spacing: .2em; text-transform: uppercase; color: var(--gold); }
 
 /* ── 2 · the notes, on a pale page ── */
-#inside { height: 380vh; } #inside .stick { background: var(--paper); color: #0b0a0a; }
+#inside { height: 470vh; } #inside .stick { background: var(--paper); color: #0b0a0a; }
 .in-h { position: absolute; left: var(--edge); top: 150px; z-index: 3; }
 .in-h .eyebrow { color: rgba(11, 10, 10, .6); } .in-h h2 { margin-top: 14px; font: 400 clamp(40px, 4.6vw, 74px)/1.02 var(--serif); letter-spacing: -.02em; } .in-h h2 span { display: block; color: rgba(11, 10, 10, .45); }
-.in-b { position: absolute; left: 50%; top: 18vh; height: 64vh; width: auto; max-width: none; transform: translateX(-50%); opacity: 0; filter: drop-shadow(0 30px 30px rgba(40, 25, 10, .18)); }
+.in-b { position: absolute; z-index: 1; left: 50%; top: 18vh; height: 64vh; width: auto; max-width: none; transform: translateX(-50%); opacity: 0; filter: drop-shadow(0 30px 30px rgba(40, 25, 10, .18)); }
 .note { position: absolute; z-index: 2; display: grid; justify-items: center; gap: 6px; opacity: 0; transform: translate(-50%, -50%) scale(.6); }
 .note img { width: var(--w, 110px); height: auto; filter: drop-shadow(0 14px 14px rgba(40, 25, 10, .2)); } .note span { display: inline-flex; gap: 6px; align-items: center; font: 500 10px/1 var(--sans); white-space: nowrap; } .note span b { padding: 4px 7px; border-radius: 99px; background: #6D1F3A; color: #fff; font: 500 8.5px/1 var(--sans); }
 .quote { position: absolute; left: 50%; bottom: 7vh; width: min(560px, 86vw); transform: translateX(-50%); text-align: center; opacity: 0; }
@@ -149,7 +149,7 @@ body.loading .hl, body.loading .hr, body.loading .hpill, body.loading .hmore { o
 
 /* ── 7 · the films ── */
 #films { height: 420vh; } #films .stick { background: var(--ink2); }
-.fm { position: absolute; inset: 0; opacity: 0; visibility: hidden; } .fm:first-child { visibility: visible; } .fm img { width: 100%; height: 100%; object-fit: cover; transform: scale(1.12); will-change: transform; }
+.fm { position: absolute; inset: 0; opacity: 0; visibility: hidden; } .fm:first-child { visibility: visible; } .fm img, .fmc { position: absolute; left: 0; top: 0; width: 100%; height: 100%; object-fit: cover; display: block; } .glon .fm img { visibility: hidden; }
 .fm::after { content: ''; position: absolute; inset: 0; background: linear-gradient(0deg, rgba(42, 9, 21, .7), transparent 45%); }
 .fm .tx { position: absolute; z-index: 1; left: var(--edge); bottom: 7vh; } .fm .tx small { font: 500 12px/1 var(--sans); color: rgba(255, 255, 255, .85); } .fm .tx h2 { margin-top: 6px; font: 400 clamp(64px, 9vw, 150px)/.9 var(--serif); letter-spacing: -.03em; }
 .fbars { position: absolute; z-index: 2; right: var(--edge); bottom: 8vh; display: flex; gap: 8px; } .fbars i { width: 40px; height: 2px; background: rgba(255, 255, 255, .25); overflow: hidden; } .fbars i::after { content: ''; display: block; height: 100%; width: calc(var(--f, 0) * 100%); background: #fff; }
@@ -158,10 +158,11 @@ body.loading .hl, body.loading .hr, body.loading .hpill, body.loading .hmore { o
 .sel { position: relative; padding: 130px var(--edge) 70px; }
 .sel-h { max-width: 1400px; margin: 0 auto; display: flex; justify-content: space-between; align-items: flex-end; gap: 30px; }
 .sel h2 { margin-top: 14px; font: 400 clamp(44px, 5vw, 84px)/.95 var(--serif); letter-spacing: -.03em; } .sel-h > p { color: var(--mute); padding-bottom: 8px; }
-.sgrid { position: relative; height: 1720px; max-width: 1400px; margin: 60px auto 0; }
+.sgrid { position: relative; height: 3020px; max-width: 1400px; margin: 60px auto 0; }
 .sc { position: absolute; left: var(--x); top: var(--y); width: var(--w); }
 .sc a { position: relative; display: block; aspect-ratio: var(--r, 1.5); }
-.sc canvas { position: absolute; inset: 0; width: 100%; height: 100%; display: block; }
+.sc img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; display: block; } .sc p { position: relative; z-index: 1; }
+.selc { position: fixed; inset: 0; width: 100%; height: 100%; z-index: 0; pointer-events: none; }
 .sc .v { position: absolute; left: 14px; bottom: 16px; z-index: 1; padding: 7px 12px; border-radius: 99px; background: var(--gold); color: var(--noir); font: 500 10px/1 var(--sans); opacity: 0; transform: translateY(6px); transition: opacity .4s, transform .5s var(--ease); } .sc:hover .v { opacity: 1; transform: none; }
 .sc p { margin-top: 12px; font: 500 11.5px/1.4 var(--sans); color: var(--mute); } .sc p b { color: var(--gold); font-weight: 500; margin-right: 10px; } .sc p em { font-style: normal; color: var(--ivory); font-weight: 500; margin-right: 8px; }
 
@@ -311,6 +312,17 @@ body.light .bag, body.light .go { background: transparent; color: var(--wine); b
 .big b { font-family: var(--serif); font-weight: 400; letter-spacing: .04em; font-size: clamp(64px, 11.5vw, 200px); } .btn { white-space: nowrap; } .big span { font: italic 400 20px/1 var(--serif); }
 .fcols a { font-size: 13.5px; }
 .b3c { position: absolute; inset: 0; width: 100%; height: 100%; pointer-events: none; }
+/* ── the reel pass: the notes fall into the glass, the films shown whole, the shop changes word by word ── */
+.in-glow { position: absolute; z-index: 2; width: 34vh; height: 34vh; transform: translate(-50%, -50%); border-radius: 50%; background: radial-gradient(closest-side, rgba(255, 216, 150, .75), rgba(240, 180, 80, .22) 55%, transparent); mix-blend-mode: screen; opacity: 0; pointer-events: none; }
+.note { will-change: transform, opacity; } .note span { transition: none; }
+.fm .tx { transition: none; }
+#shop .stick { background: radial-gradient(80% 80% at 58% 62%, #3D0F22, #1A0610 72%); }
+.glow { left: 58%; top: 60%; width: 66vw; height: 92vh; background: radial-gradient(closest-side, var(--g, rgba(232, 157, 27, .4)), transparent); }
+.ghost { left: 58%; top: 52%; color: rgba(255, 255, 255, .022); -webkit-text-stroke: 1px rgba(226, 183, 149, .14); transition: opacity .3s; } .ghost.sw { opacity: 0; }
+.sh-l h2 { color: var(--ivory); font-style: normal; font-size: clamp(30px, 2.8vw, 46px); }
+.sh-p { opacity: 0; filter: blur(10px); transform: translateY(10px); transition: opacity .26s, filter .26s, transform .26s; }
+.sh-p.on { opacity: 1; filter: none; transform: none; transition: opacity .7s var(--ease) .24s, filter .7s var(--ease) .24s, transform .9s var(--ease) .24s; }
+.sh-b { left: 58%; bottom: 5vh; height: 72vh; transition: opacity .3s, transform .5s var(--ease); } .sh-b.on { transition: opacity .9s var(--ease) .2s, transform 1.2s var(--ease) .2s; }
 /* ── phones and narrow windows ── */
 @media (max-width: 900px) {
   .bar nav { display: none; } .bar .r { gap: 10px; margin-left: auto; } .notch { width: 220px; height: 44px; } .notch img { height: 27px; }
@@ -323,11 +335,14 @@ body.light .bag, body.light .go { background: transparent; color: var(--wine); b
   .mq { font-size: 26vw; } .ccard { width: 64vw; margin-top: -12vh; } .cside { left: var(--edge); right: var(--edge); top: auto; bottom: 7vh; transform: none; width: auto; height: 110px; text-align: center; } .cside h3 { font-size: 26px; }
   .cs-t { top: 96px; transform: none; width: auto; right: var(--edge); } .cs-t h2 { font-size: 36px; } .buy .btn { white-space: nowrap; } .cs-t p { font-size: 12.5px; } .chips { margin: 14px 0 16px; } .buy { gap: 14px; }
   .scene3d { left: 50%; top: 77%; transform: scale(.62); } .cap2 { top: 84%; } .drag { display: none; }
-  .sel-h { flex-direction: column; align-items: flex-start; } .sgrid { height: auto; display: grid; gap: 40px; } .turn { display: none; } .sc { position: relative; left: 0; top: 0; width: 100%; }
+  .sel-h { flex-direction: column; align-items: flex-start; } .sgrid { height: auto; display: grid; gap: 44px; } .turn { display: none; } .sc { position: relative; left: 0; top: 0; width: 84%; } .sc:nth-child(even) { margin-left: 16%; }
   .sh-l { top: 84px; width: auto; right: var(--edge); } .sh-p h3 { font-size: 46px; } .sh-p .sm { margin: 8px 0 10px; font-size: 13px; } .sh-p dl { display: none; }
-  .sh-b { left: 50%; height: 34vh; bottom: 3vh; } .sh-p .sm { display: none; } .glow { left: 50%; top: 74%; } .ghost { left: 50%; top: 74%; } .idx { top: auto; bottom: 22px; right: var(--edge); }
+  .sh-b { left: 50%; height: 40vh; bottom: 4vh; } .in-glow { width: 24vh; height: 24vh; } .sh-p .sm { display: none; } .glow { left: 50%; top: 74%; } .ghost { left: 50%; top: 74%; } .idx { top: auto; bottom: 22px; right: var(--edge); }
   .set .card { aspect-ratio: .9; } .pair { grid-template-columns: 1fr; padding-top: 80px; } .duo { height: 56vh; min-height: 0; }
   .feats { grid-template-columns: 1fr 1fr; } .fcols { grid-template-columns: 1fr 1fr; } .big { flex-direction: column; align-items: flex-start; } .legal { flex-direction: column; }
+}
+@media (max-width: 900px) and (orientation: portrait) {
+  .fm img, .fmc { top: 15vh; height: min(58vh, 112vw); } .fm::after { background: linear-gradient(0deg, #2A0915 18%, rgba(42, 9, 21, 0) 46%); } .fm .tx { bottom: 7vh; } .fm .tx h2 { font-size: 64px; }
 }
 @media (prefers-reduced-motion: reduce) { * { transition-duration: .01ms !important; } }
 </style>
@@ -373,7 +388,7 @@ body.light .bag, body.light .go { background: transparent; color: var(--wine); b
     <div class="stick">
       <div class="in-h"><p class="eyebrow">Inside Locken</p><h2>Seven notes.<span>One signature.</span></h2></div>
       <img class="in-b" id="inB" src="assets/locken-cut.webp" alt="">
-      <div id="notes"></div>
+      <div id="notes"></div><div class="in-glow" id="inGlow"></div>
       <div class="quote" id="quote"><p>“It smells like almond, coffee and a slow vanilla close.”</p><small>Top · almond, coffee, bergamot, lemon &nbsp;·&nbsp; Heart · tuberose, jasmine, rose, orris &nbsp;·&nbsp; Base · tonka, cacao, vanilla, sandalwood</small></div>
     </div>
   </section>
@@ -446,11 +461,15 @@ body.light .bag, body.light .go { background: transparent; color: var(--wine); b
   <section class="sel" id="scenes">
     <div class="sel-h"><div><p class="eyebrow">The Feminista world</p><h2>Selected scenes</h2></div><p>Hover a scene to step into its world.</p></div>
     <div class="sgrid">
-      <div class="sc" data-src="assets/brand/shadow.webp" style="--x:64%;--y:0px;--w:24%;--r:.75"><a href="site/sig-about.html" aria-label="The woman"><canvas></canvas><span class="v">View our story</span></a><p><b>01</b><em>The woman</em>Never just one thing.</p></div>
-      <div class="sc" data-src="site/img/t1.webp" style="--x:22%;--y:230px;--w:24%;--r:.667"><a href="sig-locken.html" aria-label="Locken"><canvas></canvas><span class="v">View Locken</span></a><p><b>02</b><em>Locken</em>Held to the light.</p></div>
-      <div class="sc" data-src="site/img/p-locken-4.webp" style="--x:66%;--y:600px;--w:25%;--r:.8"><a href="sig-locken.html" aria-label="Locken, after dark"><canvas></canvas><span class="v">View Locken</span></a><p><b>03</b><em>Locken</em>Worn after dark.</p></div>
-      <div class="sc" data-src="assets/brand/hero.webp" style="--x:0%;--y:830px;--w:40%;--r:1.37"><a href="site/sig-about.html" aria-label="Who is she"><canvas></canvas><span class="v">View our story</span></a><p><b>04</b><em>Our story</em>A journey of modern femininity.</p></div>
-      <div class="sc" data-src="site/img/story-flatlay.webp" style="--x:42%;--y:1280px;--w:26%;--r:1"><a href="sig-locken.html" aria-label="Locken, laid with orchids"><canvas></canvas><span class="v">View Locken</span></a><p><b>05</b><em>Locken</em>Orchids, orange, vanilla, cinnamon.</p></div>
+      <div class="sc" style="--x:62%;--y:0px;--w:24%;--r:0.75"><a href="site/sig-about.html" aria-label="The woman"><img src="assets/brand/shadow.webp" alt="A woman in a black gown, half in shadow" loading="lazy" decoding="async"><span class="v">View our story</span></a><p><b>01</b><em>The woman</em>Never just one thing.</p></div>
+      <div class="sc" style="--x:8%;--y:260px;--w:26%;--r:0.667"><a href="sig-locken.html" aria-label="Locken"><img src="site/img/t1.webp" alt="A woman at a marble table, holding Locken" loading="lazy" decoding="async"><span class="v">View Locken</span></a><p><b>02</b><em>Locken</em>Held to the light.</p></div>
+      <div class="sc" style="--x:56%;--y:620px;--w:30%;--r:0.8"><a href="sig-locken.html" aria-label="Locken"><img src="site/img/p-locken-4.webp" alt="Locken in a hand, a black sheer sleeve" loading="lazy" decoding="async"><span class="v">View Locken</span></a><p><b>03</b><em>Locken</em>Worn after dark.</p></div>
+      <div class="sc" style="--x:4%;--y:960px;--w:42%;--r:1.37"><a href="site/sig-about.html" aria-label="Our story"><img src="assets/brand/hero.webp" alt="A woman seated in low light" loading="lazy" decoding="async"><span class="v">View our story</span></a><p><b>04</b><em>Our story</em>A journey of modern femininity.</p></div>
+      <div class="sc" style="--x:66%;--y:1260px;--w:24%;--r:0.667"><a href="sig-locken.html" aria-label="Locken"><img src="site/img/t2.webp" alt="A woman in black, Locken held close" loading="lazy" decoding="async"><span class="v">View Locken</span></a><p><b>05</b><em>Locken</em>Her own signature.</p></div>
+      <div class="sc" style="--x:14%;--y:1560px;--w:44%;--r:1.777"><a href="luxe/sig-180.html" aria-label="The Art of 180"><img src="site/img/evaluation.webp" alt="A woman smelling blotters in the laboratory" loading="lazy" decoding="async"><span class="v">View the Art of 180</span></a><p><b>06</b><em>The Art of 180</em>Assessed and refined, until it is ready.</p></div>
+      <div class="sc" style="--x:62%;--y:1900px;--w:26%;--r:0.667"><a href="sig-locken.html" aria-label="Locken"><img src="site/img/t3.webp" alt="A woman in low gold light with Locken" loading="lazy" decoding="async"><span class="v">View Locken</span></a><p><b>07</b><em>Locken</em>In low gold light.</p></div>
+      <div class="sc" style="--x:6%;--y:2160px;--w:28%;--r:0.75"><a href="sig-fresca.html" aria-label="Fresca"><img src="site/img/fresca-spray.webp" alt="Fresca sprayed at the neck" loading="lazy" decoding="async"><span class="v">View Fresca</span></a><p><b>08</b><em>Fresca</em>Worn close, at the neck.</p></div>
+      <div class="sc" style="--x:44%;--y:2600px;--w:26%;--r:1"><a href="sig-locken.html" aria-label="Locken"><img src="site/img/story-flatlay.webp" alt="Locken among white orchids, orange and cinnamon" loading="lazy" decoding="async"><span class="v">View Locken</span></a><p><b>09</b><em>Locken</em>Orchids, orange, vanilla, cinnamon.</p></div>
     </div>
   </section>
 
@@ -515,7 +534,8 @@ body.light .bag, body.light .go { background: transparent; color: var(--wine); b
   const hero = $('#hero'), inside = $('#inside'), whoH = $('.who-h'), film = $('#film'), wall = $('#wall'), cse = $('#case'), films = $('#films'), shop = $('#shop'), setC = $('.set .card');
   const scs = $$('.sc'), lights = $$('[data-light]'), track = [hero, inside, whoH, film, wall, cse, films, shop, setC, ...scs, ...lights];
   const box = new Map(); let Y = scrollY, maxY = 0, dirty = true;
-  function measure() { const y = scrollY; track.forEach((el) => { const r = el.getBoundingClientRect(); box.set(el, { t: r.top + y, h: el === setC || scs.includes(el) ? el.offsetHeight : r.height }); }); maxY = document.documentElement.scrollHeight - innerHeight; dirty = true; }
+  const mHooks = [];
+  function measure() { const y = scrollY; track.forEach((el) => { const r = el.getBoundingClientRect(); box.set(el, { t: r.top + y, h: el === setC || scs.includes(el) ? el.offsetHeight : r.height }); }); maxY = document.documentElement.scrollHeight - innerHeight; dirty = true; mHooks.forEach((f) => f()); }
   const B = (el) => box.get(el), prog = (el) => { const b = B(el); return clamp((Y - b.t) / (b.h - innerHeight)); }, inView = (el, m = 0) => { const b = B(el); return b.t + b.h > Y - m && b.t < Y + innerHeight + m; };
   measure(); addEventListener('resize', measure); addEventListener('load', measure); if (document.fonts) document.fonts.ready.then(measure);
   new ResizeObserver(() => measure()).observe(document.body);
@@ -583,26 +603,12 @@ body.light .bag, body.light .go { background: transparent; color: var(--wine); b
   // the notes: where each sits, its size, its tier
   const NOTES = [['bergamot', 'Top', 'Bergamot', 36, 33, 96], ['tuberose', 'Heart', 'Tuberose', 27, 66, 118], ['rose', 'Heart', 'Rose', 38, 86, 96], ['almond', 'Top', 'Almond', 67, 24, 92], ['sandalwood', 'Base', 'Sandalwood', 84, 44, 130], ['coffee', 'Top', 'Coffee', 76, 64, 104], ['cacao', 'Base', 'Cacao', 64, 85, 100]];
   $('#notes').innerHTML = NOTES.map(([f, t, n, x, y, w]) => `<div class="note" style="left:${x}%;top:${small() ? 30 + y * .66 : y}%;--w:${w}px"><img src="assets/ing2/${f}.webp" alt=""><span><b>${t}</b>${n}</span></div>`).join('');
-  const notes = $$('.note');
+  const notes = $$('.note'), inGlow = $('#inGlow'); let inFill = 1, inG = null; addEventListener('resize', () => { inG = null; });
+  const inGeo = () => { const st = inside.firstElementChild; if (!inB.offsetHeight) return null; const g = { W: st.clientWidth, H: st.clientHeight, tx: inB.offsetLeft, ty: inB.offsetTop + inB.offsetHeight * .64, n: notes.map((n) => [n.offsetLeft, n.offsetTop]) };
+    inGlow.style.left = g.tx + 'px'; inGlow.style.top = g.ty + 'px'; return g; };
   const ghosts = $$('.stack .g'), fv = film.querySelector('video'), words = (() => { const h = $('#filmT'); h.innerHTML = h.textContent.split(' ').map((w) => `<span class="w">${w}</span>`).join(' '); return $$('#filmT .w'); })();
   const mqA = $('#mqA'), mqB = $('#mqB'), cimgs = $$('.ccard img'), csides = $$('.cside > div');
   const boxp = $('#boxp'), rig = $('#rig'), fms = $$('.fm'), bars = $$('.fbars i');
-  // the gallery: each picture drawn in thin upright strips, so it can bend like a sheet of paper
-  const curls = scs.map((el) => { const o = { el, c: el.querySelector('canvas'), im: new Image(), ok: false, k: 1, drawn: -1, hover: false }; o.x = o.c.getContext('2d');
-    o.im.onload = () => { o.ok = true; o.drawn = -1; o.pre = null; }; el.addEventListener('pointerenter', () => { o.hover = true; }); el.addEventListener('pointerleave', () => { o.hover = false; }); return o; });
-  function bend(o) { const c = o.c, w = c.clientWidth, h = c.clientHeight; if (!w || !o.ok) return; const d = 1, W2 = Math.round(w * d), H2 = Math.round(h * d);
-    if (c.width !== W2 || !o.pre) { c.width = W2; c.height = H2;   // the photograph, cropped and scaled to the card once, so each strip is a cheap copy
-      const im = o.im, f = Math.max(W2 / im.naturalWidth, H2 / im.naturalHeight), pc = document.createElement('canvas'); pc.width = W2; pc.height = H2;
-      pc.getContext('2d').drawImage(im, (W2 - im.naturalWidth * f) / 2, (H2 - im.naturalHeight * f) / 2, im.naturalWidth * f, im.naturalHeight * f); o.pre = pc; }
-    const x = o.x, k = o.k, N = Math.max(40, Math.round(W2 / 5)), cw = W2 / N;
-    x.globalCompositeOperation = 'source-over'; x.clearRect(0, 0, W2, H2);
-    if (k < .003) x.drawImage(o.pre, 0, 0);
-    else { for (let i = 0; i < N; i++) { const t = (i + .5) / N, e = 1 - Math.sin(Math.PI * t), top = k * H2 * (.03 + .05 * e), bot = k * H2 * (.06 + .3 * e * e);
-        x.drawImage(o.pre, i * cw, 0, cw, H2, i * cw, top, cw + .8, H2 - top - bot); }
-      // the shade of the bend, in one pass: darker where the sheet turns away
-      const g = x.createLinearGradient(0, 0, W2, 0), a = (v) => `rgba(28, 6, 14, ${(k * v).toFixed(3)})`; g.addColorStop(0, a(.7)); g.addColorStop(.25, a(.28)); g.addColorStop(.5, a(.18)); g.addColorStop(.75, a(.28)); g.addColorStop(1, a(.7));
-      x.globalCompositeOperation = 'source-atop'; x.fillStyle = g; x.fillRect(0, 0, W2, H2); x.globalCompositeOperation = 'source-over'; }
-    o.drawn = k; }
   // the five pictures open one after another as the grid comes up
   const tio = new IntersectionObserver((es) => es.forEach((e) => { if (e.isIntersecting) { e.target.classList.add('in'); tio.unobserve(e.target); } }), { threshold: .15 });
   $$('.tile').forEach((t) => tio.observe(t));
@@ -612,7 +618,7 @@ body.light .bag, body.light .go { background: transparent; color: var(--wine); b
   turn.addEventListener('pointerup', () => { dragX = null; }); turn.addEventListener('pointercancel', () => { dragX = null; });
   const CASE = [['#7A3A1C', '#2E1409', '#170904'], ['#6B5226', '#2A1D0C', '#140D05'], ['#7A2E44', '#2E0E18', '#17060C']];
   const shps = $$('.sh-p'), shbs = $$('.sh-b'), idx = $$('#idx button'), glow = $('#glow'), ghost = $('#ghost'), setImg = $('#setImg');
-  const GLOW = ['rgba(240, 145, 90, .34)', 'rgba(232, 157, 27, .3)', 'rgba(229, 138, 146, .34)'], NAMES = ['VERS', 'LOCKEN', 'FRESCA'];
+  const GLOW = ['rgba(240, 130, 70, .42)', 'rgba(232, 157, 27, .4)', 'rgba(229, 128, 140, .42)'], NAMES = ['VERS', 'LOCKEN', 'FRESCA'];
   let wallK = -1, shopK = -1, lastY = -1;
   const swap = (els, k) => els.forEach((e, i) => e.classList.toggle('on', i === k));
   idx.forEach((b, i) => b.addEventListener('click', () => { const s = B(shop); goTo(s.t + (s.h - innerHeight) * (i + .5) / 3); }));
@@ -629,9 +635,6 @@ body.light .bag, body.light .go { background: transparent; color: var(--wine); b
     Y = scrollY;
     // the hero's points move every frame; everything else only when the page has moved
     if (inView(hero)) drawDots(now, still ? 0 : seg(prog(hero), .08, .42));
-    curls.forEach((o) => { if (!inView(o.el, innerHeight * .6)) return; if (!o.im.src) o.im.src = o.el.dataset.src; if (!inView(o.el, 40)) return;
-      const b = B(o.el), mid = b.t - Y + b.h * .42, want = o.hover ? 0 : Math.min(1, Math.pow(Math.abs(mid - innerHeight * .5) / (innerHeight * .55), 1.3));
-      o.k += (want - o.k) * (1 - Math.pow(.86, dt / 16.7)); if (Math.abs(want - o.k) < .002) o.k = want; if (Math.abs(o.k - o.drawn) > .006 || (o.k === 0 && o.drawn !== 0)) bend(o); });
     if (Y === lastY && !dirty && loaded) return; lastY = Y; dirty = false;
     if (inView(hero)) { const p = prog(hero);
       heroUI.forEach((e) => { e.style.opacity = loaded ? 1 - seg(p, .02, .14) : ''; });
@@ -639,11 +642,17 @@ body.light .bag, body.light .go { background: transparent; color: var(--wine); b
       solid.style.transform = `translateX(-50%) translateY(${(1 - s) * 30 - z * 2}vh) scale(${.86 + s * .14 + z * (small() ? .14 : .16)})`;
       cap2.style.opacity = ease(seg(p, .62, .78)) * (1 - seg(p, .93, 1)); cap2.style.transform = `translateY(calc(-50% + ${(1 - seg(p, .62, .8)) * 20}px))`; }
     // the notes: the bottle comes up pale, the notes arrive one by one, then the quote
-    if (inView(inside)) { const p = prog(inside);
-      inB.style.opacity = .3 + ease(seg(p, .02, .2)) * .7;
-      notes.forEach((n, i) => { const k = ease(seg(p, .16 + i * .055, .26 + i * .055)), out = ease(seg(p, .72, .86)); n.style.opacity = k * (1 - out); n.style.transform = `translate(-50%, -50%) scale(${.6 + k * .4}) translateY(${(1 - k) * 30 - out * 20}px)`; });
-      const q = ease(seg(p, .74, .9)); quote.style.opacity = q; quote.style.transform = `translate(-50%, ${(1 - q) * 16}px)`; inH.style.opacity = 1 - ease(seg(p, .7, .82));
-      inB.style.transform = `translateX(-50%) translateY(${-q * 8}vh) scale(${1 - q * .1})`; }
+    if (inView(inside)) { const p = prog(inside); if (!inG) inG = inGeo();
+      inB.style.opacity = .3 + ease(seg(p, .02, .16)) * .7; let pulse = 0;
+      if (inG) notes.forEach((n, i) => { const k = ease(seg(p, .08 + i * .045, .18 + i * .045)), f = seg(p, .5 + i * .03, .64 + i * .03), u = f * f * (3 - 2 * f), w = f * f;
+        const [sx, sy] = inG.n[i], cx = (sx + inG.tx) / 2, cy = Math.min(sy, inG.ty) - inG.H * .12, iu = 1 - u;
+        const x = iu * iu * sx + 2 * iu * u * cx + u * u * inG.tx - sx, y = iu * iu * sy + 2 * iu * u * cy + u * u * inG.ty - sy + (1 - k) * 30;
+        n.style.opacity = (k * (1 - seg(f, .86, 1))).toFixed(3); n.style.zIndex = f > .72 ? 0 : 2;
+        n.style.transform = `translate(calc(-50% + ${x.toFixed(1)}px), calc(-50% + ${y.toFixed(1)}px)) scale(${((.6 + k * .4) * (1 - w * .84)).toFixed(3)}) rotate(${(w * (i & 1 ? 38 : -38)).toFixed(1)}deg)`;
+        n.lastElementChild.style.opacity = (1 - seg(f, 0, .22)).toFixed(3); pulse = Math.max(pulse, Math.sin(Math.PI * seg(f, .72, 1))); });
+      inFill = .1 + .9 * ease(seg(p, .6, .9)); inGlow.style.opacity = (pulse * .8).toFixed(3);
+      const q = ease(seg(p, .86, .97)); quote.style.opacity = q; quote.style.transform = `translate(-50%, ${(1 - q) * 16}px)`; inH.style.opacity = 1 - ease(seg(p, .8, .9));
+      inB.style.transform = `translateX(-50%) translateY(${-q * 8}vh) scale(${1 - q * .1})`; inGlow.style.marginTop = `${-q * 8}vh`; }
     // the portrait settles as it rises
     // the name arrives with its echo, which settles into it
     if (inView(whoH)) { const b = B(whoH), k = ease(clamp((b.t - Y + b.h * .6 - innerHeight * .35) / (innerHeight * .55))); ghosts.forEach((g, i) => { g.style.transform = `translateY(${-k * (i + 1) * 26}px)`; g.style.opacity = k * (i ? .35 : .7); }); }
@@ -656,10 +665,10 @@ body.light .bag, body.light .go { background: transparent; color: var(--wine); b
     if (inView(cse)) { const p = prog(cse), l = ease(seg(p, .12, .7)); boxp.style.transform = `translateY(${-l * 560}px) rotateY(${l * 18}deg)`; boxp.style.opacity = 1 - seg(l, .45, .85); rig.style.transform = `rotateX(-14deg) rotateY(${-32 + p * 26 + yaw}deg)`; }
     // the films: each scene holds, eases out of its zoom, gives way to the next
     if (inView(films)) { const p = prog(films) * 3; fms.forEach((f, i) => { const v = clamp(p - i), o = i === 0 ? 1 - seg(p, .85, 1) : seg(p, i - .15, i) * (1 - (i === 2 ? 0 : seg(p, i + .85, i + 1)));
-      f.style.opacity = o; f.style.visibility = o > 0 ? 'visible' : 'hidden'; f.firstElementChild.style.transform = `scale(${1.12 - v * .12})`; bars[i].style.setProperty('--f', v.toFixed(3)); }); }
+      f.style.opacity = o; f.style.visibility = o > 0 ? 'visible' : 'hidden'; const ts = ease(seg(p - i, -.05, .22)), tx = f.lastElementChild; tx.style.opacity = ts; tx.style.transform = `translateY(${(1 - ts) * 34}px)`; bars[i].style.setProperty('--f', v.toFixed(3)); }); }
     // the scenes curl back as they come up, and lie flat at the middle of the screen
     // choose your signature
-    if (inView(shop)) { const k = Math.min(2, Math.floor(prog(shop) * 3 * .999)); if (k !== shopK) { shopK = k; swap(shps, k); swap(shbs, k); swap(idx, k); glow.style.setProperty('--g', GLOW[k]); ghost.textContent = NAMES[k]; } }
+    if (inView(shop)) { const k = Math.min(2, Math.floor(prog(shop) * 3 * .999)); if (k !== shopK) { shopK = k; swap(shps, k); swap(shbs, k); swap(idx, k); glow.style.setProperty('--g', GLOW[k]); ghost.classList.add('sw'); clearTimeout(ghost.tm); ghost.tm = setTimeout(() => { ghost.textContent = NAMES[shopK]; ghost.classList.remove('sw'); }, 300); } }
     if (inView(setC)) { const b = B(setC), k = clamp(1 - (b.t - Y + b.h / 2) / innerHeight); setImg.style.transform = `scale(${1.1 - k * .1})`; }
     // the bar turns dark over the pale parts
     document.body.classList.toggle('light', lights.some((s) => { const b = B(s); return b.t <= Y + 30 && b.t + b.h > Y + 30; }));
@@ -679,10 +688,13 @@ body.light .bag, body.light .go { background: transparent; color: var(--wine); b
       for (let j = 0; j < h; j++) for (let i = 0; i < w; i++) { let s = 0, n = 0; for (let k = -2; k <= 2; k++) { const jj = j + k; if (jj >= 0 && jj < h) { s += row[jj * w + i]; n++; } } const v = Math.round(s / n * 255), q = (j * w + i) * 4; out[q] = out[q + 1] = out[q + 2] = v; out[q + 3] = 255; }
       Object.assign(o, { im, dw: w, dh: h, depth: out, ready: true }); }).catch(() => {}); }
   const VS = 'attribute vec2 p; attribute vec2 u; varying vec2 v; void main() { v = u; gl_Position = vec4(p, 0., 1.); }';
-  const FS = `precision mediump float; uniform sampler2D C, D; uniform float yaw, al; uniform vec2 px; varying vec2 v;
+  const FS = `precision mediump float; uniform sampler2D C, D; uniform float yaw, al, fl; uniform vec2 px; varying vec2 v;
     void main() { float s = sin(yaw), cs = cos(yaw); vec2 uv = v;
       for (int i = 0; i < 3; i++) { float d = texture2D(D, uv).r; uv = v + vec2(-s * .11 * d, 0.); }
       vec4 c = texture2D(C, uv); if (c.a < .004) discard;
+      float lv = mix(1., .3, fl), wv = .005 * sin(v.x * 38. + yaw * 5.), sf = v.y + wv - lv, liq = max(smoothstep(-.012, .012, sf), 1. - step(.3, v.y)); if (fl > .995) liq = 1.;
+      vec4 E = vec4(mix(vec3(dot(c.rgb, vec3(.3, .59, .11))), vec3(c.a), .3), c.a) * .4;
+      c = mix(E, c, liq) + vec4(vec3(1., .88, .62) * c.a * (1. - smoothstep(0., .009, abs(sf))) * .55 * step(fl, .995) * step(.3, v.y), 0.);
       float dl = texture2D(D, uv - vec2(px.x, 0.)).r, dr = texture2D(D, uv + vec2(px.x, 0.)).r, du = texture2D(D, uv - vec2(0., px.y)).r, dd = texture2D(D, uv + vec2(0., px.y)).r;
       vec3 n = normalize(vec3((dl - dr) * 2.6, (dd - du) * 1.4, 1.)); n = vec3(n.x * cs + n.z * s, n.y, -n.x * s + n.z * cs);
       vec3 key = normalize(vec3(-.55, .4, .75)), rim = normalize(vec3(.8, .15, .45));
@@ -700,7 +712,7 @@ body.light .bag, body.light .go { background: transparent; color: var(--wine); b
       gl.useProgram(pr); v.buf = gl.createBuffer(); gl.bindBuffer(gl.ARRAY_BUFFER, v.buf);
       const P = gl.getAttribLocation(pr, 'p'), U = gl.getAttribLocation(pr, 'u'); gl.enableVertexAttribArray(P); gl.enableVertexAttribArray(U);
       gl.vertexAttribPointer(P, 2, gl.FLOAT, false, 16, 0); gl.vertexAttribPointer(U, 2, gl.FLOAT, false, 16, 8);
-      v.L = { yaw: gl.getUniformLocation(pr, 'yaw'), al: gl.getUniformLocation(pr, 'al'), px: gl.getUniformLocation(pr, 'px') };
+      v.L = { yaw: gl.getUniformLocation(pr, 'yaw'), al: gl.getUniformLocation(pr, 'al'), px: gl.getUniformLocation(pr, 'px'), fl: gl.getUniformLocation(pr, 'fl') };
       gl.uniform1i(gl.getUniformLocation(pr, 'C'), 0); gl.uniform1i(gl.getUniformLocation(pr, 'D'), 1);
       gl.pixelStorei(gl.UNPACK_PREMULTIPLY_ALPHA_WEBGL, true); gl.enable(gl.BLEND); gl.blendFunc(gl.ONE, gl.ONE_MINUS_SRC_ALPHA);
       cv.addEventListener('webglcontextlost', () => { v.dead = true; v.show(); cv.remove(); v.gl = null; });
@@ -722,7 +734,7 @@ body.light .bag, body.light .go { background: transparent; color: var(--wine); b
         const X0 = (cx - w / 2) / r.width * 2 - 1, X1 = (cx + w / 2) / r.width * 2 - 1, YT = 1 - y0 / r.height * 2, YB = 1 - (y0 + h) / r.height * 2;
         gl.bindBuffer(gl.ARRAY_BUFFER, v.buf); gl.bufferData(gl.ARRAY_BUFFER, new Float32Array([X0, YT, 0, 0, X1, YT, 1, 0, X0, YB, 0, 1, X1, YB, 1, 1]), gl.DYNAMIC_DRAW);
         gl.activeTexture(gl.TEXTURE0); gl.bindTexture(gl.TEXTURE_2D, t.C); gl.activeTexture(gl.TEXTURE1); gl.bindTexture(gl.TEXTURE_2D, t.D);
-        gl.uniform1f(v.L.yaw, Math.max(-.75, Math.min(.75, it.yaw))); gl.uniform1f(v.L.al, Math.min(1, al)); gl.uniform2f(v.L.px, t.px[0], t.px[1]);
+        gl.uniform1f(v.L.yaw, Math.max(-.75, Math.min(.75, it.yaw))); gl.uniform1f(v.L.al, Math.min(1, al)); gl.uniform2f(v.L.px, t.px[0], t.px[1]); gl.uniform1f(v.L.fl, it.fill == null ? 1 : it.fill);
         gl.drawArrays(gl.TRIANGLE_STRIP, 0, 4); } };
     return v; }
   let mx = 0; addEventListener('pointermove', (e) => { mx = e.clientX / innerWidth * 2 - 1; }, { passive: true });
@@ -730,16 +742,96 @@ body.light .bag, body.light .go { background: transparent; color: var(--wine); b
   const caseView = () => { const p = prog(cse), l = ease(seg(p, .12, .7)); return { yaw: (-32 + p * 26 + yaw) * Math.PI / 180 * .9, a: seg(l, .3, .72) }; };
   const V3 = still ? [] : [
     view($('#hero .stick'), 1, hero, (now) => [{ img: solid, yaw: sway(now, .45, .22) + mx * .22 + (prog(hero) - .7) * .5 }]),
-    view($('#inside .stick'), 1, inside, (now) => [{ img: inB, yaw: sway(now, .4, .18) + mx * .18 + (prog(inside) - .5) * .6 }]),
+    view($('#inside .stick'), 1, inside, (now) => [{ img: inB, yaw: sway(now, .4, .18) + mx * .18 + (prog(inside) - .5) * .6, fill: inFill }]),
     view($('.ccard'), 2, wall, (now) => cimgs.map((img) => ({ img, yaw: sway(now, .55, .26) + mx * .2 }))),
     view($('#case .stick'), 1, cse, () => { const c = caseView(); return [{ img: $('#inbottle'), yaw: c.yaw, a: c.a }]; }),
     view($('#shop .stick'), 1, shop, (now) => shbs.map((img) => ({ img, yaw: sway(now, .4, .24) + mx * .28 }))),
     view($('.duo'), 1, $('.pair'), (now) => [...$$('.duo img')].map((img, i) => ({ img, yaw: (i ? -1 : 1) * (.18 + sway(now, .5, .1)) + mx * .2 }))),
   ];
+
+  /* ── two more small WebGL canvases, each alive only while its part of the page is near ──
+     the films: the scene shown whole, and the next one arriving through ribbed glass;
+     the scenes: every picture a sheet of paper that rolls away at the top and bottom of the screen and lies flat between */
+  const prog3 = (src, gl, t) => { const s = gl.createShader(t); gl.shaderSource(s, src); gl.compileShader(s); return s; };
+  const mkProg = (gl, vs, fs) => { const p = gl.createProgram(); gl.attachShader(p, prog3(vs, gl, gl.VERTEX_SHADER)); gl.attachShader(p, prog3(fs, gl, gl.FRAGMENT_SHADER)); gl.linkProgram(p); return gl.getProgramParameter(p, gl.LINK_STATUS) ? p : null; };
+  const texOf = (gl, src) => { const t = gl.createTexture(); gl.bindTexture(gl.TEXTURE_2D, t); gl.texImage2D(gl.TEXTURE_2D, 0, gl.RGBA, gl.RGBA, gl.UNSIGNED_BYTE, src);
+    [[gl.TEXTURE_MIN_FILTER, gl.LINEAR], [gl.TEXTURE_MAG_FILTER, gl.LINEAR], [gl.TEXTURE_WRAP_S, gl.CLAMP_TO_EDGE], [gl.TEXTURE_WRAP_T, gl.CLAMP_TO_EDGE]].forEach(([k, v]) => gl.texParameteri(gl.TEXTURE_2D, k, v)); return t; };
+  const fit = (cv, max = 1.75) => { const d = Math.min(devicePixelRatio || 1, max), W = Math.round(cv.clientWidth * d), H = Math.round(cv.clientHeight * d); if (cv.width !== W || cv.height !== H) { cv.width = W; cv.height = H; } return [W, H]; };
+
+  // the films
+  const FM = { host: $('#films .stick'), sec: films, gl: null, dead: still, imgs: fms.map((f) => f.querySelector('img')), tex: [], asp: [], drawnP: -1 };
+  FM.init = () => { const cv = document.createElement('canvas'); cv.className = 'fmc'; FM.host.insertBefore(cv, FM.host.firstChild);
+    const gl = cv.getContext('webgl', { alpha: false, antialias: false, preserveDrawingBuffer: false });
+    const pr = gl && mkProg(gl, 'attribute vec2 p; varying vec2 v; void main() { v = vec2(p.x * .5 + .5, .5 - p.y * .5); gl_Position = vec4(p, 0., 1.); }',
+      `precision mediump float; uniform sampler2D A, B; uniform float t, ra, rb, rc; varying vec2 v;
+      vec2 cover(vec2 u, float ri) { vec2 s = rc > ri ? vec2(1., ri / rc) : vec2(rc / ri, 1.); return (u - .5) * s + .5; }
+      void main() { float s = fract(v.x * 30.), bell = sin(3.14159 * t), off = (s - .5) * .022 * bell + (t - .5) * .01 * bell;
+        vec3 a = texture2D(A, cover(v + vec2(off, 0.), ra)).rgb, b = texture2D(B, cover(v + vec2(off * 1.4, 0.), rb)).rgb;
+        gl_FragColor = vec4(mix(a, b, smoothstep(.3, .7, t)) * (1. + bell * (.07 * cos(s * 6.2832) - .015)), 1.); }`);
+    if (!pr) { cv.remove(); FM.dead = true; return; }
+    gl.useProgram(pr); const b = gl.createBuffer(); gl.bindBuffer(gl.ARRAY_BUFFER, b); gl.bufferData(gl.ARRAY_BUFFER, new Float32Array([-1, -1, 1, -1, -1, 1, 1, 1]), gl.STATIC_DRAW);
+    const P = gl.getAttribLocation(pr, 'p'); gl.enableVertexAttribArray(P); gl.vertexAttribPointer(P, 2, gl.FLOAT, false, 0, 0);
+    gl.uniform1i(gl.getUniformLocation(pr, 'A'), 0); gl.uniform1i(gl.getUniformLocation(pr, 'B'), 1);
+    FM.L = ['t', 'ra', 'rb', 'rc'].reduce((o, k) => (o[k] = gl.getUniformLocation(pr, k), o), {});
+    cv.addEventListener('webglcontextlost', () => { FM.dead = true; FM.drop(); });
+    FM.cv = cv; FM.gl = gl; FM.tex = []; FM.drawnP = -1;
+    FM.imgs.forEach((im, i) => im.decode().then(() => { if (FM.gl !== gl) return; FM.tex[i] = texOf(gl, im); FM.asp[i] = im.naturalWidth / im.naturalHeight; FM.drawnP = -1;
+      if (FM.tex.filter(Boolean).length === FM.imgs.length) FM.host.classList.add('glon'); }).catch(() => {})); };
+  FM.drop = () => { FM.host.classList.remove('glon'); const e = FM.gl && FM.gl.getExtension('WEBGL_lose_context'); FM.gl = null; if (e) e.loseContext(); if (FM.cv) FM.cv.remove(); FM.cv = null; };
+  FM.draw = () => { const gl = FM.gl; if (FM.tex.filter(Boolean).length < FM.imgs.length) return; const p = prog(films) * 3;
+    const [W, H] = fit(FM.cv); if (p === FM.drawnP && W === FM.w && H === FM.h) return; FM.drawnP = p; FM.w = W; FM.h = H;
+    let a = Math.min(2, Math.floor(p)), b = a, t = 0; const fr = p - a; if (a < 2 && fr > .82) { b = a + 1; t = (fr - .82) / .18; }
+    gl.viewport(0, 0, W, H); gl.activeTexture(gl.TEXTURE0); gl.bindTexture(gl.TEXTURE_2D, FM.tex[a]); gl.activeTexture(gl.TEXTURE1); gl.bindTexture(gl.TEXTURE_2D, FM.tex[b]);
+    gl.uniform1f(FM.L.t, t); gl.uniform1f(FM.L.ra, FM.asp[a]); gl.uniform1f(FM.L.rb, FM.asp[b]); gl.uniform1f(FM.L.rc, W / H); gl.drawArrays(gl.TRIANGLE_STRIP, 0, 4); };
+
+  // the scenes
+  const GAL = { host: $('#scenes'), sec: $('#scenes'), gl: null, dead: still, cards: $$('.sc a').map((a) => ({ a, img: a.querySelector('img'), z: 1, hover: false })), lastY: -1, busy: true };
+  GAL.cards.forEach((c) => { c.a.addEventListener('pointerenter', () => { c.hover = true; GAL.busy = true; }); c.a.addEventListener('pointerleave', () => { c.hover = false; GAL.busy = true; }); });
+  const galM = () => { const y = scrollY; GAL.cards.forEach((c) => { const r = c.a.getBoundingClientRect(); c.x = r.left; c.t = r.top + y; c.w = r.width; c.h = r.height; }); GAL.busy = true; }; mHooks.push(galM); galM();
+  GAL.init = () => { const cv = document.createElement('canvas'); cv.className = 'selc'; GAL.host.insertBefore(cv, GAL.host.firstChild);
+    const gl = cv.getContext('webgl', { alpha: true, premultipliedAlpha: true, antialias: true });
+    const pr = gl && mkProg(gl, `attribute vec2 g; uniform vec4 R; uniform vec2 S; varying vec2 v; varying float sh, vis;
+      void main() { vec2 p = R.xy + g * R.zw; float top = S.y * .17, bot = S.y * .85, rad = S.y * .085, a = 0., y = p.y;
+        float cx = R.x + R.z * .5, xx = (p.x - cx) / (R.z * .5), lead = 1. + .55 * xx * xx;
+        if (y < top) { a = (top - y) / rad * lead; y = top - rad * sin(min(a, 3.1)) / lead; } else if (y > bot) { a = (y - bot) / rad * lead; y = bot + rad * sin(min(a, 3.1)) / lead; }
+        float z = rad * (1. - cos(min(a, 3.1))), P = S.y * 1.35, f = P / (P + z);
+        v = g; sh = .5 + .5 * cos(min(a, 3.1)); vis = 1. - smoothstep(1.9, 2.5, a);
+        gl_Position = vec4((S.x * .5 + (p.x - S.x * .5) * f) / S.x * 2. - 1., 1. - (S.y * .5 + (y - S.y * .5) * f) / S.y * 2., 0., 1.); }`,
+      `precision mediump float; uniform sampler2D T; uniform vec2 cs; uniform float zm; varying vec2 v; varying float sh, vis;
+      void main() { vec4 c = texture2D(T, (v - .5) * cs * zm + .5); gl_FragColor = vec4(c.rgb * (.3 + .7 * sh), 1.) * vis; }`);
+    if (!pr) { cv.remove(); GAL.dead = true; return; }
+    gl.useProgram(pr); const NX = 22, NY = 26, vs = [], ix = [];
+    for (let j = 0; j <= NY; j++) for (let i = 0; i <= NX; i++) vs.push(i / NX, j / NY);
+    for (let j = 0; j < NY; j++) for (let i = 0; i < NX; i++) { const k = j * (NX + 1) + i; ix.push(k, k + 1, k + NX + 1, k + 1, k + NX + 2, k + NX + 1); }
+    gl.bindBuffer(gl.ARRAY_BUFFER, gl.createBuffer()); gl.bufferData(gl.ARRAY_BUFFER, new Float32Array(vs), gl.STATIC_DRAW);
+    gl.bindBuffer(gl.ELEMENT_ARRAY_BUFFER, gl.createBuffer()); gl.bufferData(gl.ELEMENT_ARRAY_BUFFER, new Uint16Array(ix), gl.STATIC_DRAW); GAL.n = ix.length;
+    const G = gl.getAttribLocation(pr, 'g'); gl.enableVertexAttribArray(G); gl.vertexAttribPointer(G, 2, gl.FLOAT, false, 0, 0);
+    GAL.L = ['R', 'S', 'cs', 'zm'].reduce((o, k) => (o[k] = gl.getUniformLocation(pr, k), o), {});
+    gl.enable(gl.BLEND); gl.blendFunc(gl.ONE, gl.ONE_MINUS_SRC_ALPHA);
+    cv.addEventListener('webglcontextlost', () => { GAL.dead = true; GAL.drop(); });
+    GAL.cv = cv; GAL.gl = gl; GAL.busy = true; GAL.cards.forEach((c) => { c.tex = null; c.loading = false; }); };
+  GAL.drop = () => { GAL.cards.forEach((c) => { c.tex = null; c.loading = false; c.img.style.visibility = ''; }); const e = GAL.gl && GAL.gl.getExtension('WEBGL_lose_context'); GAL.gl = null; if (e) e.loseContext(); if (GAL.cv) GAL.cv.remove(); GAL.cv = null; };
+  // each photograph goes to the card once, no larger than the card can show
+  const upload = (c) => { if (c.loading || !GAL.gl) return; c.loading = true; const gl = GAL.gl, im = c.img; if (im.loading === 'lazy') im.loading = 'eager';
+    im.decode().then(() => { if (GAL.gl !== gl) return; const s = Math.min(1, 1200 / Math.max(im.naturalWidth, im.naturalHeight)), k = document.createElement('canvas');
+      k.width = Math.round(im.naturalWidth * s); k.height = Math.round(im.naturalHeight * s); k.getContext('2d').drawImage(im, 0, 0, k.width, k.height);
+      c.tex = texOf(gl, k); c.asp = k.width / k.height; im.style.visibility = 'hidden'; GAL.busy = true; }).catch(() => { c.loading = false; }); };
+  GAL.draw = () => { const gl = GAL.gl, y = scrollY, vh = innerHeight;
+    GAL.cards.forEach((c) => { if (!c.tex && c.t - y < vh * 2 && c.t + c.h - y > -vh) upload(c); const want = c.hover ? .92 : 1; if (Math.abs(want - c.z) > .001) { c.z += (want - c.z) * .12; GAL.busy = true; } else c.z = want; });
+    const [W, H] = fit(GAL.cv, 1.5); if (y === GAL.lastY && !GAL.busy && W === GAL.w) return; GAL.lastY = y; GAL.busy = false; GAL.w = W;
+    gl.viewport(0, 0, W, H); gl.clearColor(0, 0, 0, 0); gl.clear(gl.COLOR_BUFFER_BIT); const vw = GAL.cv.clientWidth; gl.uniform2f(GAL.L.S, vw, vh);
+    GAL.cards.forEach((c) => { if (!c.tex) return; const top = c.t - y; if (top > vh || top + c.h < 0) return;
+      const rc = c.w / c.h; gl.uniform4f(GAL.L.R, c.x, top, c.w, c.h); gl.uniform2f(GAL.L.cs, rc > c.asp ? 1 : rc / c.asp, rc > c.asp ? c.asp / rc : 1); gl.uniform1f(GAL.L.zm, c.z);
+      gl.bindTexture(gl.TEXTURE_2D, c.tex); gl.drawElements(gl.TRIANGLES, GAL.n, gl.UNSIGNED_SHORT, 0); }); };
+  const GLS = [FM, GAL];
+
   (function loop3(now) { requestAnimationFrame(loop3); if (!loaded) return;
     for (const v of V3) { if (v.dead) continue; const r = v.sec.getBoundingClientRect(), near = r.bottom > -innerHeight * .6 && r.top < innerHeight * 1.6, seen = r.bottom > 0 && r.top < innerHeight;
       if (near && !v.gl) v.init(); else if (!near && v.gl) v.drop();
-      if (seen && v.gl) v.draw(now); } })(performance.now());
+      if (seen && v.gl) v.draw(now); }
+    for (const v of GLS) { if (v.dead) continue; const r = v.sec.getBoundingClientRect(), near = r.bottom > -innerHeight * .6 && r.top < innerHeight * 1.6, seen = r.bottom > 0 && r.top < innerHeight;
+      if (near && !v.gl) v.init(); else if (!near && v.gl) v.drop();
+      if (seen && v.gl) v.draw(); } })(performance.now());
 })();
 </script>
 </body>
