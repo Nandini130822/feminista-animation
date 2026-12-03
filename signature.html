@@ -80,14 +80,30 @@ body.loading .hl, body.loading .hr, body.loading .hpill, body.loading .hmore { o
 .quote { position: absolute; left: 50%; bottom: 7vh; width: min(560px, 86vw); transform: translateX(-50%); text-align: center; opacity: 0; }
 .quote p { font: 500 clamp(18px, 1.7vw, 24px)/1.35 var(--sans); } .quote small { display: block; margin-top: 12px; font-size: 11px; color: rgba(11, 10, 10, .45); }
 
-/* ── 3 · who she is ── */
-.who { padding: 120px var(--edge) 0; display: grid; grid-template-columns: minmax(0, .9fr) minmax(0, 1fr); gap: clamp(30px, 6vw, 100px); align-items: center; max-width: 1400px; margin: 0 auto; }
-.who figure { margin: 0; position: relative; aspect-ratio: 1.25; border-radius: 18px; overflow: hidden; background: var(--ink2); }
-.who figure img { width: 100%; height: 100%; object-fit: cover; object-position: 50% 25%; filter: grayscale(1) contrast(1.08); transform: scale(1.12); will-change: transform; }
-.who .eyebrow + .eyebrow { margin-top: 6px; } .who h2 { margin: 18px 0 20px; font: 800 clamp(56px, 7vw, 120px)/.92 var(--sans); letter-spacing: -.03em; }
-.who h2 span { display: block; background: linear-gradient(180deg, #fff, rgba(255, 255, 255, .35)); -webkit-background-clip: text; background-clip: text; color: transparent; }
-.who p { max-width: 42ch; color: var(--mute); font-size: 15px; line-height: 1.7; }
-.credits { display: grid; grid-template-columns: repeat(3, 1fr); gap: 20px; max-width: 1400px; margin: 70px auto 0; padding: 0 var(--edge); }
+/* ── 3 · who she is: the name stacked in its own echo, then the House in five pictures ── */
+.who-h { max-width: 1400px; margin: 0 auto; padding: 140px var(--edge) 56px; display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, .78fr); gap: 40px; align-items: end; }
+.stack { position: relative; margin-top: 18px; font: 800 clamp(64px, 8.6vw, 144px)/.9 var(--sans); letter-spacing: -.035em; }
+.stack > span { display: block; } .stack .m > span { display: block; background: linear-gradient(180deg, var(--ivory) 30%, var(--sand)); -webkit-background-clip: text; background-clip: text; color: transparent; }
+.stack .g { position: absolute; inset: 0; color: transparent; -webkit-text-stroke: 1px rgba(226, 183, 149, .5); pointer-events: none; will-change: transform, opacity; }
+.stack .g span { display: block; }
+.who-h .lede { max-width: 44ch; color: var(--mute); font-size: 15px; line-height: 1.75; padding-bottom: 14px; }
+.bento { max-width: 1400px; margin: 0 auto; padding: 0 var(--edge); display: grid; grid-template-columns: 1.12fr .7fr .92fr; grid-template-rows: repeat(2, clamp(230px, 19.5vw, 320px)); gap: 14px; }
+.tile { position: relative; overflow: hidden; border-radius: 14px; background: var(--ink2); clip-path: inset(22% 0 0 0 round 14px); opacity: 0; transform: translateY(50px); transition: clip-path 1.4s var(--ease), opacity 1s var(--ease), transform 1.4s var(--ease); }
+.tile.in { clip-path: inset(0 0 0 0 round 14px); opacity: 1; transform: none; }
+.tile:nth-child(2) { transition-delay: .1s; } .tile:nth-child(3) { transition-delay: .2s; } .tile:nth-child(4) { transition-delay: .26s; } .tile:nth-child(5) { transition-delay: .34s; }
+.tile img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; transform: scale(1.14); transition: transform 2s var(--ease); }
+.tile.in img { transform: scale(1.001); } .tile.in:hover img { transform: scale(1.045); }
+.tile.big { grid-row: span 2; } .tile.big img { object-position: 60% 30%; }
+.tile.big::after, .tile.story::after { content: ''; position: absolute; inset: 0; background: linear-gradient(90deg, rgba(30, 6, 15, .62), rgba(30, 6, 15, .1) 70%); }
+.tile .tx { position: absolute; z-index: 1; left: 10.5%; top: 50%; transform: translateY(-46%); max-width: 300px; }
+.tile.story .tx { left: 13%; top: 13%; transform: none; max-width: 290px; } .tile.story img { object-position: 70% 50%; }
+.tile.story h3 { font-size: clamp(24px, 2.1vw, 34px); margin: 12px 0 12px; } .tile.story .tx p { font-size: 12.5px; line-height: 1.6; } .tile.story .tx a { margin-top: 14px; }
+.tile .tx small { font: 500 10px/1 var(--sans); letter-spacing: .26em; text-transform: uppercase; color: var(--sand); }
+.tile .tx h3 { margin: 16px 0 18px; font: 400 clamp(28px, 2.6vw, 40px)/1.08 var(--serif); color: var(--ivory); } .tile.big h3 { font-size: clamp(34px, 3.3vw, 50px); text-transform: uppercase; } .tile h3 em { font-style: normal; color: #D98BA2; }
+.tile .tx p { font-size: 13.5px; line-height: 1.7; color: rgba(241, 233, 230, .84); }
+.tile .tx a { display: inline-flex; align-items: center; gap: 12px; margin-top: 20px; padding-bottom: 7px; border-bottom: 1px solid rgba(241, 233, 230, .75); font: 600 11px/1 var(--sans); letter-spacing: .16em; text-transform: uppercase; color: var(--ivory); }
+.tile .tx a span { transition: transform .5s var(--ease); } .tile .tx a:hover span { transform: translateX(5px); }
+.credits { display: grid; grid-template-columns: repeat(3, 1fr); gap: 20px; max-width: 1400px; margin: 64px auto 0; padding: 0 var(--edge); }
 .credits div { border-top: 1px solid var(--line); padding-top: 14px; } .credits i { font-style: normal; display: block; font: 700 9px/1 var(--sans); letter-spacing: .18em; text-transform: uppercase; color: var(--mute); } .credits b { display: block; margin-top: 10px; font: 600 15px/1.3 var(--sans); }
 
 /* ── 4 · the film, words on it ── */
@@ -123,7 +139,7 @@ body.loading .hl, body.loading .hr, body.loading .hpill, body.loading .hmore { o
 .boxp .face { width: 210px; height: 360px; margin: -180px 0 0 -105px; background: linear-gradient(180deg, #1c1112, #0f0809 60%, #080405); border: 1px solid rgba(232, 157, 27, .12); }
 .boxp .f { transform: translateZ(105px); display: grid; place-items: center; align-content: center; gap: 8px; text-align: center; } .boxp .bk { transform: rotateY(180deg) translateZ(105px); } .boxp .l { transform: rotateY(-90deg) translateZ(105px); background: linear-gradient(180deg, #121010, #070606); } .boxp .r { transform: rotateY(90deg) translateZ(105px); }
 .boxp .tp { width: 210px; height: 210px; margin: -105px 0 0 -105px; transform: rotateX(90deg) translateZ(180px); background: #191615; }
-.boxp .f b { font: 600 18px/1 var(--sans); letter-spacing: .34em; padding-left: .34em; color: #f1e3c9; } .boxp .f small { font: 600 8px/1 var(--sans); letter-spacing: .3em; color: var(--sand); text-transform: uppercase; }
+.boxp .f b { position: relative; font: 600 18px/1 var(--sans); letter-spacing: .34em; padding-left: .34em; color: #f1e3c9; } .boxp .f small { font: 600 8px/1 var(--sans); letter-spacing: .3em; color: var(--sand); text-transform: uppercase; }
 .boxp .f::after { content: ''; position: absolute; left: 14px; right: 14px; bottom: 18px; height: 1px; background: linear-gradient(90deg, transparent, rgba(232, 157, 27, .45), transparent); }
 .plinth { position: absolute; left: 0; top: 0; transform-style: preserve-3d; transform: translateY(186px); }
 .plinth .face { width: 270px; height: 14px; margin: -7px 0 0 -135px; background: #2A0915; } .plinth .f { transform: translateZ(135px); } .plinth .r { transform: rotateY(90deg) translateZ(135px); } .plinth .l { transform: rotateY(-90deg) translateZ(135px); }
@@ -138,18 +154,16 @@ body.loading .hl, body.loading .hr, body.loading .hpill, body.loading .hmore { o
 .fm .tx { position: absolute; z-index: 1; left: var(--edge); bottom: 7vh; } .fm .tx small { font: 600 12px/1 var(--sans); color: rgba(255, 255, 255, .85); } .fm .tx h2 { margin-top: 6px; font: 700 clamp(64px, 9vw, 150px)/.9 var(--sans); letter-spacing: -.03em; }
 .fbars { position: absolute; z-index: 2; right: var(--edge); bottom: 8vh; display: flex; gap: 8px; } .fbars i { width: 40px; height: 2px; background: rgba(255, 255, 255, .25); overflow: hidden; } .fbars i::after { content: ''; display: block; height: 100%; width: calc(var(--f, 0) * 100%); background: #fff; }
 
-/* ── 8 · selected scenes ── */
-.sel { position: relative; padding: 110px var(--edge) 80px; }
-.sel h2 { font: 700 clamp(40px, 4.6vw, 74px)/1 var(--sans); letter-spacing: -.02em; } .sel > p { margin-top: 10px; color: var(--mute); }
-.sgrid { position: relative; height: 1500px; max-width: 1400px; margin: 40px auto 0; }
-.sc { position: absolute; left: var(--x); top: var(--y); width: var(--w); perspective: 1100px; }
-.sc a { display: block; }
-.sc figure { position: relative; margin: 0; aspect-ratio: var(--r, 1.6); border-radius: 10px; overflow: hidden; transform-origin: 50% 0; transform: rotateX(calc(var(--k, 0) * 44deg)) scaleY(calc(1 - var(--k, 0) * .1)); will-change: transform; transition: filter .6s; }
-.sc figure img { width: 100%; height: 100%; object-fit: cover; transition: transform 1.2s var(--ease); }
-.sc figure::after { content: ''; position: absolute; inset: 0; background: linear-gradient(180deg, rgba(0, 0, 0, calc(var(--k, 0) * .7)), transparent 70%); }
-.sc:hover figure img { transform: scale(1.05); }
-.sc .v { position: absolute; left: 12px; bottom: 12px; z-index: 1; padding: 6px 10px; border-radius: 99px; background: rgba(255, 255, 255, .92); color: #0b0a0a; font: 700 10px/1 var(--sans); opacity: 0; transform: translateY(6px); transition: opacity .4s, transform .5s var(--ease); } .sc:hover .v { opacity: 1; transform: none; }
-.sc p { margin-top: 10px; font: 500 11px/1.4 var(--sans); color: var(--mute); } .sc p b { color: #fff; font-weight: 700; margin-right: 8px; }
+/* ── 8 · selected scenes: pictures that bend like paper as they come and go, and lie flat at the middle of the screen ── */
+.sel { position: relative; padding: 130px var(--edge) 70px; }
+.sel-h { max-width: 1400px; margin: 0 auto; display: flex; justify-content: space-between; align-items: flex-end; gap: 30px; }
+.sel h2 { margin-top: 14px; font: 700 clamp(44px, 5vw, 84px)/.95 var(--sans); letter-spacing: -.03em; } .sel-h > p { color: var(--mute); padding-bottom: 8px; }
+.sgrid { position: relative; height: 1640px; max-width: 1400px; margin: 60px auto 0; }
+.sc { position: absolute; left: var(--x); top: var(--y); width: var(--w); }
+.sc a { position: relative; display: block; aspect-ratio: var(--r, 1.5); }
+.sc canvas { position: absolute; inset: 0; width: 100%; height: 100%; display: block; }
+.sc .v { position: absolute; left: 14px; bottom: 16px; z-index: 1; padding: 7px 12px; border-radius: 99px; background: var(--gold); color: var(--noir); font: 700 10px/1 var(--sans); opacity: 0; transform: translateY(6px); transition: opacity .4s, transform .5s var(--ease); } .sc:hover .v { opacity: 1; transform: none; }
+.sc p { margin-top: 12px; font: 500 11.5px/1.4 var(--sans); color: var(--mute); } .sc p b { color: var(--gold); font-weight: 700; margin-right: 10px; } .sc p em { font-style: normal; color: var(--ivory); font-weight: 600; margin-right: 8px; }
 
 /* ── 9 · choose your signature ── */
 #shop { height: 440vh; } #shop .stick { background: radial-gradient(70% 70% at 60% 60%, #5A1830, #2A0915 75%); }
@@ -232,6 +246,13 @@ footer { padding: 40px var(--edge) 30px; background: var(--ink2); overflow: hidd
 .fcols h4 { color: var(--sand); } .fcols a::before { color: var(--gold); }
 .big b { background: linear-gradient(180deg, rgba(226, 183, 149, .4), rgba(226, 183, 149, .03)); -webkit-background-clip: text; background-clip: text; } .big span { color: var(--sand); }
 .toast { background: var(--gold); color: var(--noir); }
+/* the case: lit from the front-left, cut in the colour of the bottle it holds */
+.boxp { --c1: #6B5226; --c2: #2A1D0C; --c3: #140D05; }
+.boxp .face { background: linear-gradient(165deg, var(--c1), var(--c2) 62%, var(--c3)); border: 1px solid rgba(232, 157, 27, .16); transition: background .8s; }
+.boxp .r, .boxp .l, .boxp .bk { background: linear-gradient(180deg, var(--c2), var(--c3)); } .boxp .tp { background: linear-gradient(135deg, var(--c1), var(--c2)); }
+.boxp .f::before { content: ''; position: absolute; inset: 0; background: linear-gradient(115deg, rgba(255, 255, 255, .1), transparent 38%); }
+.boxp .f i { position: absolute; left: 0; right: 0; bottom: 30px; font: 600 6.5px/1 var(--sans); font-style: normal; letter-spacing: .32em; color: rgba(226, 183, 149, .7); }
+.turn { position: absolute; z-index: 2; left: 48%; right: 0; top: 70px; bottom: 0; cursor: grab; touch-action: pan-y; } .turn:active { cursor: grabbing; }
 /* ── phones and narrow windows ── */
 @media (max-width: 900px) {
   .bar nav { display: none; } .bar .r { gap: 10px; margin-left: auto; } .notch { width: 220px; height: 44px; } .notch img { height: 27px; }
@@ -240,11 +261,11 @@ footer { padding: 40px var(--edge) 30px; background: var(--ink2); overflow: hidd
   .hr { left: var(--edge); right: var(--edge); top: auto; bottom: 110px; transform: none; width: auto; } .hr h2 { font-size: 42px; } .hr p { margin: 10px 0 14px; font-size: 12.5px; }
   .solid { height: 40vh; bottom: 47vh; } .solid-floor { bottom: 45vh; width: 30vh; }
   .in-h { top: 84px; } .in-h h2 { font-size: 34px; } .in-b { top: 34vh; height: 40vh; } .note img { width: calc(var(--w, 110px) * .62); } .note span { font-size: 9px; }
-  .who { grid-template-columns: 1fr; padding-top: 90px; } .credits { grid-template-columns: 1fr; gap: 0; } .credits div { padding: 14px 0; }
+  .who-h { grid-template-columns: 1fr; padding-top: 100px; gap: 16px; } .bento { grid-template-columns: 1fr 1fr; grid-template-rows: none; grid-auto-rows: 44vw; gap: 10px; } .tile.big { grid-column: span 2; grid-row: span 3; } .tile.story { grid-column: span 2; grid-row: span 2; } .tile .tx { left: 8%; right: 8%; } .tile.story .tx { left: 8%; top: 10%; } .credits { grid-template-columns: 1fr; gap: 0; } .credits div { padding: 14px 0; }
   .mq { font-size: 26vw; } .ccard { width: 64vw; margin-top: -12vh; } .cside { left: var(--edge); right: var(--edge); top: auto; bottom: 7vh; transform: none; width: auto; height: 110px; text-align: center; } .cside h3 { font-size: 26px; }
   .cs-t { top: 96px; transform: none; width: auto; right: var(--edge); } .cs-t h2 { font-size: 36px; } .buy .btn { white-space: nowrap; } .cs-t p { font-size: 12.5px; } .chips { margin: 14px 0 16px; } .buy { gap: 14px; }
   .scene3d { left: 50%; top: 77%; transform: scale(.62); } .cap2 { top: 84%; } .drag { display: none; }
-  .sgrid { height: auto; display: grid; gap: 34px; } .sc { position: relative; left: 0; top: 0; width: 100%; }
+  .sel-h { flex-direction: column; align-items: flex-start; } .sgrid { height: auto; display: grid; gap: 40px; } .turn { display: none; } .sc { position: relative; left: 0; top: 0; width: 100%; }
   .sh-l { top: 84px; width: auto; right: var(--edge); } .sh-p h3 { font-size: 46px; } .sh-p .sm { margin: 8px 0 10px; font-size: 13px; } .sh-p dl { display: none; }
   .sh-b { left: 50%; height: 34vh; bottom: 3vh; } .sh-p .sm { display: none; } .glow { left: 50%; top: 74%; } .ghost { left: 50%; top: 74%; } .idx { top: auto; bottom: 22px; right: var(--edge); }
   .set .card { aspect-ratio: .9; } .pair { grid-template-columns: 1fr; padding-top: 80px; } .duo { height: 56vh; min-height: 0; }
@@ -301,10 +322,19 @@ footer { padding: 40px var(--edge) 30px; background: var(--ink2); overflow: hidd
 
   <!-- 3 · who she is -->
   <section id="who">
-    <div class="who">
-      <figure><img id="whoImg" src="site/img/stairs.webp" alt="A woman on a staircase, Locken in her hand" loading="lazy"></figure>
-      <div><p class="eyebrow">The woman behind it</p><h2><span>Who is</span><span>she.</span></h2>
-        <p>She is never just one thing. Neither is Feminista. A House created for her, never adapted to her: three signatures, each given nearly 180 days to become itself.</p></div>
+    <div class="who-h">
+      <div><p class="eyebrow">The woman behind it</p>
+        <h2 class="stack" aria-label="Who is she."><span class="g" aria-hidden="true"><span>Who is</span><span>she.</span></span><span class="g" aria-hidden="true"><span>Who is</span><span>she.</span></span><span class="m"><span>Who is</span><span>she.</span></span></h2></div>
+      <p class="lede">She is never just one thing. Neither is Feminista. A House created for her, never adapted to her: three signatures, each given nearly 180 days to become itself.</p>
+    </div>
+    <div class="bento">
+      <div class="tile big"><img src="site/img/stairs.webp" alt="A woman on a staircase, Locken held behind her" loading="lazy">
+        <div class="tx"><small>The Feminista world</small><h3>Beauty <em>in</em><br>every layer</h3><p>Beneath every fragrance lies another story. Layer by layer, note by note, there's always more to discover.</p><a href="#inside">Discover more <span>→</span></a></div></div>
+      <div class="tile"><img src="site/img/trio-light.webp" alt="Vers, Locken and Fresca in low gold light" loading="lazy"></div>
+      <div class="tile story"><img src="site/img/story-legs.webp" alt="Legs in black heels on a burgundy floor, a black cat beside them" loading="lazy">
+        <div class="tx"><small>Our story</small><h3>A journey of modern femininity</h3><p>Feminista was born from a simple belief: that every woman deserves a fragrance as unique as her story.</p><a href="luxe/our-story.html">Learn more <span>→</span></a></div></div>
+      <div class="tile"><img src="site/img/amber-vanilla.webp" alt="Amber, vanilla and cinnamon on black" loading="lazy"></div>
+      <div class="tile"><img src="site/img/locken-ingredients.webp" alt="Flowers, citrus and warm woods, the notes of Locken" loading="lazy"></div>
     </div>
     <div class="credits"><div><i>N°01</i><b>Vers · The Intimate</b></div><div><i>N°02</i><b>Locken · The Magnetic</b></div><div><i>N°03</i><b>Fresca · The Luminous</b></div></div>
   </section>
@@ -338,9 +368,9 @@ footer { padding: 40px var(--edge) 30px; background: var(--ink2); overflow: hidd
       <div class="scene3d"><div class="rig" id="rig">
         <div class="plinth"><div class="face tp"></div><div class="face f"></div><div class="face r"></div><div class="face l"></div></div>
         <img class="inbottle" id="inbottle" src="assets/locken-cut.webp" alt="">
-        <div class="boxp" id="boxp"><div class="face f"><small id="boxK">Extrait de parfum</small><b>FEMINISTA</b><small id="boxN">Locken</small></div><div class="face bk"></div><div class="face l"></div><div class="face r"></div><div class="face tp"></div></div>
+        <div class="boxp" id="boxp"><div class="face f"><small id="boxK">Extrait de parfum</small><b>FEMINISTA</b><small id="boxN">Locken</small><i>EXTRAIT · 100 ML</i></div><div class="face bk"></div><div class="face l"></div><div class="face r"></div><div class="face tp"></div></div>
       </div></div>
-      <p class="drag">Scroll to lift the case</p>
+      <div class="turn" id="turn" aria-hidden="true"></div><p class="drag">Scroll to lift the case · drag to turn it</p>
     </div>
   </section>
 
@@ -355,15 +385,14 @@ footer { padding: 40px var(--edge) 30px; background: var(--ink2); overflow: hidd
   </section>
 
   <!-- 8 · selected scenes -->
-  <section class="sel">
-    <p class="eyebrow">Our scenes</p><h2>Selected scenes</h2><p>Hover a scene to step into its world.</p>
+  <section class="sel" id="scenes">
+    <div class="sel-h"><div><p class="eyebrow">The Feminista world</p><h2>Selected scenes</h2></div><p>Hover a scene to step into its world.</p></div>
     <div class="sgrid">
-      <div class="sc" style="--x:0%;--y:40px;--w:38%;--r:1.7"><a href="house-locken.html"><figure><img src="luxe/img/locken-driftwood-bg.webp" alt="" loading="lazy"><span class="v">View Locken</span></figure></a><p><b>01</b>Locken · Deep. Slow. Magnetic.</p></div>
-      <div class="sc" style="--x:62%;--y:0px;--w:30%;--r:1.4"><a href="house-vers.html"><figure><img src="site/img/p-vers-2.webp" alt="" loading="lazy"><span class="v">View Vers</span></figure></a><p><b>02</b>Vers · Warm. Close. Unexpected.</p></div>
-      <div class="sc" style="--x:30%;--y:430px;--w:36%;--r:1.55"><a href="house-fresca.html"><figure><img src="luxe/img/fresca-true-bg.webp" alt="" loading="lazy"><span class="v">View Fresca</span></figure></a><p><b>03</b>Fresca · Soft. Bright. Luminous.</p></div>
-      <div class="sc" style="--x:4%;--y:820px;--w:32%;--r:1.3"><a href="luxe/our-story.html"><figure><img src="site/img/story-legs.webp" alt="" loading="lazy"><span class="v">View the story</span></figure></a><p><b>04</b>Who is she · Never just one thing.</p></div>
-      <div class="sc" style="--x:58%;--y:760px;--w:34%;--r:.9"><a href="luxe/art-of-180.html"><figure><img src="site/img/maturation.webp" alt="" loading="lazy" style="object-position:30% center"><span class="v">View the Art of 180</span></figure></a><p><b>05</b>The Art of 180 · Rested before it is bottled.</p></div>
-      <div class="sc" style="--x:22%;--y:1200px;--w:30%;--r:1.7"><a href="#set"><figure><img src="site/img/p-set-4.webp" alt="" loading="lazy"><span class="v">View the Discovery Set</span></figure></a><p><b>06</b>The Discovery Set · All three, first.</p></div>
+      <div class="sc" data-src="site/img/trio-light.webp" style="--x:64%;--y:0px;--w:24%;--r:.75"><a href="#shop" aria-label="The three"><canvas></canvas><span class="v">View the three</span></a><p><b>01</b><em>The three</em>Vers, Locken and Fresca, in low gold light.</p></div>
+      <div class="sc" data-src="site/img/amber-vanilla.webp" style="--x:20%;--y:300px;--w:40%;--r:1.333"><a href="#inside" aria-label="The notes"><canvas></canvas><span class="v">View the notes</span></a><p><b>02</b><em>The notes</em>Amber, vanilla, cinnamon.</p></div>
+      <div class="sc" data-src="site/img/locken-ingredients.webp" style="--x:65%;--y:640px;--w:26%;--r:.8"><a href="house-locken.html" aria-label="Locken"><canvas></canvas><span class="v">View Locken</span></a><p><b>03</b><em>Locken</em>Rose, bergamot, warm woods.</p></div>
+      <div class="sc" data-src="site/img/story-legs.webp" style="--x:0%;--y:770px;--w:38%;--r:1.358"><a href="luxe/our-story.html" aria-label="Our story"><canvas></canvas><span class="v">View our story</span></a><p><b>04</b><em>Our story</em>A journey of modern femininity.</p></div>
+      <div class="sc" data-src="site/img/stairs.webp" style="--x:40%;--y:1160px;--w:24%;--r:.75"><a href="#who" aria-label="Beauty in every layer"><canvas></canvas><span class="v">View the Feminista world</span></a><p><b>05</b><em>Beauty in every layer</em>There is always more to discover.</p></div>
     </div>
   </section>
 
@@ -425,10 +454,10 @@ footer { padding: 40px var(--edge) 30px; background: var(--ink2); overflow: hidd
   document.addEventListener('click', (e) => { const b = e.target.closest('[data-add]'); if (!b) return; bag++; $('#bagN').textContent = bag; say(`${b.dataset.add} added to bag`); });
 
   /* ── where everything sits: measured once and on resize, never read in the loop ── */
-  const hero = $('#hero'), inside = $('#inside'), whoF = $('.who figure'), film = $('#film'), wall = $('#wall'), cse = $('#case'), films = $('#films'), shop = $('#shop'), setC = $('.set .card');
-  const scs = $$('.sc'), lights = $$('[data-light]'), track = [hero, inside, whoF, film, wall, cse, films, shop, setC, ...scs, ...lights];
+  const hero = $('#hero'), inside = $('#inside'), whoH = $('.who-h'), film = $('#film'), wall = $('#wall'), cse = $('#case'), films = $('#films'), shop = $('#shop'), setC = $('.set .card');
+  const scs = $$('.sc'), lights = $$('[data-light]'), track = [hero, inside, whoH, film, wall, cse, films, shop, setC, ...scs, ...lights];
   const box = new Map(); let Y = scrollY, maxY = 0, dirty = true;
-  function measure() { const y = scrollY; track.forEach((el) => { const r = el.getBoundingClientRect(); box.set(el, { t: r.top + y, h: el === whoF || el === setC || scs.includes(el) ? el.offsetHeight : r.height }); }); maxY = document.documentElement.scrollHeight - innerHeight; dirty = true; }
+  function measure() { const y = scrollY; track.forEach((el) => { const r = el.getBoundingClientRect(); box.set(el, { t: r.top + y, h: el === setC || scs.includes(el) ? el.offsetHeight : r.height }); }); maxY = document.documentElement.scrollHeight - innerHeight; dirty = true; }
   const B = (el) => box.get(el), prog = (el) => { const b = B(el); return clamp((Y - b.t) / (b.h - innerHeight)); }, inView = (el, m = 0) => { const b = B(el); return b.t + b.h > Y - m && b.t < Y + innerHeight + m; };
   measure(); addEventListener('resize', measure); addEventListener('load', measure); if (document.fonts) document.fonts.ready.then(measure);
   new ResizeObserver(() => measure()).observe(document.body);
@@ -496,9 +525,33 @@ footer { padding: 40px var(--edge) 30px; background: var(--ink2); overflow: hidd
   const NOTES = [['bergamot', 'Top', 'Bergamot', 36, 33, 96], ['tuberose', 'Heart', 'Tuberose', 27, 66, 118], ['rose', 'Heart', 'Rose', 38, 86, 96], ['almond', 'Top', 'Almond', 67, 24, 92], ['sandalwood', 'Base', 'Sandalwood', 84, 44, 130], ['coffee', 'Top', 'Coffee', 76, 64, 104], ['cacao', 'Base', 'Cacao', 64, 85, 100]];
   $('#notes').innerHTML = NOTES.map(([f, t, n, x, y, w]) => `<div class="note" style="left:${x}%;top:${small() ? 30 + y * .66 : y}%;--w:${w}px"><img src="assets/ing2/${f}.webp" alt=""><span><b>${t}</b>${n}</span></div>`).join('');
   const notes = $$('.note');
-  const who = $('#whoImg'), fv = film.querySelector('video'), words = (() => { const h = $('#filmT'); h.innerHTML = h.textContent.split(' ').map((w) => `<span class="w">${w}</span>`).join(' '); return $$('#filmT .w'); })();
+  const ghosts = $$('.stack .g'), fv = film.querySelector('video'), words = (() => { const h = $('#filmT'); h.innerHTML = h.textContent.split(' ').map((w) => `<span class="w">${w}</span>`).join(' '); return $$('#filmT .w'); })();
   const mqA = $('#mqA'), mqB = $('#mqB'), cimgs = $$('.ccard img'), csides = $$('.cside > div');
-  const boxp = $('#boxp'), rig = $('#rig'), fms = $$('.fm'), bars = $$('.fbars i'), scf = scs.map((s) => s.querySelector('figure')), scK = scs.map(() => -1);
+  const boxp = $('#boxp'), rig = $('#rig'), fms = $$('.fm'), bars = $$('.fbars i');
+  // the gallery: each picture drawn in thin upright strips, so it can bend like a sheet of paper
+  const curls = scs.map((el) => { const o = { el, c: el.querySelector('canvas'), im: new Image(), ok: false, k: 1, drawn: -1, hover: false }; o.x = o.c.getContext('2d');
+    o.im.onload = () => { o.ok = true; o.drawn = -1; o.pre = null; }; el.addEventListener('pointerenter', () => { o.hover = true; }); el.addEventListener('pointerleave', () => { o.hover = false; }); return o; });
+  function bend(o) { const c = o.c, w = c.clientWidth, h = c.clientHeight; if (!w || !o.ok) return; const d = 1, W2 = Math.round(w * d), H2 = Math.round(h * d);
+    if (c.width !== W2 || !o.pre) { c.width = W2; c.height = H2;   // the photograph, cropped and scaled to the card once, so each strip is a cheap copy
+      const im = o.im, f = Math.max(W2 / im.naturalWidth, H2 / im.naturalHeight), pc = document.createElement('canvas'); pc.width = W2; pc.height = H2;
+      pc.getContext('2d').drawImage(im, (W2 - im.naturalWidth * f) / 2, (H2 - im.naturalHeight * f) / 2, im.naturalWidth * f, im.naturalHeight * f); o.pre = pc; }
+    const x = o.x, k = o.k, N = Math.max(40, Math.round(W2 / 5)), cw = W2 / N;
+    x.globalCompositeOperation = 'source-over'; x.clearRect(0, 0, W2, H2);
+    if (k < .003) x.drawImage(o.pre, 0, 0);
+    else { for (let i = 0; i < N; i++) { const t = (i + .5) / N, e = 1 - Math.sin(Math.PI * t), top = k * H2 * (.03 + .05 * e), bot = k * H2 * (.06 + .3 * e * e);
+        x.drawImage(o.pre, i * cw, 0, cw, H2, i * cw, top, cw + .8, H2 - top - bot); }
+      // the shade of the bend, in one pass: darker where the sheet turns away
+      const g = x.createLinearGradient(0, 0, W2, 0), a = (v) => `rgba(28, 6, 14, ${(k * v).toFixed(3)})`; g.addColorStop(0, a(.7)); g.addColorStop(.25, a(.28)); g.addColorStop(.5, a(.18)); g.addColorStop(.75, a(.28)); g.addColorStop(1, a(.7));
+      x.globalCompositeOperation = 'source-atop'; x.fillStyle = g; x.fillRect(0, 0, W2, H2); x.globalCompositeOperation = 'source-over'; }
+    o.drawn = k; }
+  // the five pictures open one after another as the grid comes up
+  const tio = new IntersectionObserver((es) => es.forEach((e) => { if (e.isIntersecting) { e.target.classList.add('in'); tio.unobserve(e.target); } }), { threshold: .15 });
+  $$('.tile').forEach((t) => tio.observe(t));
+  let yaw = 0, dragX = null; const turn = $('#turn');
+  turn.addEventListener('pointerdown', (e) => { dragX = e.clientX; turn.setPointerCapture(e.pointerId); });
+  turn.addEventListener('pointermove', (e) => { if (dragX === null) return; yaw += (e.clientX - dragX) * .45; dragX = e.clientX; dirty = true; });
+  turn.addEventListener('pointerup', () => { dragX = null; }); turn.addEventListener('pointercancel', () => { dragX = null; });
+  const CASE = [['#7A3A1C', '#2E1409', '#170904'], ['#6B5226', '#2A1D0C', '#140D05'], ['#7A2E44', '#2E0E18', '#17060C']];
   const shps = $$('.sh-p'), shbs = $$('.sh-b'), idx = $$('#idx button'), glow = $('#glow'), ghost = $('#ghost'), setImg = $('#setImg');
   const GLOW = ['rgba(240, 145, 90, .34)', 'rgba(232, 157, 27, .3)', 'rgba(229, 138, 146, .34)'], NAMES = ['VERS', 'LOCKEN', 'FRESCA'];
   let wallK = -1, shopK = -1, lastY = -1;
@@ -507,7 +560,7 @@ footer { padding: 40px var(--edge) 30px; background: var(--ink2); overflow: hidd
   // the case: choose which bottle is inside
   const CS = [['Vers', 'assets/vers-cut.webp', '₹8,000'], ['Locken', 'assets/locken-cut.webp', '₹8,000'], ['Fresca', 'assets/fresca-cut.webp', '₹7,000']];
   $$('#chips button').forEach((b) => b.addEventListener('click', () => { const [n, im, pr] = CS[+b.dataset.i]; $$('#chips button').forEach((x) => x.classList.toggle('on', x === b));
-    $('#inbottle').src = im; $('#boxN').textContent = n; $('#csPr').innerHTML = `${pr}<small>100 ml</small>`; $('#csAdd').dataset.add = n; $('#csAdd').textContent = `⌂ Add ${n} to bag`; }));
+    const [c1, c2, c3] = CASE[+b.dataset.i]; boxp.style.setProperty('--c1', c1); boxp.style.setProperty('--c2', c2); boxp.style.setProperty('--c3', c3); $('#inbottle').src = im; $('#boxN').textContent = n; $('#csPr').innerHTML = `${pr}<small>100 ml</small>`; $('#csAdd').dataset.add = n; $('#csAdd').textContent = `⌂ Add ${n} to bag`; }));
 
   function frame(now) {
     requestAnimationFrame(frame);
@@ -517,6 +570,9 @@ footer { padding: 40px var(--edge) 30px; background: var(--ink2); overflow: hidd
     Y = scrollY;
     // the hero's points move every frame; everything else only when the page has moved
     if (inView(hero)) drawDots(now, still ? 0 : seg(prog(hero), .08, .42));
+    curls.forEach((o) => { if (!inView(o.el, innerHeight * .6)) return; if (!o.im.src) o.im.src = o.el.dataset.src; if (!inView(o.el, 40)) return;
+      const b = B(o.el), mid = b.t - Y + b.h * .42, want = o.hover ? 0 : Math.min(1, Math.pow(Math.abs(mid - innerHeight * .5) / (innerHeight * .55), 1.3));
+      o.k += (want - o.k) * (1 - Math.pow(.86, dt / 16.7)); if (Math.abs(want - o.k) < .002) o.k = want; if (Math.abs(o.k - o.drawn) > .006 || (o.k === 0 && o.drawn !== 0)) bend(o); });
     if (Y === lastY && !dirty && loaded) return; lastY = Y; dirty = false;
     if (inView(hero)) { const p = prog(hero);
       heroUI.forEach((e) => { e.style.opacity = loaded ? 1 - seg(p, .02, .14) : ''; });
@@ -530,19 +586,19 @@ footer { padding: 40px var(--edge) 30px; background: var(--ink2); overflow: hidd
       const q = ease(seg(p, .74, .9)); quote.style.opacity = q; quote.style.transform = `translate(-50%, ${(1 - q) * 16}px)`; inH.style.opacity = 1 - ease(seg(p, .7, .82));
       inB.style.transform = `translateX(-50%) translateY(${-q * 8}vh) scale(${1 - q * .1})`; }
     // the portrait settles as it rises
-    if (inView(whoF)) { const b = B(whoF), k = clamp(1 - (b.t - Y + b.h / 2) / innerHeight); who.style.transform = `scale(${1.14 - k * .14}) translateY(${(1 - k) * 4}%)`; }
+    // the name arrives with its echo, which settles into it
+    if (inView(whoH)) { const b = B(whoH), k = ease(clamp((b.t - Y + b.h * .6 - innerHeight * .35) / (innerHeight * .55))); ghosts.forEach((g, i) => { g.style.transform = `translateY(${-k * (i + 1) * 26}px)`; g.style.opacity = k * (i ? .35 : .7); }); }
     // the film plays only while it is seen; its words light one by one
     if (inView(film)) { if (fv.paused) { if (fv.preload === 'none') fv.preload = 'auto'; fv.play().catch(() => {}); } const k = clamp((Y + innerHeight - B(film).t) / (innerHeight * 1.4)); words.forEach((w, i) => w.classList.toggle('on', i / words.length < k * 1.15)); } else if (!fv.paused) fv.pause();
     // the wall of words drifts both ways; the card shows each bottle in turn
     if (inView(wall)) { const p = prog(wall); mqA.style.transform = `translateX(${-p * 40}%)`; mqB.style.transform = `translateX(${-40 + p * 40}%)`;
       const k = Math.min(2, Math.floor(p * 3 * .999)); if (k !== wallK) { wallK = k; swap(cimgs, k); swap(csides, k); } }
     // the case lifts away and turns a little
-    if (inView(cse)) { const p = prog(cse), l = ease(seg(p, .12, .7)); boxp.style.transform = `translateY(${-l * 560}px) rotateY(${l * 18}deg)`; boxp.style.opacity = 1 - seg(l, .45, .85); rig.style.transform = `rotateX(-14deg) rotateY(${-32 + p * 26}deg)`; }
+    if (inView(cse)) { const p = prog(cse), l = ease(seg(p, .12, .7)); boxp.style.transform = `translateY(${-l * 560}px) rotateY(${l * 18}deg)`; boxp.style.opacity = 1 - seg(l, .45, .85); rig.style.transform = `rotateX(-14deg) rotateY(${-32 + p * 26 + yaw}deg)`; }
     // the films: each scene holds, eases out of its zoom, gives way to the next
     if (inView(films)) { const p = prog(films) * 3; fms.forEach((f, i) => { const v = clamp(p - i), o = i === 0 ? 1 - seg(p, .85, 1) : seg(p, i - .15, i) * (1 - (i === 2 ? 0 : seg(p, i + .85, i + 1)));
       f.style.opacity = o; f.style.visibility = o > 0 ? 'visible' : 'hidden'; f.firstElementChild.style.transform = `scale(${1.12 - v * .12})`; bars[i].style.setProperty('--f', v.toFixed(3)); }); }
     // the scenes curl back as they come up, and lie flat at the middle of the screen
-    scs.forEach((s, i) => { if (!inView(s, 60)) return; const b = B(s), k = Math.round(clamp((b.t - Y + b.h * .3 - innerHeight * .45) / (innerHeight * .55)) * 200) / 200; if (k !== scK[i]) { scK[i] = k; scf[i].style.setProperty('--k', k); } });
     // choose your signature
     if (inView(shop)) { const k = Math.min(2, Math.floor(prog(shop) * 3 * .999)); if (k !== shopK) { shopK = k; swap(shps, k); swap(shbs, k); swap(idx, k); glow.style.setProperty('--g', GLOW[k]); ghost.textContent = NAMES[k]; } }
     if (inView(setC)) { const b = B(setC), k = clamp(1 - (b.t - Y + b.h / 2) / innerHeight); setImg.style.transform = `scale(${1.1 - k * .1})`; }
