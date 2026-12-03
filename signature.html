@@ -354,16 +354,22 @@ body.light .bag, body.light .go { background: transparent; color: var(--wine); b
 .ccard.art img { left: 0; top: 0; bottom: auto; width: 100%; height: 100%; max-width: 100%; object-fit: cover; z-index: 0; transform: scale(1.08); transition: opacity 1s var(--ease), transform 2.4s var(--ease); }
 .ccard.art img.on { transform: scale(1); }
 .cside h3 { font-size: 40px; }
+.ccard.art { width: min(660px, 50vw); aspect-ratio: 1.6; transform: translateX(-11vw); border-radius: 14px; }
+.ccard.art::before { background: linear-gradient(0deg, rgba(26, 6, 16, .8) 0%, rgba(26, 6, 16, .3) 32%, rgba(26, 6, 16, 0) 55%); }
+.ccard.art .pill { position: absolute; left: 26px; bottom: 92px; margin: 0; } .ccard.art h3 { position: absolute; left: 26px; bottom: 24px; margin: 0; text-align: left; font-size: clamp(18px, 1.5vw, 22px); }
+#wall .cside { left: calc(50% - 11vw + min(330px, 25vw) + 48px); width: min(280px, 22vw); }
+@media (max-width: 760px) { .ccard.art { width: 88vw; transform: none; margin-top: -14vh; } .ccard.art .pill { display: none; } .ccard.art h3 { left: 16px; bottom: 16px; font-size: 17px; } #wall .cside { left: var(--edge); width: auto; } }
 /* our philosophy */
-.phil { display: grid; grid-template-columns: .9fr 1.1fr; align-items: center; gap: clamp(40px, 6vw, 110px); max-width: 1320px; margin: 0 auto; padding: 130px var(--edge) 60px; }
-.ph-i { margin: 0; aspect-ratio: .69; border-radius: 4px; overflow: hidden; border: 1px solid rgba(232, 157, 27, .28); box-shadow: 0 60px 90px -60px rgba(0, 0, 0, .8); }
-.ph-i img { width: 100%; height: 100%; object-fit: cover; display: block; }
-.phil .eyebrow { color: var(--sand); } .phil h2 { margin: 14px 0 34px; font: 400 clamp(40px, 4vw, 64px)/1.02 var(--serif); } .phil h2 em { font-style: italic; color: var(--sand); }
-.phil ol { list-style: none; margin: 0; padding: 0; }
-.phil li { display: grid; grid-template-columns: 64px 1fr; gap: 10px; padding: 22px 0; border-top: 1px solid rgba(226, 183, 149, .18); } .phil li:last-child { border-bottom: 1px solid rgba(226, 183, 149, .18); }
-.phil li i { font: italic 400 22px/1.2 var(--serif); color: var(--gold); } .phil li b { display: block; margin-bottom: 6px; font: 400 26px/1.1 var(--serif); color: var(--ivory); } .phil li p { margin: 0; max-width: 46ch; font-size: 14px; line-height: 1.6; color: rgba(241, 233, 230, .72); }
+.phil { position: relative; max-width: 1240px; margin: 0 auto; padding: 150px var(--edge) 120px; text-align: center; }
+.phil::before { content: ''; position: absolute; left: 50%; top: 40px; width: 1px; height: 70px; background: linear-gradient(180deg, transparent, var(--gold)); }
+.phil .eyebrow { color: var(--sand); } .phil h2 { margin: 18px auto 70px; font: 400 clamp(38px, 4.2vw, 66px)/1.05 var(--serif); } .phil h2 em { font-style: italic; color: var(--sand); }
+.phil ol { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(3, 1fr); text-align: left; }
+.phil li { padding: 6px clamp(22px, 3vw, 48px) 10px; border-left: 1px solid rgba(226, 183, 149, .18); } .phil li:first-child { border-left: 0; padding-left: 0; } .phil li:last-child { padding-right: 0; }
+.phil li i { display: block; margin-bottom: 26px; font: italic 400 46px/1 var(--serif); color: var(--gold); opacity: .9; }
+.phil li b { display: block; margin-bottom: 14px; font: 400 28px/1.1 var(--serif); color: var(--ivory); } .phil li p { margin: 0; font-size: 14px; line-height: 1.75; color: rgba(241, 233, 230, .68); }
+.phil .end { margin: 90px auto 0; font: italic 400 clamp(22px, 2vw, 30px)/1.3 var(--serif); color: var(--ivory); } .phil .end span { display: block; margin-top: 6px; font: 500 10px/1 var(--sans); font-style: normal; letter-spacing: .3em; text-transform: uppercase; color: var(--sand); }
 .phil .lnk { display: inline-block; margin-top: 30px; font: 500 11px/1 var(--sans); letter-spacing: .24em; text-transform: uppercase; color: var(--ivory); text-decoration: none; border-bottom: 1px solid var(--gold); padding-bottom: 8px; }
-@media (max-width: 760px) { .phil { grid-template-columns: 1fr; padding-top: 90px; } .ph-i { aspect-ratio: 1; } .phil li { grid-template-columns: 44px 1fr; } .phil li b { font-size: 22px; } }
+@media (max-width: 760px) { .phil { padding: 110px var(--edge) 80px; } .phil h2 { margin-bottom: 40px; } .phil ol { grid-template-columns: 1fr; } .phil li, .phil li:first-child { border-left: 0; border-top: 1px solid rgba(226, 183, 149, .18); padding: 26px 0; } .phil li i { margin-bottom: 14px; font-size: 34px; } .phil .end { margin-top: 50px; } }
 @media (prefers-reduced-motion: reduce) { * { transition-duration: .01ms !important; } }
 </style>
 </head>
@@ -373,8 +379,8 @@ body.light .bag, body.light .go { background: transparent; color: var(--wine); b
   <nav><a href="site/sig-about.html">Our Story</a><a href="luxe/sig-180.html">The Art of 180</a><a href="#inside">Inside Locken</a></nav>
   <div class="notch"><svg viewBox="0 0 300 52" preserveAspectRatio="none" aria-hidden="true"><path fill="currentColor" d="M0 0H300C282 0 274 3 265 16L252 38C246 48 240 52 226 52H74C60 52 54 48 48 38L35 16C26 3 18 0 0 0Z"/></svg>
     <a href="#top" aria-label="Feminista"><img class="lb" src="site/img/logo-black.webp" alt="Feminista"><img class="lw" src="site/img/logo.webp" alt=""></a></div>
-  <div class="r"><nav><a href="#films">Films</a><a href="#scenes">Scenes</a><a href="#set">Shop</a></nav>
-    <a class="bag" href="#set"><svg viewBox="0 0 14 16" fill="none" stroke="currentColor" stroke-width="1.4"><path d="M2 5h10l-1 10H3L2 5Z"/><path d="M4.5 5V3.5a2.5 2.5 0 0 1 5 0V5"/></svg>Bag <span id="bagN">0</span></a><a class="go" href="index.html" aria-label="All studies">↗</a></div>
+  <div class="r"><nav><a href="#films">Films</a><a href="#scenes">Scenes</a><a href="#films">Shop</a></nav>
+    <a class="bag" href="#films"><svg viewBox="0 0 14 16" fill="none" stroke="currentColor" stroke-width="1.4"><path d="M2 5h10l-1 10H3L2 5Z"/><path d="M4.5 5V3.5a2.5 2.5 0 0 1 5 0V5"/></svg>Bag <span id="bagN">0</span></a><a class="go" href="index.html" aria-label="All studies">↗</a></div>
 </header>
 
 <div class="loader" aria-hidden="true"><p class="ln">FEMINISTA<small>by the House of Feminista</small></p><p class="ct"><span id="pct">0</span><sup>%</sup></p></div>
@@ -395,9 +401,9 @@ body.light .bag, body.light .go { background: transparent; color: var(--wine); b
       <div class="hr">
         <h2>FEMINISTA</h2>
         <p>More than a perfume. Three signatures composed by hand and rested for 180 days: created for her, never adapted to her.</p>
-        <p class="row"><a href="#set">Shop the signatures →</a><span>From ₹7,000</span></p>
+        <p class="row"><a href="#films">Shop the signatures →</a><span>From ₹7,000</span></p>
       </div>
-      <a class="hpill" href="#set"><b>New</b>The Discovery Set · ₹2,500 ↗</a>
+      <a class="hpill" href="luxe/sig-discovery.html"><b>New</b>The Discovery Set · ₹2,500 ↗</a>
       <p class="hmore">Explore more</p>
       <div class="cap2" id="cap2"><p>The Magnetic</p><small>Locken · N°02</small></div>
     </div>
@@ -442,7 +448,7 @@ body.light .bag, body.light .go { background: transparent; color: var(--wine); b
       <p class="mq a" id="mqA">THE ART OF 180 · NO SHORTCUTS · THE ART OF 180 · NO SHORTCUTS ·</p>
       <p class="mq b" id="mqB">TIME IS OUR RAREST INGREDIENT · TIME IS OUR RAREST INGREDIENT ·</p>
       <a class="ccard art" href="luxe/sig-180.html"><span class="pill">The Art of 180</span><h3>NEARLY SIX MONTHS<span>One composition</span></h3>
-        <img class="on" src="site/img/locken-ingredients.webp" alt="Flowers, citrus and warm woods, chosen for character"><img src="assets/brand/lab.webp" alt="A composition balanced by hand in the laboratory" loading="lazy"><img src="site/img/maturation.webp" alt="The compositions at rest" loading="lazy"><img src="site/img/evaluation.webp" alt="A perfumer smelling blotters" loading="lazy"><img src="luxe/img/art-of-180-locken-loom.webp" alt="A finished bottle on linen in the sun" loading="lazy"></a>
+        <img class="on" src="site/img/amber-vanilla.webp" alt="Amber, vanilla and cinnamon, chosen for character"><img src="assets/brand/lab.webp" alt="A composition balanced by hand in the laboratory" loading="lazy"><img src="site/img/maturation.webp" alt="The compositions at rest" loading="lazy"><img src="site/img/evaluation.webp" alt="A perfumer smelling blotters" loading="lazy"><img src="luxe/img/art-of-180-locken-loom.webp" alt="A finished bottle on linen in the sun" loading="lazy"></a>
       <div class="cside">
         <div class="on"><small>Phase 01 / 05</small><h3>Selection</h3><p>Rare, pure materials, sourced for character rather than convenience.</p></div>
         <div><small>Phase 02 / 05</small><h3>Composition</h3><p>Top, heart and base notes, balanced by hand into a single accord.</p></div>
@@ -479,18 +485,16 @@ body.light .bag, body.light .go { background: transparent; color: var(--wine); b
     </div>
   </section>
 
-  <!-- 10 · the set, the pair -->
-  <section class="set" id="set"><div class="card"><img id="setImg" src="site/img/p-set-4.webp" alt="The Discovery Set: a round case and three travel sprays" loading="lazy">
-    <div class="gl"><small>Gift set</small><h3>The Discovery Set</h3><a class="btn" href="luxe/sig-discovery.html">3 × 10 ml · ₹2,500 →</a></div></div></section>
+  <!-- 10 · our philosophy -->
   <section class="phil">
-    <figure class="ph-i"><img src="assets/brand/paper.webp" alt="The Feminista mark, pressed into ivory paper" loading="lazy"></figure>
-    <div class="t"><p class="eyebrow">Our philosophy</p><h2>What Feminista<br><em>stands for</em></h2>
-      <ol>
-        <li><i>I</i><div><b>Femininity</b><p>Femininity has no single definition. It can be soft and commanding, graceful and fearless, intimate and entirely individual.</p></div></li>
-        <li><i>II</i><div><b>Presence</b><p>Each composition is thoughtfully balanced to complement her presence, not define it. Fragrance should not introduce her. It should leave her remembered.</p></div></li>
-        <li><i>III</i><div><b>Craftsmanship</b><p>Crafted with carefully selected ingredients and matured with patience, every fragrance unfolds slowly, revealing depth and character.</p></div></li>
-      </ol>
-      <a class="lnk" href="site/sig-about.html">Read our story <span>→</span></a></div>
+    <p class="eyebrow">Our philosophy</p><h2>What Feminista <em>stands for</em></h2>
+    <ol>
+      <li><i>I</i><b>Femininity</b><p>Femininity has no single definition. It can be soft and commanding, graceful and fearless, intimate and entirely individual.</p></li>
+      <li><i>II</i><b>Presence</b><p>Each composition is thoughtfully balanced to complement her presence, not define it. Fragrance should not introduce her. It should leave her remembered.</p></li>
+      <li><i>III</i><b>Craftsmanship</b><p>Crafted with carefully selected ingredients and matured with patience, every fragrance unfolds slowly, revealing depth and character.</p></li>
+    </ol>
+    <p class="end">Made to be remembered.<span>180 days in the making</span></p>
+    <a class="lnk" href="site/sig-about.html">Read our story <span>→</span></a>
   </section>
 
   <!-- 11 · letters -->
@@ -522,11 +526,11 @@ body.light .bag, body.light .go { background: transparent; color: var(--wine); b
   document.addEventListener('click', (e) => { const b = e.target.closest('[data-add]'); if (!b) return; bag++; $('#bagN').textContent = bag; say(`${b.dataset.add} added to bag`); });
 
   /* ── where everything sits: measured once and on resize, never read in the loop ── */
-  const hero = $('#hero'), inside = $('#inside'), whoH = $('.who-h'), film = $('#film'), wall = $('#wall'), films = $('#films'), setC = $('.set .card');
-  const scs = $$('.sc'), lights = $$('[data-light]'), track = [hero, inside, whoH, film, wall, films, setC, ...scs, ...lights];
+  const hero = $('#hero'), inside = $('#inside'), whoH = $('.who-h'), film = $('#film'), wall = $('#wall'), films = $('#films');
+  const scs = $$('.sc'), lights = $$('[data-light]'), track = [hero, inside, whoH, film, wall, films, ...scs, ...lights];
   const box = new Map(); let Y = scrollY, maxY = 0, dirty = true;
   const mHooks = [];
-  function measure() { const y = scrollY; track.forEach((el) => { const r = el.getBoundingClientRect(); box.set(el, { t: r.top + y, h: el === setC || scs.includes(el) ? el.offsetHeight : r.height }); }); maxY = document.documentElement.scrollHeight - innerHeight; dirty = true; mHooks.forEach((f) => f()); }
+  function measure() { const y = scrollY; track.forEach((el) => { const r = el.getBoundingClientRect(); box.set(el, { t: r.top + y, h: scs.includes(el) ? el.offsetHeight : r.height }); }); maxY = document.documentElement.scrollHeight - innerHeight; dirty = true; mHooks.forEach((f) => f()); }
   const B = (el) => box.get(el), prog = (el) => { const b = B(el); return clamp((Y - b.t) / (b.h - innerHeight)); }, inView = (el, m = 0) => { const b = B(el); return b.t + b.h > Y - m && b.t < Y + innerHeight + m; };
   measure(); addEventListener('resize', measure); addEventListener('load', measure); if (document.fonts) document.fonts.ready.then(measure);
   new ResizeObserver(() => measure()).observe(document.body);
@@ -603,7 +607,6 @@ body.light .bag, body.light .go { background: transparent; color: var(--wine); b
   // the five pictures open one after another as the grid comes up
   const tio = new IntersectionObserver((es) => es.forEach((e) => { if (e.isIntersecting) { e.target.classList.add('in'); tio.unobserve(e.target); } }), { threshold: .15 });
   $$('.tile').forEach((t) => tio.observe(t));
-  const setImg = $('#setImg');
   let wallK = -1, lastY = -1;
   const swap = (els, k) => els.forEach((e, i) => e.classList.toggle('on', i === k));
 
@@ -645,7 +648,6 @@ body.light .bag, body.light .go { background: transparent; color: var(--wine); b
     if (inView(films)) { const p = prog(films) * 3, idx = Math.max(0, Math.min(2, Math.floor(p + .07))); fms.forEach((f, i) => { const v = clamp(p - i);
       if (f.dataset.on !== String(i === idx)) { f.dataset.on = i === idx; f.classList.toggle('on', i === idx); } bars[i].style.setProperty('--f', v.toFixed(3)); }); }
     // the scenes curl back as they come up, and lie flat at the middle of the screen
-    if (inView(setC)) { const b = B(setC), k = clamp(1 - (b.t - Y + b.h / 2) / innerHeight); setImg.style.transform = `scale(${1.1 - k * .1})`; }
     // the bar turns dark over the pale parts
     document.body.classList.toggle('light', lights.some((s) => { const b = B(s); return b.t <= Y + 30 && b.t + b.h > Y + 30; }));
   }
