@@ -345,6 +345,25 @@ body.light .bag, body.light .go { background: transparent; color: var(--wine); b
 @media (max-width: 900px) and (orientation: portrait) {
   .fm img, .fmc { top: 15vh; height: min(58vh, 112vw); } .fm::after { background: linear-gradient(0deg, #2A0915 18%, rgba(42, 9, 21, 0) 46%); } .fm .tx { bottom: 7vh; } .fm .tx h2 { font-size: 64px; }
 }
+/* the wall: the Art of 180 */
+#wall { height: 520vh; }
+.ccard.art { display: block; color: #fff; text-decoration: none; }
+.ccard.art::after { display: none; }
+.ccard.art::before { content: ''; position: absolute; inset: 0; z-index: 1; background: linear-gradient(180deg, rgba(26, 6, 16, .82) 0%, rgba(26, 6, 16, .25) 34%, rgba(26, 6, 16, 0) 55%, rgba(26, 6, 16, .35) 100%); pointer-events: none; }
+.ccard.art .pill, .ccard.art h3 { position: relative; z-index: 2; }
+.ccard.art img { left: 0; top: 0; bottom: auto; width: 100%; height: 100%; max-width: 100%; object-fit: cover; z-index: 0; transform: scale(1.08); transition: opacity 1s var(--ease), transform 2.4s var(--ease); }
+.ccard.art img.on { transform: scale(1); }
+.cside h3 { font-size: 40px; }
+/* our philosophy */
+.phil { display: grid; grid-template-columns: .9fr 1.1fr; align-items: center; gap: clamp(40px, 6vw, 110px); max-width: 1320px; margin: 0 auto; padding: 130px var(--edge) 60px; }
+.ph-i { margin: 0; aspect-ratio: .69; border-radius: 4px; overflow: hidden; border: 1px solid rgba(232, 157, 27, .28); box-shadow: 0 60px 90px -60px rgba(0, 0, 0, .8); }
+.ph-i img { width: 100%; height: 100%; object-fit: cover; display: block; }
+.phil .eyebrow { color: var(--sand); } .phil h2 { margin: 14px 0 34px; font: 400 clamp(40px, 4vw, 64px)/1.02 var(--serif); } .phil h2 em { font-style: italic; color: var(--sand); }
+.phil ol { list-style: none; margin: 0; padding: 0; }
+.phil li { display: grid; grid-template-columns: 64px 1fr; gap: 10px; padding: 22px 0; border-top: 1px solid rgba(226, 183, 149, .18); } .phil li:last-child { border-bottom: 1px solid rgba(226, 183, 149, .18); }
+.phil li i { font: italic 400 22px/1.2 var(--serif); color: var(--gold); } .phil li b { display: block; margin-bottom: 6px; font: 400 26px/1.1 var(--serif); color: var(--ivory); } .phil li p { margin: 0; max-width: 46ch; font-size: 14px; line-height: 1.6; color: rgba(241, 233, 230, .72); }
+.phil .lnk { display: inline-block; margin-top: 30px; font: 500 11px/1 var(--sans); letter-spacing: .24em; text-transform: uppercase; color: var(--ivory); text-decoration: none; border-bottom: 1px solid var(--gold); padding-bottom: 8px; }
+@media (max-width: 760px) { .phil { grid-template-columns: 1fr; padding-top: 90px; } .ph-i { aspect-ratio: 1; } .phil li { grid-template-columns: 44px 1fr; } .phil li b { font-size: 22px; } }
 @media (prefers-reduced-motion: reduce) { * { transition-duration: .01ms !important; } }
 </style>
 </head>
@@ -404,11 +423,11 @@ body.light .bag, body.light .go { background: transparent; color: var(--wine); b
     <div class="bento">
       <div class="tile big"><img src="site/img/stairs.webp" alt="A woman on a staircase, Locken held behind her" loading="lazy">
         <div class="tx"><small>The Feminista world</small><h3>Beauty <em>in</em><br>every layer</h3><p>Beneath every fragrance lies another story. Layer by layer, note by note, there's always more to discover.</p><a href="#inside">Discover more <span>→</span></a></div></div>
-      <div class="tile"><img src="site/img/trio-light.webp" alt="Vers, Locken and Fresca in low gold light" loading="lazy"></div>
+      <div class="tile"><img src="assets/brand/satin.webp" alt="Ivory satin in soft light" loading="lazy"></div>
       <div class="tile story"><img src="site/img/story-legs.webp" alt="Legs in black heels on a burgundy floor, a black cat beside them" loading="lazy">
         <div class="tx"><small>Our story</small><h3>A journey of modern femininity</h3><p>Feminista was born from a simple belief: that every woman deserves a fragrance as unique as her story.</p><a href="site/sig-about.html">Learn more <span>→</span></a></div></div>
       <div class="tile"><img src="site/img/amber-vanilla.webp" alt="Amber, vanilla and cinnamon on black" loading="lazy"></div>
-      <div class="tile"><img src="site/img/locken-ingredients.webp" alt="Flowers, citrus and warm woods, the notes of Locken" loading="lazy"></div>
+      <div class="tile"><img src="assets/brand/citrus.webp" alt="Orange, cut open in warm light" loading="lazy"></div>
     </div>
     <div class="credits"><div><i>N°01</i><b>Vers · The Intimate</b></div><div><i>N°02</i><b>Locken · The Magnetic</b></div><div><i>N°03</i><b>Fresca · The Luminous</b></div></div>
   </section>
@@ -420,14 +439,16 @@ body.light .bag, body.light .go { background: transparent; color: var(--wine); b
   <!-- 5 · the wall of words -->
   <section class="pin" id="wall" data-light>
     <div class="stick">
-      <p class="mq a" id="mqA">MODERN FEMININITY · COMPOSED · MODERN FEMININITY · COMPOSED ·</p>
-      <p class="mq b" id="mqB">CREATED FOR HER · NEVER ADAPTED · CREATED FOR HER · NEVER ADAPTED ·</p>
-      <div class="ccard"><span class="pill">The collection</span><h3>EVERY BOTTLE IS<span>A SIGNATURE</span></h3>
-        <img class="on" src="assets/vers-cut.webp" alt="Vers"><img src="assets/locken-cut.webp" alt="Locken"><img src="assets/fresca-cut.webp" alt="Fresca"></div>
+      <p class="mq a" id="mqA">THE ART OF 180 · NO SHORTCUTS · THE ART OF 180 · NO SHORTCUTS ·</p>
+      <p class="mq b" id="mqB">TIME IS OUR RAREST INGREDIENT · TIME IS OUR RAREST INGREDIENT ·</p>
+      <a class="ccard art" href="luxe/sig-180.html"><span class="pill">The Art of 180</span><h3>NEARLY SIX MONTHS<span>One composition</span></h3>
+        <img class="on" src="site/img/locken-ingredients.webp" alt="Flowers, citrus and warm woods, chosen for character"><img src="assets/brand/lab.webp" alt="A composition balanced by hand in the laboratory" loading="lazy"><img src="site/img/maturation.webp" alt="The compositions at rest" loading="lazy"><img src="site/img/evaluation.webp" alt="A perfumer smelling blotters" loading="lazy"><img src="luxe/img/art-of-180-locken-loom.webp" alt="A finished bottle on linen in the sun" loading="lazy"></a>
       <div class="cside">
-        <div class="on"><small>01 / 03</small><h3>Vers</h3><p>It smells like cinnamon, praline and a soft vanilla close.</p><p class="pr">₹8,000 · 100 ml</p></div>
-        <div><small>02 / 03</small><h3>Locken</h3><p>It smells like almond, coffee and vanilla.</p><p class="pr">₹8,000 · 100 ml</p></div>
-        <div><small>03 / 03</small><h3>Fresca</h3><p>It smells like fruits, apple and whipped cream.</p><p class="pr">₹7,000 · 100 ml</p></div>
+        <div class="on"><small>Phase 01 / 05</small><h3>Selection</h3><p>Rare, pure materials, sourced for character rather than convenience.</p></div>
+        <div><small>Phase 02 / 05</small><h3>Composition</h3><p>Top, heart and base notes, balanced by hand into a single accord.</p></div>
+        <div><small>Phase 03 / 05</small><h3>Maturation</h3><p>180 days of rest. The composition is left alone until the notes soften, deepen and settle into each other.</p></div>
+        <div><small>Phase 04 / 05</small><h3>Evaluation</h3><p>Assessed and refined until the balance feels right. If it is not ready, it waits longer.</p></div>
+        <div><small>Phase 05 / 05</small><h3>Bottling</h3><p>Filtered, bottled and finished by hand. Only then does it leave the House.</p></div>
       </div>
     </div>
   </section>
@@ -448,23 +469,28 @@ body.light .bag, body.light .go { background: transparent; color: var(--wine); b
     <div class="sgrid">
       <div class="sc" style="--x:62%;--y:0px;--w:24%;--r:0.75"><a href="site/sig-about.html" aria-label="The woman"><img src="assets/brand/shadow.webp" alt="A woman in a black gown, half in shadow" loading="lazy" decoding="async"><span class="v">View our story</span></a><p><b>01</b><em>The woman</em>Never just one thing.</p></div>
       <div class="sc" style="--x:8%;--y:260px;--w:26%;--r:0.667"><a href="sig-locken.html" aria-label="Locken"><img src="site/img/t1.webp" alt="A woman at a marble table, holding Locken" loading="lazy" decoding="async"><span class="v">View Locken</span></a><p><b>02</b><em>Locken</em>Held to the light.</p></div>
-      <div class="sc" style="--x:56%;--y:620px;--w:30%;--r:0.8"><a href="sig-locken.html" aria-label="Locken"><img src="site/img/p-locken-4.webp" alt="Locken in a hand, a black sheer sleeve" loading="lazy" decoding="async"><span class="v">View Locken</span></a><p><b>03</b><em>Locken</em>Worn after dark.</p></div>
+      <div class="sc" style="--x:54%;--y:620px;--w:34%;--r:1.517"><a href="site/sig-about.html" aria-label="The mark"><img src="assets/brand/sketch.webp" alt="The Feminista mark, sketched by hand" loading="lazy" decoding="async"><span class="v">View our story</span></a><p><b>03</b><em>The mark</em>Drawn by hand.</p></div>
       <div class="sc" style="--x:4%;--y:960px;--w:42%;--r:1.37"><a href="site/sig-about.html" aria-label="Our story"><img src="assets/brand/hero.webp" alt="A woman seated in low light" loading="lazy" decoding="async"><span class="v">View our story</span></a><p><b>04</b><em>Our story</em>A journey of modern femininity.</p></div>
-      <div class="sc" style="--x:66%;--y:1260px;--w:24%;--r:0.667"><a href="sig-locken.html" aria-label="Locken"><img src="site/img/t2.webp" alt="A woman in black, Locken held close" loading="lazy" decoding="async"><span class="v">View Locken</span></a><p><b>05</b><em>Locken</em>Her own signature.</p></div>
-      <div class="sc" style="--x:14%;--y:1560px;--w:44%;--r:1.777"><a href="luxe/sig-180.html" aria-label="The Art of 180"><img src="site/img/evaluation.webp" alt="A woman smelling blotters in the laboratory" loading="lazy" decoding="async"><span class="v">View the Art of 180</span></a><p><b>06</b><em>The Art of 180</em>Assessed and refined, until it is ready.</p></div>
-      <div class="sc" style="--x:62%;--y:1900px;--w:26%;--r:0.667"><a href="sig-locken.html" aria-label="Locken"><img src="site/img/t3.webp" alt="A woman in low gold light with Locken" loading="lazy" decoding="async"><span class="v">View Locken</span></a><p><b>07</b><em>Locken</em>In low gold light.</p></div>
+      <div class="sc" style="--x:66%;--y:1260px;--w:24%;--r:0.667"><a href="site/sig-about.html" aria-label="Who is she"><img src="site/img/who-legs.webp" alt="A woman on a burgundy sofa, a black cat at her feet" loading="lazy" decoding="async"><span class="v">View our story</span></a><p><b>05</b><em>Who is she</em>Created for her, never adapted to her.</p></div>
+      <div class="sc" style="--x:12%;--y:1560px;--w:42%;--r:1.388"><a href="site/sig-about.html" aria-label="The House"><img src="assets/brand/press.webp" alt="Feminista stationery and a printed journal" loading="lazy" decoding="async"><span class="v">View our story</span></a><p><b>06</b><em>The House</em>Beneath every fragrance lies another story.</p></div>
+      <div class="sc" style="--x:60%;--y:1940px;--w:32%;--r:1.909"><a href="site/sig-about.html" aria-label="After dark"><img src="site/img/collection-cat.webp" alt="A woman in black on a burgundy floor, a black cat beside her" loading="lazy" decoding="async"><span class="v">View our story</span></a><p><b>07</b><em>After dark</em>She is never just one thing.</p></div>
       <div class="sc" style="--x:6%;--y:2160px;--w:28%;--r:0.75"><a href="sig-fresca.html" aria-label="Fresca"><img src="site/img/fresca-spray.webp" alt="Fresca sprayed at the neck" loading="lazy" decoding="async"><span class="v">View Fresca</span></a><p><b>08</b><em>Fresca</em>Worn close, at the neck.</p></div>
-      <div class="sc" style="--x:44%;--y:2600px;--w:26%;--r:1"><a href="sig-locken.html" aria-label="Locken"><img src="site/img/story-flatlay.webp" alt="Locken among white orchids, orange and cinnamon" loading="lazy" decoding="async"><span class="v">View Locken</span></a><p><b>09</b><em>Locken</em>Orchids, orange, vanilla, cinnamon.</p></div>
+      <div class="sc" style="--x:42%;--y:2600px;--w:30%;--r:1.378"><a href="site/sig-about.html" aria-label="The House of Feminista"><img src="assets/brand/emboss.webp" alt="The Feminista mark, embossed on wine-red card" loading="lazy" decoding="async"><span class="v">View our story</span></a><p><b>09</b><em>The House of Feminista</em>Made to be remembered.</p></div>
     </div>
   </section>
 
   <!-- 10 · the set, the pair -->
   <section class="set" id="set"><div class="card"><img id="setImg" src="site/img/p-set-4.webp" alt="The Discovery Set: a round case and three travel sprays" loading="lazy">
     <div class="gl"><small>Gift set</small><h3>The Discovery Set</h3><a class="btn" href="luxe/sig-discovery.html">3 × 10 ml · ₹2,500 →</a></div></div></section>
-  <section class="pair">
-    <div class="duo"><img src="assets/locken-cut.webp" alt="Locken" loading="lazy"><img src="assets/fresca-cut.webp" alt="Fresca" loading="lazy"></div>
-    <div class="t"><p class="eyebrow">The pair</p><h2>Locken <em>&amp;</em> Fresca</h2><p>Gold, then rose. A slow depth and a bright finish: two signatures, worn together.</p>
-      <p class="buy"><b>₹15,000</b><button class="btn" type="button" data-add="Locken + Fresca">Add the pair</button></p></div>
+  <section class="phil">
+    <figure class="ph-i"><img src="assets/brand/paper.webp" alt="The Feminista mark, pressed into ivory paper" loading="lazy"></figure>
+    <div class="t"><p class="eyebrow">Our philosophy</p><h2>What Feminista<br><em>stands for</em></h2>
+      <ol>
+        <li><i>I</i><div><b>Femininity</b><p>Femininity has no single definition. It can be soft and commanding, graceful and fearless, intimate and entirely individual.</p></div></li>
+        <li><i>II</i><div><b>Presence</b><p>Each composition is thoughtfully balanced to complement her presence, not define it. Fragrance should not introduce her. It should leave her remembered.</p></div></li>
+        <li><i>III</i><div><b>Craftsmanship</b><p>Crafted with carefully selected ingredients and matured with patience, every fragrance unfolds slowly, revealing depth and character.</p></div></li>
+      </ol>
+      <a class="lnk" href="site/sig-about.html">Read our story <span>→</span></a></div>
   </section>
 
   <!-- 11 · letters -->
@@ -614,7 +640,7 @@ body.light .bag, body.light .go { background: transparent; color: var(--wine); b
     if (inView(film)) { if (fv.paused) { if (fv.preload === 'none') fv.preload = 'auto'; fv.play().catch(() => {}); } const k = clamp((Y + innerHeight - B(film).t) / (innerHeight * 1.4)); words.forEach((w, i) => w.classList.toggle('on', i / words.length < k * 1.15)); } else if (!fv.paused) fv.pause();
     // the wall of words drifts both ways; the card shows each bottle in turn
     if (inView(wall)) { const p = prog(wall); mqA.style.transform = `translateX(${-p * 40}%)`; mqB.style.transform = `translateX(${-40 + p * 40}%)`;
-      const k = Math.min(2, Math.floor(p * 3 * .999)); if (k !== wallK) { wallK = k; swap(cimgs, k); swap(csides, k); } }
+      const k = Math.min(4, Math.floor(p * 5 * .999)); if (k !== wallK) { wallK = k; swap(cimgs, k); swap(csides, k); } }
     // the films: each scene holds, eases out of its zoom, gives way to the next
     if (inView(films)) { const p = prog(films) * 3, idx = Math.max(0, Math.min(2, Math.floor(p + .07))); fms.forEach((f, i) => { const v = clamp(p - i);
       if (f.dataset.on !== String(i === idx)) { f.dataset.on = i === idx; f.classList.toggle('on', i === idx); } bars[i].style.setProperty('--f', v.toFixed(3)); }); }
@@ -692,8 +718,6 @@ body.light .bag, body.light .go { background: transparent; color: var(--wine); b
   const V3 = still ? [] : [
     view($('#hero .stick'), 1, hero, (now) => [{ img: solid, yaw: sway(now, .45, .22) + mx * .22 + (prog(hero) - .7) * .5 }]),
     view($('#inside .stick'), 1, inside, (now) => [{ img: inB, yaw: sway(now, .4, .18) + mx * .18 + (prog(inside) - .5) * .6, fill: inFill }]),
-    view($('.ccard'), 2, wall, (now) => cimgs.map((img) => ({ img, yaw: sway(now, .55, .26) + mx * .2 }))),
-    view($('.duo'), 1, $('.pair'), (now) => [...$$('.duo img')].map((img, i) => ({ img, yaw: (i ? -1 : 1) * (.18 + sway(now, .5, .1)) + mx * .2 }))),
   ];
 
   /* ── two more small WebGL canvases, each alive only while its part of the page is near ──
