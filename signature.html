@@ -158,7 +158,7 @@ body.loading .hl, body.loading .hr, body.loading .hpill, body.loading .hmore { o
 .sel { position: relative; padding: 130px var(--edge) 70px; }
 .sel-h { max-width: 1400px; margin: 0 auto; display: flex; justify-content: space-between; align-items: flex-end; gap: 30px; }
 .sel h2 { margin-top: 14px; font: 700 clamp(44px, 5vw, 84px)/.95 var(--sans); letter-spacing: -.03em; } .sel-h > p { color: var(--mute); padding-bottom: 8px; }
-.sgrid { position: relative; height: 1640px; max-width: 1400px; margin: 60px auto 0; }
+.sgrid { position: relative; height: 1580px; max-width: 1400px; margin: 60px auto 0; }
 .sc { position: absolute; left: var(--x); top: var(--y); width: var(--w); }
 .sc a { position: relative; display: block; aspect-ratio: var(--r, 1.5); }
 .sc canvas { position: absolute; inset: 0; width: 100%; height: 100%; display: block; }
@@ -310,6 +310,7 @@ body.light .bag, body.light .go { background: transparent; color: var(--wine); b
 .feats i { background: none; color: var(--gold); width: auto; height: auto; min-width: 46px; font: italic 400 30px/1 var(--serif); } .feats b { font: 400 17px/1.2 var(--serif); }
 .big b { font-family: var(--serif); font-weight: 400; letter-spacing: .04em; font-size: clamp(64px, 11.5vw, 200px); } .btn { white-space: nowrap; } .big span { font: italic 400 20px/1 var(--serif); }
 .fcols a { font-size: 13.5px; }
+.b3c { position: absolute; inset: 0; width: 100%; height: 100%; pointer-events: none; }
 /* ── phones and narrow windows ── */
 @media (max-width: 900px) {
   .bar nav { display: none; } .bar .r { gap: 10px; margin-left: auto; } .notch { width: 220px; height: 44px; } .notch img { height: 27px; }
@@ -445,11 +446,11 @@ body.light .bag, body.light .go { background: transparent; color: var(--wine); b
   <section class="sel" id="scenes">
     <div class="sel-h"><div><p class="eyebrow">The Feminista world</p><h2>Selected scenes</h2></div><p>Hover a scene to step into its world.</p></div>
     <div class="sgrid">
-      <div class="sc" data-src="site/img/trio-light.webp" style="--x:64%;--y:0px;--w:24%;--r:.75"><a href="#shop" aria-label="The three"><canvas></canvas><span class="v">View the three</span></a><p><b>01</b><em>The three</em>Vers, Locken and Fresca, in low gold light.</p></div>
-      <div class="sc" data-src="site/img/amber-vanilla.webp" style="--x:20%;--y:300px;--w:40%;--r:1.333"><a href="#inside" aria-label="The notes"><canvas></canvas><span class="v">View the notes</span></a><p><b>02</b><em>The notes</em>Amber, vanilla, cinnamon.</p></div>
-      <div class="sc" data-src="site/img/locken-ingredients.webp" style="--x:65%;--y:640px;--w:26%;--r:.8"><a href="house-locken.html" aria-label="Locken"><canvas></canvas><span class="v">View Locken</span></a><p><b>03</b><em>Locken</em>Rose, bergamot, warm woods.</p></div>
-      <div class="sc" data-src="site/img/story-legs.webp" style="--x:0%;--y:770px;--w:38%;--r:1.358"><a href="luxe/our-story.html" aria-label="Our story"><canvas></canvas><span class="v">View our story</span></a><p><b>04</b><em>Our story</em>A journey of modern femininity.</p></div>
-      <div class="sc" data-src="site/img/stairs.webp" style="--x:40%;--y:1160px;--w:24%;--r:.75"><a href="#who" aria-label="Beauty in every layer"><canvas></canvas><span class="v">View the Feminista world</span></a><p><b>05</b><em>Beauty in every layer</em>There is always more to discover.</p></div>
+      <div class="sc" data-src="assets/brand/shadow.webp" style="--x:64%;--y:0px;--w:24%;--r:.75"><a href="luxe/our-story.html" aria-label="The woman"><canvas></canvas><span class="v">View our story</span></a><p><b>01</b><em>The woman</em>Never just one thing.</p></div>
+      <div class="sc" data-src="assets/brand/hand.webp" style="--x:18%;--y:250px;--w:42%;--r:1.7"><a href="house-locken.html" aria-label="Locken"><canvas></canvas><span class="v">View Locken</span></a><p><b>02</b><em>Locken</em>Held to the light.</p></div>
+      <div class="sc" data-src="assets/brand/cat.webp" style="--x:66%;--y:600px;--w:25%;--r:.8"><a href="#who" aria-label="The Feminista world"><canvas></canvas><span class="v">View the Feminista world</span></a><p><b>03</b><em>The Feminista world</em>Black velvet and pearls.</p></div>
+      <div class="sc" data-src="assets/brand/hero.webp" style="--x:0%;--y:700px;--w:40%;--r:1.37"><a href="luxe/our-story.html" aria-label="Who is she"><canvas></canvas><span class="v">View our story</span></a><p><b>04</b><em>Our story</em>A journey of modern femininity.</p></div>
+      <div class="sc" data-src="site/img/story-flatlay.webp" style="--x:42%;--y:1150px;--w:26%;--r:1"><a href="house-locken.html" aria-label="Locken, laid with orchids"><canvas></canvas><span class="v">View Locken</span></a><p><b>05</b><em>Locken</em>Orchids, orange, vanilla, cinnamon.</p></div>
     </div>
   </section>
 
@@ -664,6 +665,81 @@ body.light .bag, body.light .go { background: transparent; color: var(--wine); b
     document.body.classList.toggle('light', lights.some((s) => { const b = B(s); return b.t <= Y + 30 && b.t + b.h > Y + 30; }));
   }
   requestAnimationFrame(frame);
+
+  /* ── the bottles in three dimensions: each photograph gets a depth (the glass is round across its width), the label
+     slides around it as it turns, and a studio light runs over the glass. One small WebGL canvas per part of the page,
+     opened only near the screen and closed again after, so the little graphics card never holds more than two. ── */
+  const SRC = new Map();
+  function need3(url) { if (SRC.has(url)) return; const o = { ready: false }; SRC.set(url, o); const im = new Image(); im.src = url;
+    im.decode().then(() => { const w = 128, h = Math.max(2, Math.round(w * im.naturalHeight / im.naturalWidth)), c = document.createElement('canvas'); c.width = w; c.height = h;
+      const x = c.getContext('2d'); x.drawImage(im, 0, 0, w, h); const a = x.getImageData(0, 0, w, h).data, row = new Float32Array(w * h);
+      for (let j = 0; j < h; j++) { let l = -1, r = -1; for (let i = 0; i < w; i++) if (a[(j * w + i) * 4 + 3] > 90) { if (l < 0) l = i; r = i; }
+        if (l < 0) continue; const cx = (l + r) / 2, hw = (r - l) / 2 + .5; for (let i = l; i <= r; i++) { const u = (i - cx) / hw; row[j * w + i] = Math.sqrt(Math.max(0, 1 - u * u)) * (a[(j * w + i) * 4 + 3] / 255); } }
+      const out = new Uint8Array(w * h * 4);
+      for (let j = 0; j < h; j++) for (let i = 0; i < w; i++) { let s = 0, n = 0; for (let k = -2; k <= 2; k++) { const jj = j + k; if (jj >= 0 && jj < h) { s += row[jj * w + i]; n++; } } const v = Math.round(s / n * 255), q = (j * w + i) * 4; out[q] = out[q + 1] = out[q + 2] = v; out[q + 3] = 255; }
+      Object.assign(o, { im, dw: w, dh: h, depth: out, ready: true }); }).catch(() => {}); }
+  const VS = 'attribute vec2 p; attribute vec2 u; varying vec2 v; void main() { v = u; gl_Position = vec4(p, 0., 1.); }';
+  const FS = `precision mediump float; uniform sampler2D C, D; uniform float yaw, al; uniform vec2 px; varying vec2 v;
+    void main() { float s = sin(yaw), cs = cos(yaw); vec2 uv = v;
+      for (int i = 0; i < 3; i++) { float d = texture2D(D, uv).r; uv = v + vec2(-s * .11 * d, 0.); }
+      vec4 c = texture2D(C, uv); if (c.a < .004) discard;
+      float dl = texture2D(D, uv - vec2(px.x, 0.)).r, dr = texture2D(D, uv + vec2(px.x, 0.)).r, du = texture2D(D, uv - vec2(0., px.y)).r, dd = texture2D(D, uv + vec2(0., px.y)).r;
+      vec3 n = normalize(vec3((dl - dr) * 2.6, (dd - du) * 1.4, 1.)); n = vec3(n.x * cs + n.z * s, n.y, -n.x * s + n.z * cs);
+      vec3 key = normalize(vec3(-.55, .4, .75)), rim = normalize(vec3(.8, .15, .45));
+      float sp = pow(max(dot(n, normalize(key + vec3(0., 0., 1.))), 0.), 46.) * .85 + pow(max(dot(n, normalize(rim + vec3(0., 0., 1.))), 0.), 70.) * .45;
+      float df = .84 + .22 * max(dot(n, key), 0.);
+      gl_FragColor = vec4(c.rgb * df + vec3(1., .95, .86) * sp * c.a * .9, c.a) * al; }`;
+  function view(host, z, sec, items) {
+    const v = { host, sec, items, gl: null, dead: false, cv: null, tex: new Map(), imgs: new Set() };
+    v.init = () => { const cv = document.createElement('canvas'); cv.className = 'b3c'; cv.style.zIndex = z; host.appendChild(cv);
+      const gl = cv.getContext('webgl', { alpha: true, premultipliedAlpha: true, antialias: true });
+      if (!gl) { cv.remove(); v.dead = true; return; }
+      const sh = (t, src) => { const s = gl.createShader(t); gl.shaderSource(s, src); gl.compileShader(s); return s; }, pr = gl.createProgram();
+      gl.attachShader(pr, sh(gl.VERTEX_SHADER, VS)); gl.attachShader(pr, sh(gl.FRAGMENT_SHADER, FS)); gl.linkProgram(pr);
+      if (!gl.getProgramParameter(pr, gl.LINK_STATUS)) { cv.remove(); v.dead = true; return; }
+      gl.useProgram(pr); v.buf = gl.createBuffer(); gl.bindBuffer(gl.ARRAY_BUFFER, v.buf);
+      const P = gl.getAttribLocation(pr, 'p'), U = gl.getAttribLocation(pr, 'u'); gl.enableVertexAttribArray(P); gl.enableVertexAttribArray(U);
+      gl.vertexAttribPointer(P, 2, gl.FLOAT, false, 16, 0); gl.vertexAttribPointer(U, 2, gl.FLOAT, false, 16, 8);
+      v.L = { yaw: gl.getUniformLocation(pr, 'yaw'), al: gl.getUniformLocation(pr, 'al'), px: gl.getUniformLocation(pr, 'px') };
+      gl.uniform1i(gl.getUniformLocation(pr, 'C'), 0); gl.uniform1i(gl.getUniformLocation(pr, 'D'), 1);
+      gl.pixelStorei(gl.UNPACK_PREMULTIPLY_ALPHA_WEBGL, true); gl.enable(gl.BLEND); gl.blendFunc(gl.ONE, gl.ONE_MINUS_SRC_ALPHA);
+      cv.addEventListener('webglcontextlost', () => { v.dead = true; v.show(); cv.remove(); v.gl = null; });
+      v.cv = cv; v.gl = gl; };
+    v.show = () => { v.imgs.forEach((im) => { im.style.visibility = ''; }); v.imgs.clear(); };
+    v.drop = () => { v.show(); const e = v.gl && v.gl.getExtension('WEBGL_lose_context'); v.gl = null; v.tex.clear(); if (e) e.loseContext(); if (v.cv) v.cv.remove(); v.cv = null; };
+    const mk = (gl, src, w, h, data) => { const t = gl.createTexture(); gl.bindTexture(gl.TEXTURE_2D, t);
+      if (data) gl.texImage2D(gl.TEXTURE_2D, 0, gl.RGBA, w, h, 0, gl.RGBA, gl.UNSIGNED_BYTE, data); else gl.texImage2D(gl.TEXTURE_2D, 0, gl.RGBA, gl.RGBA, gl.UNSIGNED_BYTE, src);
+      gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_MIN_FILTER, gl.LINEAR); gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_MAG_FILTER, gl.LINEAR);
+      gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_WRAP_S, gl.CLAMP_TO_EDGE); gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_WRAP_T, gl.CLAMP_TO_EDGE); return t; };
+    v.draw = (now) => { const gl = v.gl, cv = v.cv, r = cv.getBoundingClientRect(), d = Math.min(devicePixelRatio || 1, 1.5), W = Math.round(r.width * d), H = Math.round(r.height * d);
+      if (!W || !H) return; if (cv.width !== W || cv.height !== H) { cv.width = W; cv.height = H; } gl.viewport(0, 0, W, H); gl.clearColor(0, 0, 0, 0); gl.clear(gl.COLOR_BUFFER_BIT);
+      for (const it of v.items(now)) { const im = it.img, url = im.currentSrc || im.src; need3(url); const s = SRC.get(url);
+        if (!s.ready) { im.style.visibility = ''; continue; }
+        let t = v.tex.get(url); if (!t) { t = { C: mk(gl, s.im), D: mk(gl, null, s.dw, s.dh, s.depth), asp: s.im.naturalWidth / s.im.naturalHeight, px: [1.5 / s.dw, 1.5 / s.dh] }; v.tex.set(url, t); }
+        im.style.visibility = 'hidden'; v.imgs.add(im);
+        const al = (+getComputedStyle(im).opacity) * (it.a == null ? 1 : it.a); if (al < .01) continue;
+        const b = im.getBoundingClientRect(), h = b.height, w = h * t.asp, cx = b.left + b.width / 2 - r.left, y0 = b.top - r.top;
+        const X0 = (cx - w / 2) / r.width * 2 - 1, X1 = (cx + w / 2) / r.width * 2 - 1, YT = 1 - y0 / r.height * 2, YB = 1 - (y0 + h) / r.height * 2;
+        gl.bindBuffer(gl.ARRAY_BUFFER, v.buf); gl.bufferData(gl.ARRAY_BUFFER, new Float32Array([X0, YT, 0, 0, X1, YT, 1, 0, X0, YB, 0, 1, X1, YB, 1, 1]), gl.DYNAMIC_DRAW);
+        gl.activeTexture(gl.TEXTURE0); gl.bindTexture(gl.TEXTURE_2D, t.C); gl.activeTexture(gl.TEXTURE1); gl.bindTexture(gl.TEXTURE_2D, t.D);
+        gl.uniform1f(v.L.yaw, Math.max(-.75, Math.min(.75, it.yaw))); gl.uniform1f(v.L.al, Math.min(1, al)); gl.uniform2f(v.L.px, t.px[0], t.px[1]);
+        gl.drawArrays(gl.TRIANGLE_STRIP, 0, 4); } };
+    return v; }
+  let mx = 0; addEventListener('pointermove', (e) => { mx = e.clientX / innerWidth * 2 - 1; }, { passive: true });
+  const sway = (now, f, a = .2) => Math.sin(now / 1000 * f) * a;
+  const caseView = () => { const p = prog(cse), l = ease(seg(p, .12, .7)); return { yaw: (-32 + p * 26 + yaw) * Math.PI / 180 * .9, a: seg(l, .3, .72) }; };
+  const V3 = still ? [] : [
+    view($('#hero .stick'), 1, hero, (now) => [{ img: solid, yaw: sway(now, .45, .22) + mx * .22 + (prog(hero) - .7) * .5 }]),
+    view($('#inside .stick'), 1, inside, (now) => [{ img: inB, yaw: sway(now, .4, .18) + mx * .18 + (prog(inside) - .5) * .6 }]),
+    view($('.ccard'), 2, wall, (now) => cimgs.map((img) => ({ img, yaw: sway(now, .55, .26) + mx * .2 }))),
+    view($('#case .stick'), 1, cse, () => { const c = caseView(); return [{ img: $('#inbottle'), yaw: c.yaw, a: c.a }]; }),
+    view($('#shop .stick'), 1, shop, (now) => shbs.map((img) => ({ img, yaw: sway(now, .4, .24) + mx * .28 }))),
+    view($('.duo'), 1, $('.pair'), (now) => [...$$('.duo img')].map((img, i) => ({ img, yaw: (i ? -1 : 1) * (.18 + sway(now, .5, .1)) + mx * .2 }))),
+  ];
+  (function loop3(now) { requestAnimationFrame(loop3); if (!loaded) return;
+    for (const v of V3) { if (v.dead) continue; const r = v.sec.getBoundingClientRect(), near = r.bottom > -innerHeight * .6 && r.top < innerHeight * 1.6, seen = r.bottom > 0 && r.top < innerHeight;
+      if (near && !v.gl) v.init(); else if (!near && v.gl) v.drop();
+      if (seen && v.gl) v.draw(now); } })(performance.now());
 })();
 </script>
 </body>
