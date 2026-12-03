@@ -60,6 +60,6 @@
     (function step(now) { const k = Math.min(1, (now - t0) / 1800); el.textContent = Math.round(to * (1 - Math.pow(1 - k, 4))); if (k < 1) requestAnimationFrame(step); })(t0); }), { threshold: .6 });
   $$('[data-count]').forEach((c) => io2.observe(c));
 </script>
-<script src="../sig-pages.js?v=1"></script>
+<script src="../sig-pages.js?v=2"></script>
 </body>
 </html>

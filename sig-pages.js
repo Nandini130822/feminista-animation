@@ -12,7 +12,9 @@
     if (/^(contact|shipping|returns|privacy)\.html$/.test(f)) return site + 'sig-' + f;
     if (f === 'account.html') return site + 'sig-contact.html';
     if (f === 'fragrances.html') return up + 'signature.html#shop';
-    if (f === 'product.html' && p && p !== 'discovery-set') return up + 'house-' + p + '.html';
+    if (f === 'discovery-set.html' || (f === 'product.html' && p === 'discovery-set')) return luxe + 'sig-discovery.html';
+    if (f === 'product.html' && p) return up + 'sig-' + p + '.html';
+    if (/^house-(locken|vers|fresca)\.html$/.test(f)) return up + f.replace('house-', 'sig-');
     return null;
   };
   const fix = (root = document) => root.querySelectorAll('a[href]').forEach((a) => { const n = map(a.getAttribute('href')); if (n) a.setAttribute('href', n); });
