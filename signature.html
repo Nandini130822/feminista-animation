@@ -765,9 +765,9 @@ body.light .bag, body.light .go { background: transparent; color: var(--wine); b
     const pr = gl && mkProg(gl, 'attribute vec2 p; varying vec2 v; void main() { v = vec2(p.x * .5 + .5, .5 - p.y * .5); gl_Position = vec4(p, 0., 1.); }',
       `precision mediump float; uniform sampler2D A, B; uniform float t, ra, rb, rc; varying vec2 v;
       vec2 cover(vec2 u, float ri) { vec2 s = rc > ri ? vec2(1., ri / rc) : vec2(rc / ri, 1.); return (u - .5) * s + .5; }
-      void main() { float s = fract(v.x * 30.), bell = sin(3.14159 * t), off = (s - .5) * .022 * bell + (t - .5) * .01 * bell;
-        vec3 a = texture2D(A, cover(v + vec2(off, 0.), ra)).rgb, b = texture2D(B, cover(v + vec2(off * 1.4, 0.), rb)).rgb;
-        gl_FragColor = vec4(mix(a, b, smoothstep(.3, .7, t)) * (1. + bell * (.07 * cos(s * 6.2832) - .015)), 1.); }`);
+      void main() { float e = t * t * (3. - 2. * t), bell = sin(3.14159 * t);
+        vec3 a = texture2D(A, cover((v - .5) / (1. + .04 * e) + .5, ra)).rgb, b = texture2D(B, cover((v - .5) / (1.07 - .07 * e) + .5, rb)).rgb;
+        gl_FragColor = vec4(mix(a, b, e) * (1. - .12 * bell), 1.); }`);
     if (!pr) { cv.remove(); FM.dead = true; return; }
     gl.useProgram(pr); const b = gl.createBuffer(); gl.bindBuffer(gl.ARRAY_BUFFER, b); gl.bufferData(gl.ARRAY_BUFFER, new Float32Array([-1, -1, 1, -1, -1, 1, 1, 1]), gl.STATIC_DRAW);
     const P = gl.getAttribLocation(pr, 'p'); gl.enableVertexAttribArray(P); gl.vertexAttribPointer(P, 2, gl.FLOAT, false, 0, 0);
@@ -779,8 +779,12 @@ body.light .bag, body.light .go { background: transparent; color: var(--wine); b
       if (FM.tex.filter(Boolean).length === FM.imgs.length) FM.host.classList.add('glon'); }).catch(() => {})); };
   FM.drop = () => { FM.host.classList.remove('glon'); const e = FM.gl && FM.gl.getExtension('WEBGL_lose_context'); FM.gl = null; if (e) e.loseContext(); if (FM.cv) FM.cv.remove(); FM.cv = null; };
   FM.draw = () => { const gl = FM.gl; if (FM.tex.filter(Boolean).length < FM.imgs.length) return; const p = prog(films) * 3;
-    const [W, H] = fit(FM.cv); if (p === FM.drawnP && W === FM.w && H === FM.h) return; FM.drawnP = p; FM.w = W; FM.h = H;
-    let a = Math.min(2, Math.floor(p)), b = a, t = 0; const fr = p - a; if (a < 2 && fr > .82) { b = a + 1; t = (fr - .82) / .18; }
+    const now = performance.now(), idx = Math.max(0, Math.min(2, Math.floor(p + .07)));
+    if (FM.to === undefined) { FM.to = FM.from = idx; FM.t0 = -1e9; }
+    if (idx !== FM.to) { FM.from = FM.to; FM.to = idx; FM.t0 = now; }
+    const t = Math.min(1, (now - FM.t0) / 1000), key = FM.from * 10 + FM.to + t;
+    const [W, H] = fit(FM.cv); if (key === FM.drawnP && W === FM.w && H === FM.h) return; FM.drawnP = key; FM.w = W; FM.h = H;
+    const a = t >= 1 ? FM.to : FM.from, b = FM.to;
     gl.viewport(0, 0, W, H); gl.activeTexture(gl.TEXTURE0); gl.bindTexture(gl.TEXTURE_2D, FM.tex[a]); gl.activeTexture(gl.TEXTURE1); gl.bindTexture(gl.TEXTURE_2D, FM.tex[b]);
     gl.uniform1f(FM.L.t, t); gl.uniform1f(FM.L.ra, FM.asp[a]); gl.uniform1f(FM.L.rb, FM.asp[b]); gl.uniform1f(FM.L.rc, W / H); gl.drawArrays(gl.TRIANGLE_STRIP, 0, 4); };
 
